@@ -1576,7 +1576,7 @@
               <input type="checkbox" data-key="m6" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">목표 잔고 몇 달간 초과 시 연락 담당 회중 계좌로 초과 기금 이체</span><span class="cfg-inline" data-cfg="targetBalance"></span><span class="cfg-inline" data-cfg="excessPolicy"></span><span class="ref">S-42b 11·15항</span></div>
-                <div class="check-desc"><strong>운영위 지불 권한 형제</strong>가 초과 기금을 <strong>연락 담당 회중 계좌</strong>로 이체하면, <strong>연락 담당 회중</strong>이 지부 사무실로 송금합니다. (2026.09.14~ 내역 설명: “초과된 기금 이체” / 지부 이체분 “왕국회관 운영 위원회 초과 기금”)</div>
+                <div class="check-desc"><strong>운영위 지불 권한 형제</strong>가 초과 기금을 <strong>연락 담당 회중 계좌</strong>로 이체하면, <strong>연락 담당 회중</strong>이 지부 사무실로 송금합니다. (2026.09.14~ 내역 설명: “초과된 기금 이체” / 지부 이체분 “왕국회관 운영 위원회 초과 기금”) <span class="note">(운영위 기금이 주기적으로 초과·부족 시 회중별 월 부담금 감액/증액 제안 가능, 조정 기록은 <code>승인 서류철</code> 보관. 회중은 목표 잔고 부족 시 세계적인 활동 월 결의 헌금 감액·중단 가능)</span></div>
               </div>
             </label>
             <label class="check-item" data-scope="common">
@@ -1653,15 +1653,22 @@
             <label class="check-item" data-scope="khoc">
               <input type="checkbox" data-key="y1" />
               <div class="check-body">
-                <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">매년 7월 다음 봉사 연도 월 운영비 및 3개 회중별 부담 제안액 산정 지원</span><span class="ref">S-42b 9항</span></div>
-                <div class="check-desc"><strong>연락 담당 회중 회계의 종</strong>이 직전 12개월분 S-44 자료를 <strong>운영 위원회</strong>에 제공하면, 운영위가 다음 해 월 필요액과 3개 회중별 부담 제안액을 산정해 각 장로의 회 동의를 받습니다.</div>
+                <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">매년 7월 다음 봉사 연도 월 운영비 및 회중별 월 부담금 산정</span><span class="ref">S-42b 8~9항</span></div>
+                <div class="check-desc"><strong>연락 담당 회중 회계의 종</strong>이 직전 12개월분 S-44 자료를 <strong>운영 위원회</strong>에 제공하면, 운영위가 <strong>(연간 운영비 총액 ÷ 12 ÷ 모든 회중 총 전도인 수)</strong> 등 사전에 동의한 공평한 방식(고후 8:14 취지)으로 회중별 월 부담 제안액을 산정해 각 장로의 회 동의를 받습니다. <span class="note">(총액 일시불이 아닌 매달 분할 납부)</span></div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="cong">
+              <input type="checkbox" data-key="y4" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">매 봉사 연도 세계적인 활동 월 결의 헌금액 산정 및 회중 결의</span><span class="ref">S-27b 22~25항·부록 바</span></div>
+                <div class="check-desc"><strong>장로의 회</strong>가 지부에서 제안한 <strong>전도인 1인당 금액 × 활동적인 전도인 수</strong>로 월 헌금액을 계산한 뒤, 운영위 월 부담금 등 회중 재정 책임을 검토(더 많거나 적게 조정 가능)해 평일 집회에서 침례받은 사람 다수 결의로 승인받습니다. <span class="note">(매달 분할 송금 · 특정 달 부족 시 추가 헌금 요청 금지, 몇 달간 보충 검토)</span></div>
               </div>
             </label>
             <label class="check-item" data-scope="common">
               <input type="checkbox" data-key="y2" />
               <div class="check-body">
-                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">목표 잔고 재산정(12개월 S-30/S-44 기준) 및 승인 서류철 업데이트</span><span class="cfg-inline" data-cfg="targetBalance"></span><span class="ref">8·22·51항 / 10·36항</span></div>
-                <div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 12개월 정기 운영비 자료를 <strong>장로의 회(운영위는 3개 회중 장로의 회)</strong>에 제공하고, 승인된 새 목표 잔고·결의문·합의서를 각 <strong>승인 서류철</strong>에 보관(구버전은 보관용으로 이관)합니다.</div>
+                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">목표 잔고 재산정(12개월 S-30/S-44 기준) 및 승인 서류철 업데이트</span><span class="cfg-inline" data-cfg="targetBalance"></span><span class="ref">8~10·51항 / 10~12·36항</span></div>
+                <div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 직전 12개월 정기 운영비(<strong>초과 헌금·합의서 초과 송금·향후 대규모 지출 제외</strong>) + 다음 연도 증감 조정액을 12로 나눈 예상 월평균 지출액의 <strong>2~3배</strong>를 산정해 장로의 회 승인을 받고, 새 목표 잔고·결의문·합의서를 각 <strong>승인 서류철</strong>에 보관(구버전은 보관용 이관)합니다. <span class="note">(주의: 향후 대규모 지출을 미리 모으더라도 목표 잔고를 높여서는 안 되며, <code>향후 대규모 지출</code> 항목에 별도 기입 · 유지보수 훈련자 지침 없이 공사 기금 적립 금지)</span></div>
               </div>
             </label>
             <label class="check-item" data-scope="common">
