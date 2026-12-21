@@ -3128,23 +3128,45 @@
       const unpaidBills = loadBills()
         .filter((b) => b.paidMonth !== monthKey)
         .sort((a, b) => a.dueDay - b.dueDay);
+      let billsHtml = "";
       if (unpaidBills.length > 0) {
-        const billItems = unpaidBills.map((b) => {
+        const billRows = unpaidBills.map((b) => {
           const diff = b.dueDay - d;
-          const dLabel = diff < 0 ? `<span style="color:var(--danger);font-weight:800;">연체 ${Math.abs(diff)}일</span>`
-            : diff === 0 ? `<span style="color:var(--warn);font-weight:800;">오늘 마감</span>`
-            : `D-${diff}`;
-          const amtText = b.amount ? ` · ${b.amount}` : "";
-          return `[${b.scope}] ${b.name} (매월 ${b.dueDay}일 · ${dLabel}${amtText})`;
-        }).join(" / ");
-        alerts.push(`⏰ <strong>비자동이체 정기 지출 미납 (${unpaidBills.length}건)</strong>: ${billItems} <button type="button" class="form-ref-btn" onclick="goTo(5)">관리표 보기 ↗</button>`);
+          const scopeCls = b.scope === "운영위" ? "tag-khoc" : "tag-cong";
+          const dBadge = diff < 0
+            ? `<span class="tag" style="background:rgba(248,113,113,0.18);color:var(--danger);border:1px solid rgba(248,113,113,0.4);">연체 ${Math.abs(diff)}일</span>`
+            : diff === 0
+              ? `<span class="tag tag-warn">오늘 마감</span>`
+              : `<span class="tag tag-common">D-${diff}</span>`;
+          const amtText = b.amount ? `<span class="note">· ${b.amount}</span>` : "";
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 10px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid var(--border);">
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <span class="tag ${scopeCls}">${b.scope}</span>
+              <strong style="font-size:12.5px;color:var(--text);">${b.name}</strong>
+              <span class="note">매월 ${b.dueDay}일</span>
+              ${amtText}
+            </div>
+            ${dBadge}
+          </div>`;
+        }).join("");
+        billsHtml = `<div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12px;font-weight:700;color:var(--text);">⏰ 비자동이체 정기 지출 미납 (${unpaidBills.length}건)</span>
+            <button type="button" class="form-ref-btn" onclick="goTo(5)">관리표 보기 ↗</button>
+          </div>
+          ${billRows}
+        </div>`;
       }
-      if (alerts.length === 0) {
+      if (alerts.length === 0 && !billsHtml) {
         alerts.push(`✅ <strong>${y}년 ${m}월 ${d}일</strong>: 매주 헌금 입금 및 S-26 수시 기록을 진행하세요.`);
       }
-      el.innerHTML = `<div style="display:flex; flex-direction:column; gap:4px; width:100%;">
-        <div style="font-size:12px; font-weight:800; color:var(--warn);">📅 오늘(${y}.${m}.${d}) 기준 회계 일정 알림</div>
-        <div style="font-size:12.5px; line-height:1.55;">${alerts.join("<br/>")}</div>
+      const alertsHtml = alerts.map((a) =>
+        `<div style="padding:6px 10px;border-radius:8px;background:rgba(15,23,42,0.45);border:1px solid var(--border);font-size:12.5px;line-height:1.5;">${a}</div>`
+      ).join("");
+      el.innerHTML = `<div style="display:flex;flex-direction:column;gap:7px;width:100%;text-align:left;">
+        <div style="font-size:12.5px;font-weight:800;color:var(--warn);">📅 오늘(${y}.${m}.${d}) 기준 회계 일정 알림</div>
+        ${alertsHtml}
+        ${billsHtml}
       </div>`;
     }
     renderScheduleBanner();
