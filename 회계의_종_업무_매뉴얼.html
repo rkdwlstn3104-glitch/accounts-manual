@@ -1433,7 +1433,7 @@
               <input type="checkbox" data-key="w2" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">S-26 입금 기입(약호 입) 및 예금 전표 월별 회계철 보관</span><span class="ref">S-27b 14·33항</span></div>
-                <div class="check-desc"><strong>회중 회계의 종</strong>이 입금 당일 회중 S-26 같은 줄의 <code>현금/지출</code>과 <code>주 계좌/수입</code> 금액을 동일하게 적고, 예금 전표는 회중 월별 회계철에 순서대로 보관합니다.</div>
+                <div class="check-desc"><strong>회중 회계의 종</strong>이 입금 당일 회중 S-26 같은 줄의 <code>현금/지출</code>과 <code>주 계좌/수입</code> 금액을 동일하게 적고(다음 달에 입금한 경우 <strong>헌금을 수거한 달의 말일</strong> 입력), 예금 전표는 회중 월별 회계철에 순서대로 보관합니다.</div>
               </div>
             </label>
             <label class="check-item" data-scope="khoc">
@@ -1489,7 +1489,7 @@
               <input type="checkbox" data-key="m3" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">송금 진행 후 S-30 생성·월 마감 → 서기 전달 및 낭독 (매월 6일 전)</span><span class="ref">S-27b 40~45항 · JW Hub</span></div>
-                <div class="check-desc"><strong>회중 회계의 종</strong>이 송금 완료 후 S-30을 생성·마감(은행 내역서 전에도 가능)해 <strong>회중 서기</strong>에게 전달 → <strong>회중 조정자</strong>가 새 달 <strong>두 번째 평일 집회</strong>에서 낭독 마련.</div>
+                <div class="check-desc"><strong>회중 회계의 종</strong>이 <code>월 마감 준비</code>에서 지부 송금액 입력 후 송금 완료 → <code>보고서 생성 및 마감</code>으로 S-30을 생성(<code>보고서 인쇄</code>로 S-26·S-30·TO-62 출력 가능)해 <strong>회중 서기</strong>에게 전달 → <strong>회중 조정자</strong>가 새 달 <strong>두 번째 평일 집회</strong>에서 낭독 마련. *(마감 후 수정 시 <code>월 내역 다시 열기</code> 후 반드시 재마감)*</div>
               </div>
             </label>
             <label class="check-item" data-scope="khoc">
@@ -1806,12 +1806,97 @@
         </div>
       </section>
 
-      <!-- Slide 12: Handover Checklist -->
+      <!-- Slide 14: JW Hub Screen-by-Screen Guide (01~12 TXT Full Coverage) -->
       <section class="slide">
         <div class="slide-inner">
           <div class="slide-header">
             <div>
-              <div class="slide-kicker">14 · 업무 인수인계</div>
+              <div class="slide-kicker">14 · JW Hub 화면별 실무 가이드</div>
+              <h2 class="slide-title">💻 JW Hub 회계 도움말 전체 (01~12 실무 조작)</h2>
+            </div>
+            <span class="slide-sub">항목을 클릭하면 JW Hub 메뉴명과 세부 예외 처리 방법을 볼 수 있습니다</span>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-q">01·02. 회계 개요 · 최초 설정 (테스트 모드 vs 회계 설정 시작 · 권한 부여)</summary>
+              <div class="faq-a">
+                <ul>
+                  <li><strong>접근 권한 부여</strong>: JW Hub 홈 → <code>회중 정보 &gt; 책임 &gt; 회계</code>에서 회계의 종·서기·지불 형제 권한을 지정합니다.</li>
+                  <li><strong>개요 페이지</strong>: 자주 쓰는 회계 기능과 최근 활동 기록이 표시되며, 권한에 따라 일부 메뉴만 보입니다.</li>
+                  <li><strong>최초 1회 설정</strong>: 개요 페이지에서 <code>회계 설정 시작</code> 선택 → 안내 확인 후 <code>테스트 모드 사용</code>(연습용) 또는 <code>회계 설정 시작</code>을 선택해 1회만 설정합니다.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">03. 설정 관리 (기타 계좌 · 향후 대규모 지출 · 계좌 유형 · 초기 잔고 오류 수정 · 7일 알림)</summary>
+              <div class="faq-a">
+                <ul>
+                  <li><strong>기타 계좌 활성화/비활성화</strong>: 지부 보관 기금·예금 등 추적 시 <code>기타 계좌 &gt; 활성화</code> 사용 *(단, <strong>왕국회관 운영 위원회는 기타 계좌 사용 불가</strong>)*. 비활성화하려면 계좌 잔액이 반드시 <strong>0원</strong>이어야 하며, 마감 전까지는 <code>되돌리기</code> 가능합니다.</li>
+                  <li><strong>향후 대규모 지출</strong>: 월간 내역 보고에 표시할 예정 지출 설명을 추가·편집·비활성화할 수 있으며, 월 마감 시 <code>향후 대규모 지출 입력</code> 단계에서 대략적인 금액을 기입합니다.</li>
+                  <li><strong>일반 계좌 유형 변경</strong>: 언제든 <code>일반 설정 &gt; 편집</code>에서 <code>은행 계좌 ↔ 현금 보관함</code>을 바꿀 수 있습니다. *(현금 보관함 선택 시 일부 전자 기능 미지원)*</li>
+                  <li><strong>초기 잔고 오입력 수정</strong>: 첫 달 미마감 시 <code>설정 관리 &gt; 회계 &gt; 편집</code>에서 직접 수정. 이미 첫 달을 마감했다면 <code>월간 내역 &gt; 입출 내역 추가</code>에서 적게 입력 시 <code>추가된 기타 기금</code>, 많게 입력 시 <code>지불한 비용</code>으로 보정하고 <strong>비고란에 사유를 명시</strong>합니다.</li>
+                  <li><strong>입금 기한 초과 알림 주기</strong>: 헌금 수령 후 <strong>7일 이내</strong> 입금 미입력 시 알림이 뜨며, <code>경고 및 알림 &gt; 편집</code>에서 알림 주기를 변경·해제할 수 있습니다.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">04·05. 계좌에 입출 내역 추가 (7가지 입력 옵션 · 날짜 규칙 · 첨부 파일 10개)</summary>
+              <div class="faq-a">
+                <ul>
+                  <li><strong><code>월간 내역 &gt; 입출 내역 추가</code> 7가지 옵션</strong>: ① <code>수거한 헌금</code> ② <code>입금한 헌금</code> ③ <code>지출한 비용</code> ④ <code>전자 송금을 통해 받은 헌금</code> ⑤ <code>계좌 간 기금 이체</code> ⑥ <code>추가된 기타 기금</code> ⑦ <code>헌금으로 들어왔으나 반환된 수표</code> *(계좌 설정에 따라 표시 메뉴 상이)*</li>
+                  <li><strong>운영위 ‘수거한 헌금’</strong>: 목록에 없는 회중 기금은 <code>다른 회중 &gt; 회중 검색</code>으로 추가해 입력합니다.</li>
+                  <li><strong>입금한 헌금 날짜 규칙</strong>: 같은 달 입금 시 실제 입금일 입력, <strong>다음 달에 입금한 경우 헌금을 수거한 달의 말일</strong>을 입력합니다.</li>
+                  <li><strong>전자 송금 헌금</strong>: <code>donate.jw.org</code>·계좌이체·모바일 결제를 입력하며, 현금 보관함 계좌에서는 이 옵션이 보이지 않습니다.</li>
+                  <li><strong>첨부 파일</strong>: 모든 입출 내역 화면의 <code>단계: 첨부 파일</code>에서 영수증·계산서·전표 등을 건당 <strong>최대 10개</strong>까지 첨부할 수 있습니다.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">06·07. 월간 내역 조회 · 수정 · 삭제 · 취소/되돌리기</summary>
+              <div class="faq-a">
+                <ul>
+                  <li><strong>내역 조회</strong>: <code>월간 내역</code>(연도별 구분) → 해당 월 선택 → <code>현금 / 주 계좌 / 기타 계좌</code> 상세 내역 확인.</li>
+                  <li><strong>수정 · 삭제 조건</strong>: 해당 월이 <strong>편집 가능한 상태(미마감)</strong>여야 합니다. 이미 마감된 월을 고치려면 <code>월 내역 다시 열기</code>를 한 뒤 수정하고, 반드시 다시 마감해야 합니다.</li>
+                  <li><strong><code>삭제</code> vs <code>취소/되돌리기</code></strong>: 지출 내역 중 기금이 실제 계좌에 그대로 남아 있는 경우(예: 미사용 수표·미처리 이체)에는 <strong>마감된 월이라도</strong> 상세 페이지에서 <code>취소/되돌리기</code>를 실행합니다. 되돌려도 원래 기록은 감사 추적용으로 남습니다.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">08·09·10·11. 결의 헌금 · 월간 송금 · 월 마감 준비 · 보고서 생성/인쇄</summary>
+              <div class="faq-a">
+                <ul>
+                  <li><strong><code>지부로 보내는 헌금</code> 메뉴</strong>: 매달 지부로 보내기로 결의한 금액을 미리 입력해 두면 월 마감 시 자동 표시됩니다. *(승인 서류철에 결의서 사본 보관은 별도 필수)*</li>
+                  <li><strong><code>월 마감 준비</code></strong>: 해당 월의 <code>월간 내역 &gt; 월 마감 준비</code>에서 지부 송금액(초과 기금 포함)을 입력합니다. *(운영위는 지부 송금을 하지 않으므로 입력 금지)*</li>
+                  <li><strong><code>보고서 생성 및 마감</code> · <code>보고서 인쇄</code></strong>: 월간 송금 후 보고서 요약을 검토하고 <code>보고서 생성 및 마감</code>을 누릅니다. <code>보고서 인쇄</code>에서 <code>S-26</code>, <code>S-30</code>/<code>S-44</code>, <code>TO-62</code>를 선택해 출력합니다.</li>
+                  <li><strong><code>월 내역 다시 열기</code></strong>: 마감 후 오류나 비고 수정이 필요할 때 사용하며, 수정 완료 후 반드시 재마감합니다.</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">12. 주 계좌 검산 (검산 설정 및 첫 번째 검산 · 일치하는 거래 · 미결 거래)</summary>
+              <div class="faq-a">
+                <ul>
+                  <li><strong>첫 번째 검산 설정</strong>: JW Hub <code>주 계좌 검산</code>을 처음 시작할 때, 이전 달까지 이미 은행에서 처리 완료된 거래와 아직 은행에 반영되지 않은 <strong>미결 거래</strong>를 구분해 초기 기준을 맞춥니다.</li>
+                  <li><strong>매월 검산 순서</strong>: 서기에게 1차 사인된 은행 월 내역서 수령 → 내역서와 대조해 <code>일치하는 거래</code> 체크 → 은행 최종 잔액 입력 후 <strong>차액 0원</strong> 확인 → 불일치 시 중복·누락·은행 오류 점검 후 해결 안 되면 <strong>회중 서기</strong>에게 연락합니다.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 15: Handover Checklist -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">15 · 업무 인수인계</div>
               <h2 class="slide-title">🤝 빠르고 정확한 업무 인수인계 체크리스트</h2>
             </div>
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -1874,7 +1959,7 @@
         <div class="slide-inner">
           <div class="slide-header">
             <div>
-              <div class="slide-kicker">15 · 실제 양식 미리보기</div>
+              <div class="slide-kicker">16 · 실제 양식 미리보기</div>
               <h2 class="slide-title">📄 공식 회계 양식 및 지침 PDF 뷰어</h2>
             </div>
             <span class="slide-sub">버튼을 눌러 실제 양식을 바로 확인하거나 새 탭에서 크게 열 수 있습니다</span>
@@ -2098,8 +2183,9 @@
         items: [
           { idx: 11, icon: "🚨", label: "비상 대응" },
           { idx: 12, icon: "❓", label: "Q&A" },
-          { idx: 13, icon: "🤝", label: "인수인계" },
-          { idx: 14, icon: "📄", label: "실제 양식" }
+          { idx: 13, icon: "💻", label: "JW Hub 가이드" },
+          { idx: 14, icon: "🤝", label: "인수인계" },
+          { idx: 15, icon: "📄", label: "실제 양식" }
         ]
       }
     ];
