@@ -39,13 +39,13 @@
     /* Top Bar */
     .topbar {
       height: 56px;
-      padding: 0 20px;
+      padding: 0 14px;
       background: rgba(15, 23, 42, 0.95);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       z-index: 20;
     }
     .brand {
@@ -78,10 +78,11 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 7px;
       font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -92,17 +93,19 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       font-size: 13px;
       color: var(--muted);
+      white-space: nowrap;
     }
     .reset-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 8px;
       font-size: 12px;
+      white-space: nowrap;
       cursor: pointer;
     }
     .reset-btn:hover { color: var(--text); border-color: var(--accent); }
@@ -594,6 +597,7 @@
       border-radius: 12px;
       background: #1e293b;
     }
+    h3 code, .check-top code, .form-ref-btn { white-space: nowrap; }
     .note {
       color: var(--muted);
       font-size: 0.92em;
@@ -741,10 +745,11 @@
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: var(--accent);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
     }
     .config-btn:hover { background: var(--accent); color: #0f172a; }
@@ -794,7 +799,6 @@
       font-size: 12px;
       font-weight: 800;
       color: var(--accent);
-      text-transform: uppercase;
       letter-spacing: 0.04em;
       margin-top: 6px;
     }
@@ -907,6 +911,7 @@
       .nav-btn { padding: 8px 12px; font-size: 12.5px; flex-shrink: 0; }
       .bottom-status { font-size: 12px; padding: 6px 12px; }
       .pdf-frame { display: none; }
+      .form-open-link { display: none; }
       .mobile-pdf-hint {
         display: flex;
         flex-direction: column;
@@ -1236,7 +1241,7 @@
               <h3>3종 서류철 및 보관 기간 <span class="cfg-inline" data-cfg="storageLocation"></span></h3>
               <ul>
                 <li><strong>최근 서류철</strong>: 직전 검사 완료 3개월분 ~ 현재까지의 월별 회계철 (<code>S-26</code>, 전표, 영수증, <code>S-30</code>/<code>S-44</code>, 통장 내역서, <code>S-25b</code>/<code>S-45b</code>, 회중 <code>S-24</code>·<code>TO-62</code> 등).</li>
-                <li><strong>승인 서류철</strong> *(갱신 시 최신본만 남기고 구버전은 보관용 서류철로 이관)*:
+                <li><strong>승인 서류철</strong> <span class="note">(갱신 시 최신본만 남기고 구버전은 보관용 서류철로 이관)</span>:
                   <div style="margin-top:6px; display:flex; flex-direction:column; gap:6px; font-size:12.5px;">
                     <div><strong>1. 공통 보관 서류 (회중 · 운영위 각각 별도 보관)</strong>
                       <div style="padding-left:10px; margin-top:2px; line-height:1.6;">
@@ -1270,11 +1275,11 @@
               <div style="background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.28);border-radius:10px;padding:10px 12px;">
                 <div style="font-size:12px;font-weight:800;color:var(--accent);margin-bottom:6px;">🏛️ 회중 + 🏢 운영위 공통 사용 (6종)</div>
                 <ul style="font-size:12.5px;gap:4px;">
-                  <li><code>헌</code> 현금 수령 *(회중: 헌금함 / 운영위: 회중 현금 부담금)*</li>
-                  <li><code>헌전</code> 전자 송금 수령 *(회중: 전자 헌금 / 운영위: 회중 계좌이체 부담금)*</li>
+                  <li><code>헌</code> 현금 수령 <span class="note">(회중: 헌금함 / 운영위: 회중 현금 부담금)</span></li>
+                  <li><code>헌전</code> 전자 송금 수령 <span class="note">(회중: 전자 헌금 / 운영위: 회중 계좌이체 부담금)</span></li>
                   <li><code>이</code> 은행 이자</li>
-                  <li><code>입</code> 보유 현금 → 주 계좌 입금 *(월 보고 집계 제외)*</li>
-                  <li><code>비</code> 일반 비용·수수료 *(회중은 운영위 월 부담금 포함)*</li>
+                  <li><code>입</code> 보유 현금 → 주 계좌 입금 <span class="note">(월 보고 집계 제외)</span></li>
+                  <li><code>비</code> 일반 비용·수수료 <span class="note">(회중은 운영위 월 부담금 포함)</span></li>
                   <li><code>공</code> 유지보수 훈련자 승인 공사</li>
                 </ul>
               </div>
@@ -1293,7 +1298,7 @@
             <h3>💻 JW Hub 기본 설정 · 입력 · 수정 · 삭제 원칙 <span class="note">(온라인 회계 사용 시)</span></h3>
             <ul>
               <li><strong>최초 1회 설정 &amp; 권한</strong>: <code>회중 정보 &gt; 책임 &gt; 회계</code>에서 권한 부여 후, 개요 페이지에서 <code>테스트 모드 사용</code> 또는 <code>회계 설정 시작</code> 선택(1회만 설정).</li>
-              <li><strong>설정 관리 메뉴</strong>: ① <code>기타 계좌 활성화/비활성화</code> *(운영위 사용 불가 · 비활성화 전 잔액 0원 필수)* ② <code>향후 대규모 지출</code> 등록 ③ <code>일반 계좌 유형</code>(은행 계좌↔현금 보관함) 변경 ④ <code>입금 기한 초과 알림</code>(기본 7일) 주기 설정.</li>
+              <li><strong>설정 관리 메뉴</strong>: ① <code>기타 계좌 활성화/비활성화</code> <span class="note">(운영위 사용 불가 · 비활성화 전 잔액 0원 필수)</span> ② <code>향후 대규모 지출</code> 등록 ③ <code>일반 계좌 유형</code>(은행 계좌↔현금 보관함) 변경 ④ <code>입금 기한 초과 알림</code>(기본 7일) 주기 설정.</li>
               <li><strong>입출 내역 추가 7종 &amp; 첨부</strong>: <code>월간 내역 &gt; 입출 내역 추가</code>에서 ① 수거한 헌금 ② 입금한 헌금 ③ 지출한 비용 ④ 전자 송금을 통해 받은 헌금 ⑤ 계좌 간 기금 이체 ⑥ 추가된 기타 기금 ⑦ 반환된 수표 중 선택하며, 건당 영수증·전표 <strong>최대 10개</strong> 첨부 가능.</li>
               <li><strong>수정 · 삭제 · 되돌리기</strong>: 미마감(편집 가능) 월만 수정·삭제 가능하며, 마감된 월은 <code>월 내역 다시 열기</code> 후 수정하고 <strong>반드시 재마감</strong>. 지출 미처리 건은 마감 여부와 무관하게 <code>취소/되돌리기</code> 가능(원기록은 감사용 유지).</li>
             </ul>
@@ -1375,16 +1380,16 @@
             <h3>⏰ 비자동이체 정기 지출 · 납부 기한 관리표 <span class="tag tag-warn">연체료 예방</span> <span class="note">(설정 백업 시 함께 저장됩니다)</span></h3>
             <div class="cfg-grid" style="grid-template-columns: 95px 1.2fr 88px 105px 1.2fr auto; align-items: end;">
               <div class="cfg-field">
-                <label>구분</label>
+                <label for="billScope">구분</label>
                 <select id="billScope">
                   <option value="운영위">운영위</option>
                   <option value="회중">회중</option>
                 </select>
               </div>
-              <div class="cfg-field"><label>비용 항목명</label><input id="billName" placeholder="예: 건물 관리비, 청소 용역비" /></div>
-              <div class="cfg-field"><label>납부일</label><input id="billDueDay" type="number" min="1" max="31" placeholder="25" /></div>
-              <div class="cfg-field"><label>예상 금액</label><input id="billAmount" placeholder="예: 15만원" /></div>
-              <div class="cfg-field"><label>메모 (계좌·참고)</label><input id="billMemo" placeholder="예: 조정자 사인 · 가상계좌" /></div>
+              <div class="cfg-field"><label for="billName">비용 항목명</label><input id="billName" placeholder="예: 건물 관리비, 청소 용역비" /></div>
+              <div class="cfg-field"><label for="billDueDay">납부일</label><input id="billDueDay" type="number" min="1" max="31" placeholder="25" /></div>
+              <div class="cfg-field"><label for="billAmount">예상 금액</label><input id="billAmount" placeholder="예: 15만원" /></div>
+              <div class="cfg-field"><label for="billMemo">메모 (계좌·참고)</label><input id="billMemo" placeholder="예: 조정자 사인 · 가상계좌" /></div>
               <div style="display:flex; gap:6px; align-items:center;">
                 <button class="cfg-save" id="addBillBtn" type="button" style="height:34px; white-space:nowrap;">+ 추가</button>
                 <button class="reset-btn" id="cancelBillEditBtn" type="button" style="height:34px; display:none; white-space:nowrap;">취소</button>
@@ -1422,7 +1427,7 @@
               <input type="checkbox" data-key="d1" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">매 집회 헌금 수거 → S-24 작성 → 사진 업로드 → QR/링크 전자 확증</span><span class="ref">S-27b 12~13항 · 2026.06~</span></div>
-                <div class="check-desc">① 2명이 함께 계수·S-24 작성(0원 포함, 잔돈 교환은 입금 전 상호 입회) → ② <strong>대리인 수거 시</strong>: S-24 사진을 찍어 회계의 종에게 보내고 <strong>원본은 확증자에게 전달</strong> *(한 명이라도 인터넷 미접속 시 추후 입력·확증 가능)* → ③ <strong>회계의 종 클릭 순서</strong>: <code>월간 내역 &gt; 현재 월 &gt; 입출 내역 추가 &gt; 수거한 헌금</code> → <code>단계: 첨부 파일</code>(S-24 사진) → <code>단계: 입출 내역 세부 사항</code>(0원 시 “헌금함이 비어 있음”) → 확증자 입력 → <code>저장</code> → <code>거의 다 끝났습니다</code>의 QR/링크·S-24 원본 전달 → ④ <strong>확증자</strong>(기본 jw.org 계정)가 <code>단계: 입출금 기록</code>·<code>단계: 첨부 파일</code> 확인 후 완료(불일치 시 <code>문제가 있습니까?</code> 입력 → 회계의 종 <code>편집 &gt; 공유</code> 재발급, 확증 완료 후 편집 불가·원본 파기).</div>
+                <div class="check-desc">① 2명이 함께 계수·S-24 작성(0원 포함, 잔돈 교환은 입금 전 상호 입회) → ② <strong>대리인 수거 시</strong>: S-24 사진을 찍어 회계의 종에게 보내고 <strong>원본은 확증자에게 전달</strong> <span class="note">(한 명이라도 인터넷 미접속 시 추후 입력·확증 가능)</span> → ③ <strong>회계의 종 클릭 순서</strong>: <code>월간 내역 &gt; 현재 월 &gt; 입출 내역 추가 &gt; 수거한 헌금</code> → <code>단계: 첨부 파일</code>(S-24 사진) → <code>단계: 입출 내역 세부 사항</code>(0원 시 “헌금함이 비어 있음”) → 확증자 입력 → <code>저장</code> → <code>거의 다 끝났습니다</code>의 QR/링크·S-24 원본 전달 → ④ <strong>확증자</strong>(기본 jw.org 계정)가 <code>단계: 입출금 기록</code>·<code>단계: 첨부 파일</code> 확인 후 완료(불일치 시 <code>문제가 있습니까?</code> 입력 → 회계의 종 <code>편집 &gt; 공유</code> 재발급, 확증 완료 후 편집 불가·원본 파기).</div>
               </div>
             </label>
             <label class="check-item" data-scope="cong">
@@ -1436,14 +1441,14 @@
               <input type="checkbox" data-key="d3" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">3개 회중 부담금·부가 헌금·지부 기금 수령 (S-24 미작성)</span><span class="ref">S-42b 13·22항</span></div>
-                <div class="check-desc"><strong>연락 담당 회중 회계의 종</strong>이 3개 회중이 보낸 부담금·기금을 수령하되 S-24는 쓰지 않고, 계좌 이체는 운영위 S-26 <code>주 계좌/수입</code>(<code>헌전</code>), 현금은 <code>현금/수입</code>(<code>헌</code>)에 바로 적습니다. *(JW Hub <code>수거한 헌금</code> 입력 시 목록에 없는 타 회중은 <code>다른 회중 &gt; 회중 검색</code>으로 추가)*</div>
+                <div class="check-desc"><strong>연락 담당 회중 회계의 종</strong>이 3개 회중이 보낸 부담금·기금을 수령하되 S-24는 쓰지 않고, 계좌 이체는 운영위 S-26 <code>주 계좌/수입</code>(<code>헌전</code>), 현금은 <code>현금/수입</code>(<code>헌</code>)에 바로 적습니다. <span class="note">(JW Hub <code>수거한 헌금</code> 입력 시 목록에 없는 타 회중은 <code>다른 회중 &gt; 회중 검색</code>으로 추가)</span></div>
               </div>
             </label>
             <label class="check-item" data-scope="common">
               <input type="checkbox" data-key="d4" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">전자 송금 입금 확인(헌전) 및 S-26 날짜순 신속 기록</span><span class="ref">15·33항 / 13·22항</span></div>
-                <div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 전자 송금(<code>donate.jw.org</code>·계좌이체·모바일) 입금을 확인해 JW Hub <code>월간 내역 &gt; 입출 내역 추가 &gt; 전자 송금을 통해 받은 헌금</code> *(현금 보관함 계좌는 미표시)* 및 S-26 <code>주 계좌/수입</code>(<code>헌전</code>, 현금 칸 금지)에 적고, 회중은 내역서를 최근 서류철에 보관합니다.</div>
+                <div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 전자 송금(<code>donate.jw.org</code>·계좌이체·모바일) 입금을 확인해 JW Hub <code>월간 내역 &gt; 입출 내역 추가 &gt; 전자 송금을 통해 받은 헌금</code> <span class="note">(현금 보관함 계좌는 미표시)</span> 및 S-26 <code>주 계좌/수입</code>(<code>헌전</code>, 현금 칸 금지)에 적고, 회중은 내역서를 최근 서류철에 보관합니다.</div>
               </div>
             </label>
             <label class="check-item" data-scope="common">
@@ -1541,7 +1546,7 @@
               <input type="checkbox" data-key="m3" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">송금 진행 후 S-30 생성·월 마감 → 서기 전달 및 낭독 (매월 6일 전)</span><span class="ref">S-27b 40~45항 · JW Hub</span></div>
-                <div class="check-desc"><strong>회중 회계의 종</strong>이 <code>지부로 보내는 헌금</code>에 사전 등록된 결의액 확인 → <code>월 마감 준비</code>에서 지부 송금액(초과 기금 포함, 운영위는 입력 금지) 입력·송금 완료 → <code>향후 대규모 지출 입력</code> 확인 후 <code>보고서 생성 및 마감</code>으로 S-30 생성(<code>보고서 인쇄</code>로 S-26·S-30·TO-62 출력 가능) → <strong>회중 서기</strong> 전달 → <strong>회중 조정자</strong>가 새 달 <strong>두 번째 평일 집회</strong>에서 낭독 마련. *(마감 후 수정 시 <code>월 내역 다시 열기</code> 후 반드시 재마감)*</div>
+                <div class="check-desc"><strong>회중 회계의 종</strong>이 <code>지부로 보내는 헌금</code>에 사전 등록된 결의액 확인 → <code>월 마감 준비</code>에서 지부 송금액(초과 기금 포함, 운영위는 입력 금지) 입력·송금 완료 → <code>향후 대규모 지출 입력</code> 확인 후 <code>보고서 생성 및 마감</code>으로 S-30 생성(<code>보고서 인쇄</code>로 S-26·S-30·TO-62 출력 가능) → <strong>회중 서기</strong> 전달 → <strong>회중 조정자</strong>가 새 달 <strong>두 번째 평일 집회</strong>에서 낭독 마련. <span class="note">(마감 후 수정 시 <code>월 내역 다시 열기</code> 후 반드시 재마감)</span></div>
               </div>
             </label>
             <label class="check-item" data-scope="khoc">
@@ -1722,11 +1727,11 @@
               <strong style="font-size:13.5px; color:var(--accent);">🤖 궁금한 점 자동 답변 · 수정 등록 <span class="note">(질문 입력 후 ‘자동 답변’을 누르면 지침·FAQ 기반으로 답을 채워주며, 자유롭게 수정해 등록할 수 있습니다)</span></strong>
             </div>
             <div class="cfg-grid" style="grid-template-columns: 1fr auto; align-items: end;">
-              <div class="cfg-field"><label>궁금한 점 (질문)</label><input id="faqQInput" placeholder="예: 공개강연 연사 교통비는? / 은행 내역서 없이 마감 가능? / S-24 사본 파기는 누가?" /></div>
+              <div class="cfg-field"><label for="faqQInput">궁금한 점 (질문)</label><input id="faqQInput" placeholder="예: 공개강연 연사 교통비는? / 은행 내역서 없이 마감 가능? / S-24 사본 파기는 누가?" /></div>
               <button class="config-btn" id="autoAnswerBtn" type="button" style="height:34px; white-space:nowrap;">🤖 자동 답변</button>
             </div>
             <div class="cfg-grid" style="grid-template-columns: 1fr auto; align-items: end;">
-              <div class="cfg-field"><label>답변 (자동 생성 후 자유롭게 수정 가능)</label><textarea id="faqAInput" rows="2" placeholder="‘🤖 자동 답변’ 버튼을 누르면 지침에 맞는 답변이 자동으로 채워집니다. 필요한 부분을 수정한 뒤 등록하세요." style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:7px 10px; border-radius:8px; font-size:13px; font-family:inherit; resize:vertical;"></textarea></div>
+              <div class="cfg-field"><label for="faqAInput">답변 (자동 생성 후 자유롭게 수정 가능)</label><textarea id="faqAInput" rows="2" placeholder="‘🤖 자동 답변’ 버튼을 누르면 지침에 맞는 답변이 자동으로 채워집니다. 필요한 부분을 수정한 뒤 등록하세요." style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:7px 10px; border-radius:8px; font-size:13px; font-family:inherit; resize:vertical;"></textarea></div>
               <div style="display:flex; gap:6px; align-items:center;">
                 <button class="cfg-save" id="addFaqBtn" type="button" style="height:34px; white-space:nowrap;">+ Q&amp;A 등록</button>
                 <button class="reset-btn" id="cancelFaqEditBtn" type="button" style="height:34px; display:none; white-space:nowrap;">취소</button>
@@ -1895,9 +1900,9 @@
               <summary class="faq-q">03. 설정 관리 (기타 계좌 · 향후 대규모 지출 · 계좌 유형 · 초기 잔고 오류 수정 · 7일 알림)</summary>
               <div class="faq-a">
                 <ul>
-                  <li><strong>기타 계좌 활성화/비활성화</strong>: 지부 보관 기금·예금 등 추적 시 <code>기타 계좌 &gt; 활성화</code> 사용 *(단, <strong>왕국회관 운영 위원회는 기타 계좌 사용 불가</strong>)*. 비활성화하려면 계좌 잔액이 반드시 <strong>0원</strong>이어야 하며, 마감 전까지는 <code>되돌리기</code> 가능합니다.</li>
+                  <li><strong>기타 계좌 활성화/비활성화</strong>: 지부 보관 기금·예금 등 추적 시 <code>기타 계좌 &gt; 활성화</code> 사용 <span class="note">(단, <strong>왕국회관 운영 위원회는 기타 계좌 사용 불가</strong>)</span>. 비활성화하려면 계좌 잔액이 반드시 <strong>0원</strong>이어야 하며, 마감 전까지는 <code>되돌리기</code> 가능합니다.</li>
                   <li><strong>향후 대규모 지출</strong>: 월간 내역 보고에 표시할 예정 지출 설명을 추가·편집·비활성화할 수 있으며, 월 마감 시 <code>향후 대규모 지출 입력</code> 단계에서 대략적인 금액을 기입합니다.</li>
-                  <li><strong>일반 계좌 유형 변경</strong>: 언제든 <code>일반 설정 &gt; 편집</code>에서 <code>은행 계좌 ↔ 현금 보관함</code>을 바꿀 수 있습니다. *(현금 보관함 선택 시 일부 전자 기능 미지원)*</li>
+                  <li><strong>일반 계좌 유형 변경</strong>: 언제든 <code>일반 설정 &gt; 편집</code>에서 <code>은행 계좌 ↔ 현금 보관함</code>을 바꿀 수 있습니다. <span class="note">(현금 보관함 선택 시 일부 전자 기능 미지원)</span></li>
                   <li><strong>초기 잔고 오입력 수정</strong>: 첫 달 미마감 시 <code>설정 관리 &gt; 회계 &gt; 편집</code>에서 직접 수정. 이미 첫 달을 마감했다면 <code>월간 내역 &gt; 입출 내역 추가</code>에서 적게 입력 시 <code>추가된 기타 기금</code>, 많게 입력 시 <code>지불한 비용</code>으로 보정하고 <strong>비고란에 사유를 명시</strong>합니다.</li>
                   <li><strong>입금 기한 초과 알림 주기</strong>: 헌금 수령 후 <strong>7일 이내</strong> 입금 미입력 시 알림이 뜨며, <code>경고 및 알림 &gt; 편집</code>에서 알림 주기를 변경·해제할 수 있습니다.</li>
                 </ul>
@@ -1908,7 +1913,7 @@
               <summary class="faq-q">04. 계좌에 입출 내역 추가 (7가지 입력 옵션 · 날짜 규칙 · 첨부 파일 10개)</summary>
               <div class="faq-a">
                 <ul>
-                  <li><strong><code>월간 내역 &gt; 입출 내역 추가</code> 7가지 옵션</strong>: ① <code>수거한 헌금</code> ② <code>입금한 헌금</code> ③ <code>지출한 비용</code> ④ <code>전자 송금을 통해 받은 헌금</code> ⑤ <code>계좌 간 기금 이체</code> ⑥ <code>추가된 기타 기금</code> ⑦ <code>헌금으로 들어왔으나 반환된 수표</code> *(계좌 설정에 따라 표시 메뉴 상이)*</li>
+                  <li><strong><code>월간 내역 &gt; 입출 내역 추가</code> 7가지 옵션</strong>: ① <code>수거한 헌금</code> ② <code>입금한 헌금</code> ③ <code>지출한 비용</code> ④ <code>전자 송금을 통해 받은 헌금</code> ⑤ <code>계좌 간 기금 이체</code> ⑥ <code>추가된 기타 기금</code> ⑦ <code>헌금으로 들어왔으나 반환된 수표</code> <span class="note">(계좌 설정에 따라 표시 메뉴 상이)</span></li>
                   <li><strong>운영위 ‘수거한 헌금’</strong>: 목록에 없는 회중 기금은 <code>다른 회중 &gt; 회중 검색</code>으로 추가해 입력합니다.</li>
                   <li><strong>입금한 헌금 날짜 규칙</strong>: 같은 달 입금 시 실제 입금일 입력, <strong>다음 달에 입금한 경우 헌금을 수거한 달의 말일</strong>을 입력합니다.</li>
                   <li><strong>전자 송금 헌금</strong>: <code>donate.jw.org</code>·계좌이체·모바일 결제를 입력하며, 현금 보관함 계좌에서는 이 옵션이 보이지 않습니다.</li>
@@ -1923,8 +1928,8 @@
                 <ul>
                   <li><strong>원칙 및 예외</strong>: 매 집회 직후 회계의 종(또는 대리인)과 금액 확증자 2명이 함께 계수·S-24 작성 후 바로 입력합니다. 단, <strong>두 형제 중 한 명이라도 인터넷에 접속할 수 없는 경우</strong>에는 입력·확인 절차를 <strong>추후에 완료</strong>할 수 있습니다.</li>
                   <li><strong>대리인이 수거한 경우</strong>: 대리인이 회계 접근 권한이 없다면 <code>S-24</code> 사진을 찍어 회계의 종에게 보내주고, <strong><code>S-24</code> 원본은 금액 확증자에게 전달</strong>합니다.</li>
-                  <li><strong>회계의 종 클릭 순서</strong>: <code>JW Hub 회계 접속</code> → 메뉴에서 <code>월간 내역</code> 선택 → <code>현재 월</code> 선택 → <code>입출 내역 추가</code> *(또는 개요 페이지에서 선택)* → <code>수거한 헌금</code> 선택 → <code>단계: 첨부 파일</code>(<code>S-24</code> 사진 업로드, 미촬영 시 바로 촬영) → <code>단계: 입출 내역 세부 사항</code>(일자·금액 입력, 0원 시 <code>헌금함이 비어 있음</code> 선택) → <code>누가 이 기록을 확증할 것입니까?</code>에 확증자 입력 → <code>저장</code> → <code>거의 다 끝났습니다</code> 페이지의 <strong>QR 코드/링크</strong>와 <strong><code>S-24</code> 원본</strong>을 확증자에게 전달.</li>
-                  <li><strong>금액 확증자 확인</strong>: 기본 <code>jw.org</code> 계정 필수 *(없으면 서기 또는 승인된 다른 형제에게 사본 전달)*. QR/링크 접속 → <code>단계: 입출금 기록</code>(금액 일치 시 <code>예</code>, 불일치 시 <code>아니오</code> + <code>문제가 있습니까?</code>에 사유 입력 후 회계의 종에게 알림) → <code>단계: 첨부 파일</code>(사진 선명·일치 여부 표시 후 <code>저장</code>) → 확증 후 원본 파기 가능.</li>
+                  <li><strong>회계의 종 클릭 순서</strong>: <code>JW Hub 회계 접속</code> → 메뉴에서 <code>월간 내역</code> 선택 → <code>현재 월</code> 선택 → <code>입출 내역 추가</code> <span class="note">(또는 개요 페이지에서 선택)</span> → <code>수거한 헌금</code> 선택 → <code>단계: 첨부 파일</code>(<code>S-24</code> 사진 업로드, 미촬영 시 바로 촬영) → <code>단계: 입출 내역 세부 사항</code>(일자·금액 입력, 0원 시 <code>헌금함이 비어 있음</code> 선택) → <code>누가 이 기록을 확증할 것입니까?</code>에 확증자 입력 → <code>저장</code> → <code>거의 다 끝났습니다</code> 페이지의 <strong>QR 코드/링크</strong>와 <strong><code>S-24</code> 원본</strong>을 확증자에게 전달.</li>
+                  <li><strong>금액 확증자 확인</strong>: 기본 <code>jw.org</code> 계정 필수 <span class="note">(없으면 서기 또는 승인된 다른 형제에게 사본 전달)</span>. QR/링크 접속 → <code>단계: 입출금 기록</code>(금액 일치 시 <code>예</code>, 불일치 시 <code>아니오</code> + <code>문제가 있습니까?</code>에 사유 입력 후 회계의 종에게 알림) → <code>단계: 첨부 파일</code>(사진 선명·일치 여부 표시 후 <code>저장</code>) → 확증 후 원본 파기 가능.</li>
                   <li><strong>수정 · 재공유 · 삭제</strong>: 확증 전에는 <code>월간 내역 &gt; 해당 월 &gt; 수입 아래 수거한 헌금 &gt; 편집 &gt; 저장 &gt; 공유</code>로 새 QR/링크를 보낼 수 있으나, <strong>확증을 마치면 더는 편집 불가</strong>. <code>S-24</code> 원본 오류 시 새로 작성해 사진 추가 업로드(기존 사진도 감사용으로 보존). <code>삭제</code> 시 <code>S-30</code>엔 빠지나 <code>삭제된 입출 내역</code>에 감사용으로 남습니다.</li>
                 </ul>
               </div>
@@ -1945,8 +1950,8 @@
               <summary class="faq-q">08·09·10·11. 결의 헌금 · 월간 송금 · 월 마감 준비 · 보고서 생성/인쇄</summary>
               <div class="faq-a">
                 <ul>
-                  <li><strong><code>지부로 보내는 헌금</code> 메뉴</strong>: 매달 지부로 보내기로 결의한 금액을 미리 입력해 두면 월 마감 시 자동 표시됩니다. *(승인 서류철에 결의서 사본 보관은 별도 필수)*</li>
-                  <li><strong><code>월 마감 준비</code></strong>: 해당 월의 <code>월간 내역 &gt; 월 마감 준비</code>에서 지부 송금액(초과 기금 포함)을 입력합니다. *(운영위는 지부 송금을 하지 않으므로 입력 금지)*</li>
+                  <li><strong><code>지부로 보내는 헌금</code> 메뉴</strong>: 매달 지부로 보내기로 결의한 금액을 미리 입력해 두면 월 마감 시 자동 표시됩니다. <span class="note">(승인 서류철에 결의서 사본 보관은 별도 필수)</span></li>
+                  <li><strong><code>월 마감 준비</code></strong>: 해당 월의 <code>월간 내역 &gt; 월 마감 준비</code>에서 지부 송금액(초과 기금 포함)을 입력합니다. <span class="note">(운영위는 지부 송금을 하지 않으므로 입력 금지)</span></li>
                   <li><strong><code>보고서 생성 및 마감</code> · <code>보고서 인쇄</code></strong>: 월간 송금 후 보고서 요약을 검토하고 <code>보고서 생성 및 마감</code>을 누릅니다. <code>보고서 인쇄</code>에서 <code>S-26</code>, <code>S-30</code>/<code>S-44</code>, <code>TO-62</code>를 선택해 출력합니다.</li>
                   <li><strong><code>월 내역 다시 열기</code></strong>: 마감 후 오류나 비고 수정이 필요할 때 사용하며, 수정 완료 후 반드시 재마감합니다.</li>
                 </ul>
@@ -2022,7 +2027,7 @@
               <input type="checkbox" data-key="h6" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-common">매뉴얼 설정 인계</span><span class="check-title">PC · 핸드폰 동기화 및 후임자에게 회중 설정·목록 넘기기</span></div>
-                <div class="check-desc"><strong>전임 회계의 종</strong>이 상단 <code>⚙️ 회중·담당자 설정</code> → <code>🔗 설정 공유 링크 복사</code>를 눌러 카톡·메신저로 <strong>신임 회계의 종(또는 본인 핸드폰)</strong>에게 보내면, 받는 기기에서 링크를 여는 즉시 회중 설정·정기 지출 목록·Q&amp;A가 그대로 적용됩니다. *(<code>💾 설정 백업하기</code> JSON 파일로도 동일하게 전달 가능)*</div>
+                <div class="check-desc"><strong>전임 회계의 종</strong>이 상단 <code>⚙️ 회중·담당자 설정</code> → <code>🔗 설정 공유 링크 복사</code>를 눌러 카톡·메신저로 <strong>신임 회계의 종(또는 본인 핸드폰)</strong>에게 보내면, 받는 기기에서 링크를 여는 즉시 회중 설정·정기 지출 목록·Q&amp;A가 그대로 적용됩니다. <span class="note">(<code>💾 설정 백업하기</code> JSON 파일로도 동일하게 전달 가능)</span></div>
               </div>
             </label>
             <label class="check-item" data-scope="common">
@@ -2081,7 +2086,7 @@
     <button class="nav-btn" id="nextBtn">다음 →</button>
   </footer>
 
-  <div class="info-modal-backdrop" id="infoModalBackdrop" role="dialog" aria-modal="true">
+  <div class="info-modal-backdrop" id="infoModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
     <div class="info-modal">
       <div class="info-modal-head">
         <h3 id="infoModalTitle">양식 안내</h3>
@@ -2091,63 +2096,63 @@
     </div>
   </div>
 
-  <div class="info-modal-backdrop" id="configModalBackdrop" role="dialog" aria-modal="true">
+  <div class="info-modal-backdrop" id="configModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="configModalTitle">
     <div class="info-modal cfg-modal">
       <div class="info-modal-head">
-        <h3>⚙️ 우리 회중 · 담당자 설정 (백업 파일 지원)</h3>
+        <h3 id="configModalTitle">⚙️ 우리 회중 · 담당자 설정 (백업 파일 지원)</h3>
         <button class="info-modal-close" id="configModalClose" type="button">닫기 (Esc)</button>
       </div>
 
       <div class="cfg-section-title">1. 회중 및 왕국회관 기본 정보</div>
       <div class="cfg-grid">
-        <div class="cfg-field"><label>회중명</label><input id="cfg_congName" placeholder="예: 경기 안성 남부 회중" /></div>
-        <div class="cfg-field"><label>회중 번호 (5자리)</label><input id="cfg_congNumber" placeholder="예: 12345" /></div>
+        <div class="cfg-field"><label for="cfg_congName">회중명</label><input id="cfg_congName" placeholder="예: 경기 안성 남부 회중" /></div>
+        <div class="cfg-field"><label for="cfg_congNumber">회중 번호 (5자리)</label><input id="cfg_congNumber" placeholder="예: 12345" /></div>
         <div class="cfg-field">
-          <label>왕국회관 사용 형태</label>
+          <label for="cfg_hallMode">왕국회관 사용 형태</label>
           <select id="cfg_hallMode">
             <option value="shared">다중 회중 공동 사용 (연락 담당 · 운영위 겸임)</option>
             <option value="shared_member">다중 회중 공동 사용 (일반 참여 회중 · 운영위 비겸임)</option>
             <option value="single">단독 사용 회중</option>
           </select>
         </div>
-        <div class="cfg-field"><label>공동 사용 회중 목록</label><input id="cfg_sharedCongs" placeholder="예: A회중, B회중, C회중" /></div>
+        <div class="cfg-field"><label for="cfg_sharedCongs">공동 사용 회중 목록</label><input id="cfg_sharedCongs" placeholder="예: A회중, B회중, C회중" /></div>
       </div>
 
       <div class="cfg-section-title">2. 지정 담당자 및 책임자 명단</div>
       <div class="cfg-grid">
-        <div class="cfg-field"><label>서기 (감독자)</label><input id="cfg_secretary" placeholder="성함 / 연락처" /></div>
-        <div class="cfg-field"><label>회계의 종</label><input id="cfg_accountsServant" placeholder="성함 / 연락처" /></div>
-        <div class="cfg-field"><label>장로의 회 조정자</label><input id="cfg_congCoord" placeholder="성함" /></div>
-        <div class="cfg-field"><label>운영 위원회 조정자</label><input id="cfg_khocCoord" placeholder="성함" /></div>
-        <div class="cfg-field"><label>조정자 부재 시 대리인 (회중 / 운영위)</label><input id="cfg_coordDeputy" placeholder="예: 회중 ○○○ 장로 / 운영위 ○○○ 장로" /></div>
-        <div class="cfg-field"><label>금융 실시간 알림 수신자 (이체·카드·설정변경)</label><input id="cfg_alertReceiver" placeholder="예: 서기 (실시간 SMS/앱 알림 수신)" /></div>
-        <div class="cfg-field full"><label>주 계좌 지불 권한 형제 (2~5명) · 카드 소지자 · 도장 보관자</label><input id="cfg_payers" placeholder="예: 홍길동(주카드), 김철수(보조카드), 이영희(도장)" /></div>
-        <div class="cfg-field full"><label>헌금 수거·계수 로테이션(2명) / 분기 검사자</label><input id="cfg_collectors" placeholder="예: 매월 봉사의 종 로테이션 / 검사자: 장로 순환" /></div>
+        <div class="cfg-field"><label for="cfg_secretary">서기 (감독자)</label><input id="cfg_secretary" placeholder="성함 / 연락처" /></div>
+        <div class="cfg-field"><label for="cfg_accountsServant">회계의 종</label><input id="cfg_accountsServant" placeholder="성함 / 연락처" /></div>
+        <div class="cfg-field"><label for="cfg_congCoord">장로의 회 조정자</label><input id="cfg_congCoord" placeholder="성함" /></div>
+        <div class="cfg-field"><label for="cfg_khocCoord">운영 위원회 조정자</label><input id="cfg_khocCoord" placeholder="성함" /></div>
+        <div class="cfg-field"><label for="cfg_coordDeputy">조정자 부재 시 대리인 (회중 / 운영위)</label><input id="cfg_coordDeputy" placeholder="예: 회중 ○○○ 장로 / 운영위 ○○○ 장로" /></div>
+        <div class="cfg-field"><label for="cfg_alertReceiver">금융 실시간 알림 수신자 (이체·카드·설정변경)</label><input id="cfg_alertReceiver" placeholder="예: 서기 (실시간 SMS/앱 알림 수신)" /></div>
+        <div class="cfg-field full"><label for="cfg_payers">주 계좌 지불 권한 형제 (2~5명) · 카드 소지자 · 도장 보관자</label><input id="cfg_payers" placeholder="예: 홍길동(주카드), 김철수(보조카드), 이영희(도장)" /></div>
+        <div class="cfg-field full"><label for="cfg_collectors">헌금 수거·계수 로테이션(2명) / 분기 검사자</label><input id="cfg_collectors" placeholder="예: 매월 봉사의 종 로테이션 / 검사자: 장로 순환" /></div>
       </div>
 
       <div class="cfg-section-title">3. 회중 결의 기준 · 운영 방식 · 보관 위치</div>
       <div class="cfg-grid">
-        <div class="cfg-field"><label>조정자 1회 승인 한도 (회중 / 운영위)</label><input id="cfg_limits" placeholder="예: 회중 30만원 / 운영위 50만원" /></div>
-        <div class="cfg-field"><label>승인된 목표 잔고 (회중 / 운영위 · 월평균 2~3배)</label><input id="cfg_targetBalance" placeholder="예: 회중 200만원 / 운영위 300만원" /></div>
-        <div class="cfg-field"><label>월 결의 헌금 / 왕국회관 부담금</label><input id="cfg_monthlyAmounts" placeholder="예: 세계적 활동 50만원 / 운영위 40만원" /></div>
-        <div class="cfg-field"><label>3종 서류철 · 영구 서류 보관 위치</label><input id="cfg_storageLocation" placeholder="예: 왕국회관 서기실 2번 캐비닛" /></div>
+        <div class="cfg-field"><label for="cfg_limits">조정자 1회 승인 한도 (회중 / 운영위)</label><input id="cfg_limits" placeholder="예: 회중 30만원 / 운영위 50만원" /></div>
+        <div class="cfg-field"><label for="cfg_targetBalance">승인된 목표 잔고 (회중 / 운영위 · 월평균 2~3배)</label><input id="cfg_targetBalance" placeholder="예: 회중 200만원 / 운영위 300만원" /></div>
+        <div class="cfg-field"><label for="cfg_monthlyAmounts">월 결의 헌금 / 왕국회관 부담금</label><input id="cfg_monthlyAmounts" placeholder="예: 세계적 활동 50만원 / 운영위 40만원" /></div>
+        <div class="cfg-field"><label for="cfg_storageLocation">3종 서류철 · 영구 서류 보관 위치</label><input id="cfg_storageLocation" placeholder="예: 왕국회관 서기실 2번 캐비닛" /></div>
         <div class="cfg-field">
-          <label>현금 헌금 입금 주기 (S-27b 14항)</label>
+          <label for="cfg_depositCycle">현금 헌금 입금 주기 (S-27b 14항)</label>
           <select id="cfg_depositCycle">
             <option value="weekly">매주 입금 (원칙)</option>
             <option value="monthly">월 1회 입금 (봉사 위원회 서명 승인)</option>
           </select>
         </div>
         <div class="cfg-field">
-          <label>JW Hub 회계(S-26) 사용 여부</label>
+          <label for="cfg_hubMode">JW Hub 회계(S-26) 사용 여부</label>
           <select id="cfg_hubMode">
             <option value="both">회중·운영위 모두 JW Hub 사용</option>
             <option value="cong_only">회중만 JW Hub 사용 / 운영위 수기</option>
             <option value="paper">수기 작성 (S-26 종이/PDF)</option>
           </select>
         </div>
-        <div class="cfg-field full"><label>목표 잔고 초과 기금 처리 기준</label><input id="cfg_excessPolicy" placeholder="예: 수개월 초과 시 연락 담당 회중 경유 세계적 활동 송금" /></div>
-        <div class="cfg-field full"><label>비자동이체 정기 지출 · 납부일 메모</label><input id="cfg_manualBillsNote" placeholder="예: 건물 관리비(매월 25일), 운영위 부담금(매월 28일)" /></div>
+        <div class="cfg-field full"><label for="cfg_excessPolicy">목표 잔고 초과 기금 처리 기준</label><input id="cfg_excessPolicy" placeholder="예: 수개월 초과 시 연락 담당 회중 경유 세계적 활동 송금" /></div>
+        <div class="cfg-field full"><label for="cfg_manualBillsNote">비자동이체 정기 지출 · 납부일 메모</label><input id="cfg_manualBillsNote" placeholder="예: 건물 관리비(매월 25일), 운영위 부담금(매월 28일)" /></div>
       </div>
 
       <div class="cfg-actions">
@@ -2162,34 +2167,34 @@
     </div>
   </div>
 
-  <div class="info-modal-backdrop" id="calcModalBackdrop" role="dialog" aria-modal="true">
+  <div class="info-modal-backdrop" id="calcModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="calcModalTitle">
     <div class="info-modal cfg-modal">
       <div class="info-modal-head">
-        <h3>🧮 목표 잔고 &amp; 월말 잔고 검산 계산기</h3>
+        <h3 id="calcModalTitle">🧮 목표 잔고 &amp; 월말 잔고 검산 계산기</h3>
         <button class="info-modal-close" id="calcModalClose" type="button">닫기 (Esc)</button>
       </div>
       <div class="cfg-section-title">1. 연 1회 목표 잔고 계산기 (S-27b 8항 / S-42b 10항)</div>
       <div class="cfg-grid">
-        <div class="cfg-field"><label>직전 12개월 총 지출 (S-30 [ㅁ] / S-44 [ㄷ])</label><input id="calc_totalExp" type="number" placeholder="예: 24000000" /></div>
-        <div class="cfg-field"><label>제외 지출 (초과 헌금 · 합의서 초과 · 대규모 지출)</label><input id="calc_exclExp" type="number" placeholder="예: 6000000" /></div>
-        <div class="cfg-field"><label>다음 연도 예상 증감 조정액 (+/-)</label><input id="calc_adjExp" type="number" value="0" /></div>
-        <div class="cfg-field"><label>계산 결과 (예상 월평균 × 2~3배)</label><input id="calc_targetResult" readonly style="color:var(--cong); font-weight:800;" placeholder="숫자 입력 시 자동 계산" /></div>
+        <div class="cfg-field"><label for="calc_totalExp">직전 12개월 총 지출 (S-30 [ㅁ] / S-44 [ㄷ])</label><input id="calc_totalExp" type="number" placeholder="예: 24000000" /></div>
+        <div class="cfg-field"><label for="calc_exclExp">제외 지출 (초과 헌금 · 합의서 초과 · 대규모 지출)</label><input id="calc_exclExp" type="number" placeholder="예: 6000000" /></div>
+        <div class="cfg-field"><label for="calc_adjExp">다음 연도 예상 증감 조정액 (+/-)</label><input id="calc_adjExp" type="number" value="0" /></div>
+        <div class="cfg-field"><label for="calc_targetResult">계산 결과 (예상 월평균 × 2~3배)</label><input id="calc_targetResult" readonly style="color:var(--cong); font-weight:800;" placeholder="숫자 입력 시 자동 계산" /></div>
       </div>
       <div class="cfg-section-title">2. 월말 잔고 검산기 (S-26 ↔ S-30/S-44 ↔ 은행)</div>
       <div class="cfg-grid">
-        <div class="cfg-field"><label>월초 기금 총액 (전월 말 잔고)</label><input id="calc_beginBal" type="number" placeholder="예: 2000000" /></div>
-        <div class="cfg-field"><label>당월 총 수입 (입금 약호 ‘입’ 제외)</label><input id="calc_monthIn" type="number" placeholder="예: 1500000" /></div>
-        <div class="cfg-field"><label>당월 총 지출 (입금 약호 ‘입’ 제외)</label><input id="calc_monthOut" type="number" placeholder="예: 1200000" /></div>
-        <div class="cfg-field"><label>은행 월 내역서 최종 잔액</label><input id="calc_bankBal" type="number" placeholder="예: 2300000" /></div>
+        <div class="cfg-field"><label for="calc_beginBal">월초 기금 총액 (전월 말 잔고)</label><input id="calc_beginBal" type="number" placeholder="예: 2000000" /></div>
+        <div class="cfg-field"><label for="calc_monthIn">당월 총 수입 (입금 약호 ‘입’ 제외)</label><input id="calc_monthIn" type="number" placeholder="예: 1500000" /></div>
+        <div class="cfg-field"><label for="calc_monthOut">당월 총 지출 (입금 약호 ‘입’ 제외)</label><input id="calc_monthOut" type="number" placeholder="예: 1200000" /></div>
+        <div class="cfg-field"><label for="calc_bankBal">은행 월 내역서 최종 잔액</label><input id="calc_bankBal" type="number" placeholder="예: 2300000" /></div>
       </div>
       <div class="cfg-banner" id="calcReconResult" style="display:flex;"><span>월말 계산 잔액 및 은행 차액이 여기에 표시됩니다.</span></div>
     </div>
   </div>
 
-  <div class="info-modal-backdrop" id="preAuditModalBackdrop" role="dialog" aria-modal="true">
+  <div class="info-modal-backdrop" id="preAuditModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="preAuditModalTitle">
     <div class="info-modal cfg-modal">
       <div class="info-modal-head">
-        <h3>✅ 분기 검사(S-25b · S-45b) 제출 전 자가 점검표</h3>
+        <h3 id="preAuditModalTitle">✅ 분기 검사(S-25b · S-45b) 제출 전 자가 점검표</h3>
         <button class="info-modal-close" id="preAuditModalClose" type="button">닫기 (Esc)</button>
       </div>
       <div class="cfg-banner" id="preAuditScore"><span>점검 진행률: 0 / 8</span></div>
@@ -2206,14 +2211,14 @@
     </div>
   </div>
 
-  <div class="info-modal-backdrop" id="searchModalBackdrop" role="dialog" aria-modal="true">
+  <div class="info-modal-backdrop" id="searchModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
     <div class="info-modal cfg-modal">
       <div class="info-modal-head">
-        <h3>🔍 전체 매뉴얼 통합 검색 (Ctrl + K)</h3>
+        <h3 id="searchModalTitle">🔍 전체 매뉴얼 통합 검색 (Ctrl + K)</h3>
         <button class="info-modal-close" id="searchModalClose" type="button">닫기 (Esc)</button>
       </div>
       <div class="cfg-field">
-        <input id="globalSearchInput" type="search" placeholder="검색어를 입력하세요 (예: 연사 교통비, 4개월, 도장, 약호 공, 검산)" />
+        <input id="globalSearchInput" type="search" aria-label="전체 매뉴얼 검색어 입력" placeholder="검색어를 입력하세요 (예: 연사 교통비, 4개월, 도장, 약호 공, 검산)" />
       </div>
       <div id="globalSearchResults" style="display:flex; flex-direction:column; gap:8px; max-height:52vh; overflow-y:auto;"></div>
     </div>
@@ -2354,10 +2359,12 @@
       }
     }
 
-    // Workflow diagram node click -> jump to detail slide/tab + show return button
+    // Workflow diagram node click & keyboard accessibility -> jump to detail slide/tab + show return button
     const backFlowBtn = document.getElementById("backFlowBtn");
     document.querySelectorAll(".flow-node[data-go-slide]").forEach((node) => {
-      node.addEventListener("click", (e) => {
+      node.setAttribute("tabindex", "0");
+      node.setAttribute("role", "button");
+      const activateNode = (e) => {
         if (e.target.closest(".form-ref-btn")) return;
         const targetSlide = Number(node.dataset.goSlide);
         const targetRp = node.dataset.goRp;
@@ -2367,6 +2374,13 @@
         }
         backFlowBtn.style.display = "inline-flex";
         goTo(targetSlide);
+      };
+      node.addEventListener("click", activateNode);
+      node.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activateNode(e);
+        }
       });
     });
     backFlowBtn.addEventListener("click", () => {
@@ -2526,6 +2540,7 @@
     }
 
     function setActiveForm(src) {
+      src = src || "./S-26_KO.pdf";
       activeFormSrc = src;
       pdfOpenLink.href = src;
       const mBtn = document.getElementById("mobilePdfOpenBtn");
@@ -2563,7 +2578,7 @@
       }
     });
 
-    document.querySelectorAll(".form-tab").forEach((tab) => {
+    document.querySelectorAll("#formTabs .form-tab").forEach((tab) => {
       tab.addEventListener("click", () => setActiveForm(tab.dataset.src));
     });
 
