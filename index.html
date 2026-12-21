@@ -2985,6 +2985,7 @@
     }
     function saveBills(list) {
       safeSet(BILLS_KEY, JSON.stringify(list));
+      if (typeof renderScheduleBanner === "function") renderScheduleBanner();
     }
     function renderBills() {
       const tbody = document.getElementById("billsTbody");
@@ -3124,9 +3125,19 @@
         alerts.push(`📊 <strong>7월 연례 산정</strong>: 다음 봉사 연도 운영위 월 운영비·3개 회중 부담금 산정`);
       }
       const monthKey = getCurrentMonthKey();
-      const unpaidUrgent = loadBills().filter((b) => b.paidMonth !== monthKey && (b.dueDay - d) <= 3);
-      if (unpaidUrgent.length > 0) {
-        alerts.push(`⏰ <strong>비자동이체 관리비 임박/연체</strong>: ${unpaidUrgent.length}건 (지출 처리 기준 탭 확인)`);
+      const unpaidBills = loadBills()
+        .filter((b) => b.paidMonth !== monthKey)
+        .sort((a, b) => a.dueDay - b.dueDay);
+      if (unpaidBills.length > 0) {
+        const billItems = unpaidBills.map((b) => {
+          const diff = b.dueDay - d;
+          const dLabel = diff < 0 ? `<span style="color:var(--danger);font-weight:800;">연체 ${Math.abs(diff)}일</span>`
+            : diff === 0 ? `<span style="color:var(--warn);font-weight:800;">오늘 마감</span>`
+            : `D-${diff}`;
+          const amtText = b.amount ? ` · ${b.amount}` : "";
+          return `[${b.scope}] ${b.name} (매월 ${b.dueDay}일 · ${dLabel}${amtText})`;
+        }).join(" / ");
+        alerts.push(`⏰ <strong>비자동이체 정기 지출 미납 (${unpaidBills.length}건)</strong>: ${billItems} <button type="button" class="form-ref-btn" onclick="goTo(5)">관리표 보기 ↗</button>`);
       }
       if (alerts.length === 0) {
         alerts.push(`✅ <strong>${y}년 ${m}월 ${d}일</strong>: 매주 헌금 입금 및 S-26 수시 기록을 진행하세요.`);
