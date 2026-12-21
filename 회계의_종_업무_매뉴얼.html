@@ -1977,6 +1977,7 @@
 
       <div class="cfg-actions">
         <button class="cfg-save" id="cfgSaveBtn" type="button">💾 저장 및 적용</button>
+        <button class="cfg-io" id="cfgShareLinkBtn" type="button">🔗 설정 공유 링크 복사</button>
         <button class="cfg-io" id="cfgExportBtn" type="button">💾 설정 백업하기</button>
         <button class="cfg-io" id="cfgImportBtn" type="button">📂 백업 불러오기</button>
         <button class="cfg-io" id="cfgResetBtn" type="button">🔄 초기화</button>
@@ -2786,6 +2787,41 @@
       configModalBackdrop.classList.remove("open");
     });
 
+    function encodeCfgToHash(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+    function decodeCfgFromHash(str) {
+      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    document.getElementById("cfgShareLinkBtn").addEventListener("click", async () => {
+      const cfg = readConfigForm();
+      cfg.recurringBills = loadBills();
+      cfg.customFaqs = loadCustomFaqs();
+      safeSet(CFG_KEY, JSON.stringify(cfg));
+      applyConfigToUI(cfg);
+      const base = location.origin && location.origin !== "null"
+        ? location.origin + location.pathname
+        : location.href.split("#")[0];
+      const shareUrl = `${base}#cfg=${encodeCfgToHash(cfg)}`;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+          alert("🔗 설정 공유 링크가 복사되었습니다!\n카톡·메신저로 보내 핸드폰이나 다른 PC에서 열면 설정이 자동 적용됩니다.");
+          return;
+        }
+      } catch {}
+      window.prompt("아래 링크를 복사(Ctrl+C)하여 공유하세요:", shareUrl);
+    });
+
     document.getElementById("cfgExportBtn").addEventListener("click", () => {
       const cfg = readConfigForm();
       cfg.recurringBills = loadBills();
@@ -3183,6 +3219,33 @@
     }
     document.getElementById("printHandoverBtn").addEventListener("click", triggerHandoverPrint);
     document.getElementById("printHandoverBtn2").addEventListener("click", triggerHandoverPrint);
+
+    // Apply shared config from URL hash (#cfg=...) if present
+    (function applySharedCfgFromUrl() {
+      if (!location.hash || !location.hash.startsWith("#cfg=")) return;
+      try {
+        const cfg = decodeCfgFromHash(location.hash.slice(5));
+        if (cfg && typeof cfg === "object") {
+          if (Array.isArray(cfg.recurringBills)) {
+            saveBills(cfg.recurringBills);
+            renderBills();
+          }
+          if (Array.isArray(cfg.customFaqs)) {
+            saveCustomFaqs(cfg.customFaqs);
+            renderCustomFaqs();
+          }
+          safeSet(CFG_KEY, JSON.stringify(cfg));
+          populateConfigForm(cfg);
+          applyConfigToUI(cfg);
+          if (history.replaceState) {
+            history.replaceState(null, "", location.pathname + location.search);
+          }
+          setTimeout(() => {
+            alert(`✅ 공유된 회중 설정(${cfg.congName || "우리 회중"})을 이 기기에 적용했습니다!`);
+          }, 150);
+        }
+      } catch {}
+    })();
 
     goTo(0);
   </script>
