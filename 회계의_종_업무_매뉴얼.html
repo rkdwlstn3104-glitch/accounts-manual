@@ -1477,7 +1477,7 @@
             <label class="check-item" data-scope="khoc">
               <input type="checkbox" data-key="d7" />
               <div class="check-body">
-                <div class="check-top"><span class="tag tag-khoc">운영위 · 비용 승인</span><span class="check-title">운영위 비용 승인(유지보수·한도 초과 3개 회중 결의) 및 소액 현금 변상</span><span class="ref">S-42b 15~17·19항</span></div>
+                <div class="check-top"><span class="tag tag-khoc">운영위 · 비용 승인</span><span class="check-title">운영위 비용 승인(유지보수·한도 초과 3개 회중 결의) 및 소액 현금 변상</span><span class="cfg-inline" data-cfg="khocLimit"></span><span class="ref">S-42b 15~17·19항</span></div>
                 <div class="check-desc">① <strong>운영위 조정자(또는 대리 운영 위원) 승인</strong>: 공과금·비품·야외숙소(설계건축부 배정 포함)·유지보수 훈련자 방문 비용(교통비·사무용품)·기금 충분 시 한도 내 장비 수리·교체 및 훈련자 승인 공사(결의 불필요)는 조정자 약식 서명. ② <strong>한도 초과 시 3개 회중 일회성 결의</strong>: 운영위가 결의서를 3개 회중 장로의 회에 발송 → 장로 다수 동의 후 <strong>각 회중 조정자·서기가 날짜·서명</strong>해 운영위 조정자에게 전달, 각 회중 결의서는 <code>최근 서류철</code> 보관. ③ <strong>소액 현금 지출</strong>: 형제가 먼저 개인 현금으로 승인된 비용을 지불한 뒤 <strong>운영위 주 계좌에서 변상</strong>합니다.</div>
               </div>
             </label>
@@ -2167,7 +2167,9 @@
 
       <div class="cfg-section-title">3. 회중 결의 기준 · 운영 방식 · 보관 위치</div>
       <div class="cfg-grid">
-        <div class="cfg-field"><label for="cfg_limits">조정자 1회 승인 한도 (회중 / 운영위)</label><input id="cfg_limits" placeholder="예: 회중 30만원 / 운영위 50만원" /></div>
+        <div class="cfg-field"><label for="cfg_congLimit">회중 조정자 1회 승인 한도 (초과 시 회중 결의)</label><input id="cfg_congLimit" placeholder="예: 30만원 (단독 사용 시 · 초과 시 평일 집회 결의)" /></div>
+        <div class="cfg-field"><label for="cfg_khocLimit">운영위 조정자 1회 승인 한도 (초과 시 공동 장로의 회 결의)</label><input id="cfg_khocLimit" placeholder="예: 50만원 (초과 시 3개 회중 장로의 회 일회성 결의)" /></div>
+        <div class="cfg-field full"><label for="cfg_limitReviewNote">한도 검토 시기 · 초과 예외 메모</label><input id="cfg_limitReviewNote" placeholder="예: 매년 7월/합의서 개정 시 검토 (유지보수 훈련자 공사는 결의 제외)" /></div>
         <div class="cfg-field"><label for="cfg_targetBalance">승인된 목표 잔고 (회중 / 운영위 · 월평균 2~3배)</label><input id="cfg_targetBalance" placeholder="예: 회중 200만원 / 운영위 300만원" /></div>
         <div class="cfg-field"><label for="cfg_monthlyAmounts">월 결의 헌금 / 왕국회관 부담금</label><input id="cfg_monthlyAmounts" placeholder="예: 세계적 활동 50만원 / 운영위 40만원" /></div>
         <div class="cfg-field"><label for="cfg_storageLocation">3종 서류철 · 영구 서류 보관 위치</label><input id="cfg_storageLocation" placeholder="예: 왕국회관 서기실 2번 캐비닛" /></div>
@@ -2887,7 +2889,7 @@
     const CFG_FIELDS = [
       "congName", "congNumber", "hallMode", "sharedCongs",
       "secretary", "accountsServant", "congCoord", "khocCoord", "coordDeputy", "alertReceiver",
-      "payers", "collectors", "limits", "targetBalance", "monthlyAmounts", "storageLocation",
+      "payers", "collectors", "congLimit", "khocLimit", "limitReviewNote", "targetBalance", "monthlyAmounts", "storageLocation",
       "depositCycle", "hubMode", "excessPolicy", "manualBillsNote"
     ];
     const DEFAULT_CFG = {
@@ -2903,7 +2905,9 @@
       alertReceiver: "서기 (전자 지불·카드·알림 변경 시 수신)",
       payers: "홍길동(주카드), 김철수(보조카드), 이영희(도장)",
       collectors: "매월 봉사의 종 로테이션 / 검사자: 장로 순환",
-      limits: "회중 30만원 / 운영위 50만원",
+      congLimit: "30만원 (초과 시 평일 집회 결의)",
+      khocLimit: "50만원 (초과 시 3개 회중 장로의 회 일회성 결의)",
+      limitReviewNote: "매년 7월/합의서 개정 시 검토 (유지보수 훈련자 공사는 결의 제외)",
       targetBalance: "회중 200만원 / 운영위 300만원",
       monthlyAmounts: "세계적 활동 50만원 / 운영위 40만원",
       storageLocation: "왕국회관 서기실 2번 캐비닛",
@@ -2962,7 +2966,8 @@
       if (cfg.congName) parts.push(`회중: <strong>${cfg.congName}</strong>`);
       if (cfg.accountsServant) parts.push(`회계의 종: <strong>${cfg.accountsServant}</strong>`);
       if (cfg.secretary) parts.push(`서기: <strong>${cfg.secretary}</strong>`);
-      if (cfg.limits) parts.push(`승인 한도: ${cfg.limits}`);
+      const combinedLimits = [cfg.congLimit ? `회중 ${cfg.congLimit}` : "", cfg.khocLimit ? `운영위 ${cfg.khocLimit}` : ""].filter(Boolean).join(" / ") || cfg.limits || "";
+      if (combinedLimits) parts.push(`승인 한도: ${combinedLimits}`);
       if (cfg.storageLocation) parts.push(`보관 위치: ${cfg.storageLocation}`);
       if (cfg.depositCycle) parts.push(`입금 주기: ${cfg.depositCycle === "monthly" ? "월 1회" : "매주"}`);
       if (cfg.hubMode) parts.push(`JW Hub: ${cfg.hubMode === "paper" ? "수기" : cfg.hubMode === "cong_only" ? "회중만" : "모두 사용"}`);
@@ -2980,7 +2985,8 @@
         coordDeputy: cfg.coordDeputy ? `대리: ${cfg.coordDeputy}` : "",
         alertReceiver: cfg.alertReceiver ? `알림: ${cfg.alertReceiver}` : "",
         storageLocation: cfg.storageLocation ? `보관: ${cfg.storageLocation}` : "",
-        limits: cfg.limits ? `한도: ${cfg.limits}` : "",
+        limits: combinedLimits ? `한도: ${combinedLimits}` : "",
+        khocLimit: cfg.khocLimit ? `운영위 한도: ${cfg.khocLimit}` : "",
         targetBalance: cfg.targetBalance ? `목표 잔고: ${cfg.targetBalance}` : "",
         monthlyAmounts: cfg.monthlyAmounts ? `정기 금액: ${cfg.monthlyAmounts}` : "",
         depositCycle: depositText ? `우리 회중: ${depositText}` : "",
@@ -3470,7 +3476,8 @@
             <tr><th>조정자 대리인</th><td>${cfg.coordDeputy || "-"}</td><th>금융 알림 수신자</th><td>${cfg.alertReceiver || "-"}</td></tr>
             <tr><th>지불 권한 · 카드 · 도장</th><td colspan="3">${cfg.payers || "-"}</td></tr>
             <tr><th>수거 · 검사 메모</th><td colspan="3">${cfg.collectors || "-"}</td></tr>
-            <tr><th>조정자 승인 한도</th><td>${cfg.limits || "-"}</td><th>승인된 목표 잔고</th><td>${cfg.targetBalance || "-"}</td></tr>
+            <tr><th>조정자 승인 한도</th><td>${[cfg.congLimit ? `회중 ${cfg.congLimit}` : "", cfg.khocLimit ? `운영위 ${cfg.khocLimit}` : ""].filter(Boolean).join(" / ") || cfg.limits || "-"}</td><th>승인된 목표 잔고</th><td>${cfg.targetBalance || "-"}</td></tr>
+            <tr><th>한도 검토·예외 메모</th><td colspan="3">${cfg.limitReviewNote || "-"}</td></tr>
             <tr><th>월 결의 / 부담금</th><td>${cfg.monthlyAmounts || "-"}</td><th>3종 서류철 보관 위치</th><td>${cfg.storageLocation || "-"}</td></tr>
             <tr><th>현금 입금 주기</th><td>${cfg.depositCycle === "monthly" ? "월 1회 입금(봉사위 승인)" : "매주 입금(원칙)"}</td><th>JW Hub(S-26) 사용</th><td>${cfg.hubMode === "paper" ? "수기 작성" : cfg.hubMode === "cong_only" ? "회중만 JW Hub / 운영위 수기" : "회중·운영위 모두 JW Hub"}</td></tr>
             <tr><th>초과 기금 처리 기준</th><td colspan="3">${cfg.excessPolicy || "-"}</td></tr>
