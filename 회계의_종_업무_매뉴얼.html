@@ -1540,7 +1540,7 @@
             <label class="check-item" data-scope="common">
               <input type="checkbox" data-key="m1" />
               <div class="check-body">
-                <div class="check-top"><span class="tag tag-common">공통 · 월 정기 지출</span><span class="check-title">월 정기 관리비·공과금(자동이체 포함) 조정자 사인·지불 → 현금/잔고 == 0 확인</span><span class="cfg-inline" data-cfg="manualBillsNote"></span><span class="ref">20·37항 / 15·26항</span></div>
+                <div class="check-top"><span class="tag tag-common">공통 · 월 정기 지출</span><span class="check-title">월 정기 관리비·공과금(자동이체 포함) 조정자 사인·지불 → 현금/잔고 == 0 확인</span><span class="ref">20·37항 / 15·26항</span></div>
                 <div class="check-desc">① <strong>회계의 종</strong>이 청구서 수령 확인 → <strong>조정자(회중/운영위)</strong>가 매월 간단히 사인(자동이체 포함) → ② <strong>지불 권한 형제</strong>가 실행(또는 자동 출금) → <strong>회계의 종</strong>이 S-26에 <code>비</code> 기록(실제 출금 월 보관). <strong>연락 담당 회중 회계의 종</strong>은 운영위 현금을 월 1회 이상 입금 완료.</div>
               </div>
             </label>
@@ -2189,7 +2189,6 @@
           </select>
         </div>
         <div class="cfg-field full"><label for="cfg_excessPolicy">목표 잔고 초과 기금 처리 기준</label><input id="cfg_excessPolicy" placeholder="예: 수개월 초과 시 연락 담당 회중 경유 세계적 활동 송금" /></div>
-        <div class="cfg-field full"><label for="cfg_manualBillsNote">비자동이체 정기 지출 · 납부일 메모</label><input id="cfg_manualBillsNote" placeholder="예: 건물 관리비(매월 25일), 운영위 부담금(매월 28일)" /></div>
       </div>
 
       <div class="cfg-actions">
@@ -2890,7 +2889,7 @@
       "congName", "congNumber", "hallMode", "sharedCongs",
       "secretary", "accountsServant", "congCoord", "khocCoord", "coordDeputy", "alertReceiver",
       "payers", "collectors", "congLimit", "khocLimit", "limitReviewNote", "targetBalance", "monthlyAmounts", "storageLocation",
-      "depositCycle", "hubMode", "excessPolicy", "manualBillsNote"
+      "depositCycle", "hubMode", "excessPolicy"
     ];
     const DEFAULT_CFG = {
       congName: "경기 안성 남부 회중",
@@ -2913,8 +2912,7 @@
       storageLocation: "왕국회관 서기실 2번 캐비닛",
       depositCycle: "weekly",
       hubMode: "both",
-      excessPolicy: "수개월 초과 시 연락 담당 회중 경유 세계적 활동 송금",
-      manualBillsNote: "건물 관리비(매월 25일), 운영위 부담금(매월 28일)"
+      excessPolicy: "수개월 초과 시 연락 담당 회중 경유 세계적 활동 송금"
     };
     const configModalBackdrop = document.getElementById("configModalBackdrop");
     const openConfigBtn = document.getElementById("openConfigBtn");
@@ -2991,8 +2989,7 @@
         monthlyAmounts: cfg.monthlyAmounts ? `정기 금액: ${cfg.monthlyAmounts}` : "",
         depositCycle: depositText ? `우리 회중: ${depositText}` : "",
         hubMode: hubText ? `방식: ${hubText}` : "",
-        excessPolicy: cfg.excessPolicy ? `초과 처리: ${cfg.excessPolicy}` : "",
-        manualBillsNote: cfg.manualBillsNote ? `정기 지출: ${cfg.manualBillsNote}` : ""
+        excessPolicy: cfg.excessPolicy ? `초과 처리: ${cfg.excessPolicy}` : ""
       };
       document.querySelectorAll(".cfg-inline[data-cfg]").forEach((el) => {
         el.textContent = inlineMap[el.dataset.cfg] || "";
@@ -3481,7 +3478,6 @@
             <tr><th>월 결의 / 부담금</th><td>${cfg.monthlyAmounts || "-"}</td><th>3종 서류철 보관 위치</th><td>${cfg.storageLocation || "-"}</td></tr>
             <tr><th>현금 입금 주기</th><td>${cfg.depositCycle === "monthly" ? "월 1회 입금(봉사위 승인)" : "매주 입금(원칙)"}</td><th>JW Hub(S-26) 사용</th><td>${cfg.hubMode === "paper" ? "수기 작성" : cfg.hubMode === "cong_only" ? "회중만 JW Hub / 운영위 수기" : "회중·운영위 모두 JW Hub"}</td></tr>
             <tr><th>초과 기금 처리 기준</th><td colspan="3">${cfg.excessPolicy || "-"}</td></tr>
-            <tr><th>비자동이체 메모</th><td colspan="3">${cfg.manualBillsNote || "-"}</td></tr>
           </tbody>
         </table>
         <h2>2. 비자동이체 정기 지출 관리 목록 (연체 예방)</h2>
