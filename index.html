@@ -906,18 +906,17 @@
       .bottombar { height: auto; min-height: 54px; padding: 8px 10px; gap: 8px; }
       .nav-btn { padding: 8px 12px; font-size: 12.5px; flex-shrink: 0; }
       .bottom-status { font-size: 12px; padding: 6px 12px; }
-      .pdf-frame { height: 58dvh; min-height: 280px; }
+      .pdf-frame { display: none; }
       .mobile-pdf-hint {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
         background: rgba(56, 189, 248, 0.1);
         border: 1px solid rgba(56, 189, 248, 0.35);
-        border-radius: 10px;
-        padding: 9px 12px;
-        font-size: 12.5px;
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 13px;
         color: #e2e8f0;
       }
       .form-open-link { margin-left: 0; width: 100%; text-align: center; }
@@ -2016,10 +2015,11 @@
           </div>
 
           <div class="mobile-pdf-hint">
-            <span>📱 모바일에서는 <strong>‘↗ 새 탭에서 크게 열기’</strong>를 누르면 전체 페이지를 더 편하게 볼 수 있습니다.</span>
+            <span>📱 모바일 브라우저에서는 PDF가 바로 다운로드되지 않도록 미리보기를 대신 버튼으로 제공합니다. 아래 버튼을 눌러 원하는 양식을 여세요.</span>
+            <a class="cfg-save" id="mobilePdfOpenBtn" href="./S-26_KO.pdf" target="_blank" rel="noopener" style="text-decoration:none; display:inline-flex; align-items:center;">📄 S-26 회계 용지 열기 ↗</a>
           </div>
 
-          <iframe class="pdf-frame" id="pdfViewer" src="./S-26_KO.pdf" title="회계 양식 미리보기"></iframe>
+          <iframe class="pdf-frame" id="pdfViewer" title="회계 양식 미리보기"></iframe>
         </div>
       </section>
 
@@ -2301,6 +2301,9 @@
         const bf = document.getElementById("backFlowBtn");
         if (bf) bf.style.display = "none";
       }
+      if (typeof FORM_SLIDE_INDEX !== "undefined" && current === FORM_SLIDE_INDEX && !isMobilePdfEnv()) {
+        if (pdfViewer.getAttribute("src") !== activeFormSrc) pdfViewer.src = activeFormSrc;
+      }
     }
 
     // Workflow diagram node click -> jump to detail slide/tab + show return button
@@ -2469,10 +2472,28 @@
       if (e.target === infoModalBackdrop) closeInfoModal();
     });
 
+    let activeFormSrc = "./S-26_KO.pdf";
+    function isMobilePdfEnv() {
+      return window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    }
+
     function setActiveForm(src) {
-      pdfViewer.src = src;
+      activeFormSrc = src;
       pdfOpenLink.href = src;
-      document.querySelectorAll(".form-tab").forEach((t) => t.classList.toggle("active", t.dataset.src === src));
+      const mBtn = document.getElementById("mobilePdfOpenBtn");
+      let activeLabel = "양식";
+      document.querySelectorAll("#formTabs .form-tab").forEach((t) => {
+        const match = t.dataset.src === src;
+        t.classList.toggle("active", match);
+        if (match) activeLabel = t.textContent.trim();
+      });
+      if (mBtn) {
+        mBtn.href = src;
+        mBtn.textContent = `📄 ${activeLabel} 열기 ↗`;
+      }
+      if (!isMobilePdfEnv() && current === FORM_SLIDE_INDEX) {
+        pdfViewer.src = src;
+      }
     }
 
     function openFormFromManual(src) {
