@@ -1,0 +1,3190 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회계의 종 업무 매뉴얼 | 인터랙티브 슬라이더</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --cong: #34d399;
+      --cong-bg: rgba(52, 211, 153, 0.12);
+      --khoc: #a78bfa;
+      --khoc-bg: rgba(167, 139, 250, 0.12);
+      --common: #38bdf8;
+      --common-bg: rgba(56, 189, 248, 0.12);
+      --warn: #fbbf24;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 56px;
+      padding: 0 20px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .brand-badge {
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active[data-filter="all"] { background: var(--accent); color: #0f172a; }
+    .filter-btn.active[data-filter="cong"] { background: var(--cong); color: #0f172a; }
+    .filter-btn.active[data-filter="khoc"] { background: var(--khoc); color: #0f172a; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .reset-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 3px;
+      background: var(--surface);
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cong), var(--accent), var(--khoc));
+      transition: width 0.3s ease;
+      width: 10%;
+    }
+
+    /* Slider Stage & Responsive Sidebar Menu */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-toggle-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .menu-toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .sidebar {
+      width: 232px;
+      flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.96);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 12px 10px 18px;
+      gap: 4px;
+      transition: width 0.22s ease, padding 0.22s ease, transform 0.25s ease;
+      z-index: 30;
+    }
+    body.sidebar-collapsed .sidebar {
+      width: 0;
+      padding-left: 0;
+      padding-right: 0;
+      border-right: none;
+      overflow: hidden;
+    }
+    .sidebar-head {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 6px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .side-group-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      padding: 10px 8px 4px;
+      text-transform: uppercase;
+    }
+    .side-group-title:first-of-type { padding-top: 2px; }
+    .side-item {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .side-item:hover {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .side-item.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .side-num {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      min-width: 18px;
+      font-family: Consolas, monospace;
+    }
+    .side-item.active .side-num { color: var(--accent); }
+    .side-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: Consolas, monospace;
+      flex-shrink: 0;
+    }
+    .side-badge.done {
+      background: rgba(52, 211, 153, 0.18);
+      color: var(--cong);
+    }
+    .mobile-pdf-hint { display: none; }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      z-index: 25;
+    }
+
+    .stage {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .slides {
+      display: flex;
+      height: 100%;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      padding: 28px 48px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .slide-inner {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      gap: 12px;
+    }
+    .slide-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .slide-title {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .slide-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p, .card li {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    #roleProcPanels ul { list-style: none; padding-left: 0; }
+
+    /* Visual Workflow Diagrams */
+    .flow-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .flow-card h3 {
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .flow-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .flow-node {
+      flex: 1;
+      min-width: 132px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .flow-node[data-go-slide] { cursor: pointer; position: relative; }
+    .flow-node[data-go-slide]:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.16);
+    }
+    .flow-node[data-go-slide]::after {
+      content: "상세 ↗";
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .flow-node[data-go-slide]:hover::after { color: var(--accent); }
+    .flow-node.cong { border-color: rgba(52, 211, 153, 0.45); }
+    .flow-node.khoc { border-color: rgba(167, 139, 250, 0.45); }
+    .flow-node.warn { border-color: rgba(251, 191, 36, 0.45); }
+    .flow-who {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .flow-node.cong .flow-who { color: var(--cong); }
+    .flow-node.khoc .flow-who { color: var(--khoc); }
+    .flow-node.warn .flow-who { color: var(--warn); }
+    .flow-what {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .flow-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .tag-cong { background: var(--cong-bg); color: var(--cong); border: 1px solid rgba(52,211,153,0.3); }
+    .tag-khoc { background: var(--khoc-bg); color: var(--khoc); border: 1px solid rgba(167,139,250,0.3); }
+    .tag-common { background: var(--common-bg); color: var(--common); border: 1px solid rgba(56,189,248,0.3); }
+    .tag-warn { background: rgba(251,191,36,0.14); color: var(--warn); border: 1px solid rgba(251,191,36,0.3); }
+
+    /* Hero Slide */
+    .hero {
+      margin: auto 0;
+      text-align: center;
+      align-items: center;
+      gap: 20px;
+    }
+    .hero h1 { font-size: 38px; font-weight: 900; letter-spacing: -0.02em; }
+    .hero p { font-size: 16px; color: var(--muted); max-width: 680px; line-height: 1.6; }
+    .hero-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .hero-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    th { background: var(--surface-2); font-weight: 700; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    code {
+      background: rgba(15, 23, 42, 0.7);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    /* Interactive Checklist */
+    .checklist { display: flex; flex-direction: column; gap: 10px; }
+    .check-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .check-item:hover { border-color: var(--accent); }
+    .check-item.checked { opacity: 0.58; }
+    .check-item.checked .check-title { text-decoration: line-through; }
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--cong);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-body { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .check-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .check-title { font-size: 14px; font-weight: 700; }
+    .check-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .ref { font-size: 11px; color: var(--muted); margin-left: auto; }
+
+    /* Filter visibility */
+    body[data-filter="cong"] [data-scope="khoc"] { display: none !important; }
+    body[data-filter="khoc"] [data-scope="cong"] { display: none !important; }
+
+    /* Bottom Navigation */
+    .bottombar {
+      height: 60px;
+      padding: 0 20px;
+      background: rgba(15, 23, 42, 0.95);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 20;
+    }
+    .nav-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .bottom-status {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 56vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 0.15s ease;
+    }
+    .bottom-status:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* PDF Form Viewer */
+    .form-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .form-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .form-tab:hover { border-color: var(--accent); color: var(--text); }
+    .form-tab.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 800; }
+    .form-open-link {
+      margin-left: auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .form-open-link:hover { border-color: var(--accent); }
+    .pdf-frame {
+      width: 100%;
+      height: calc(100vh - 290px);
+      min-height: 340px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #1e293b;
+    }
+    .note {
+      color: var(--muted);
+      font-size: 0.92em;
+      font-weight: 400;
+    }
+    .form-ref-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 0 6px;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: all 0.15s ease;
+    }
+    .form-ref-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .back-origin-btn {
+      background: rgba(52, 211, 153, 0.18);
+      border: 1px solid var(--cong);
+      color: var(--cong);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .back-origin-btn:hover {
+      background: var(--cong);
+      color: #0f172a;
+    }
+
+    /* Info Modal for non-PDF forms */
+    .info-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .info-modal-backdrop.open { display: flex; }
+    .info-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .info-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .info-modal-head h3 { font-size: 17px; font-weight: 800; color: var(--accent); }
+    .info-modal-close {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .info-modal-body p { font-size: 13.5px; line-height: 1.65; color: #cbd5e1; margin-bottom: 8px; }
+    .form-ref-btn.is-info {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.35);
+      color: var(--warn);
+    }
+    .form-ref-btn.is-info:hover {
+      background: var(--warn);
+      color: #0f172a;
+      border-color: var(--warn);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 15px;
+      transition: border-color 0.15s ease;
+    }
+    details.faq-item[open] {
+      border-color: var(--accent);
+    }
+    summary.faq-q {
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    summary.faq-q::-webkit-details-marker { display: none; }
+    summary.faq-q::after {
+      content: "▾";
+      color: var(--accent);
+      font-size: 13px;
+      transition: transform 0.2s ease;
+    }
+    details.faq-item[open] summary.faq-q::after {
+      transform: rotate(180deg);
+    }
+    .faq-a {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    /* Congregation & Personnel Config */
+    .config-btn {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .config-btn:hover { background: var(--accent); color: #0f172a; }
+    .assigned-badge {
+      display: inline-block;
+      margin-top: 4px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--cong);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .cfg-inline {
+      display: inline-block;
+      margin-left: 4px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--cong);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      vertical-align: baseline;
+    }
+    .cfg-inline:empty { display: none; }
+    .cfg-banner {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cfg-modal {
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .cfg-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 6px;
+    }
+    .cfg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .cfg-field { display: flex; flex-direction: column; gap: 4px; }
+    .cfg-field.full { grid-column: 1 / -1; }
+    .cfg-field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .cfg-field input, .cfg-field select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .cfg-field input:focus, .cfg-field select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .cfg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .cfg-save {
+      background: var(--cong);
+      color: #0f172a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cfg-io {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cfg-io:hover { border-color: var(--accent); }
+
+    @media (max-width: 1024px) {
+      .topbar {
+        height: auto;
+        min-height: 52px;
+        padding: 8px 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .top-actions { flex-wrap: wrap; gap: 6px; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 268px !important;
+        padding: 14px 12px 24px !important;
+        transform: translateX(-100%);
+        box-shadow: 12px 0 36px rgba(0, 0, 0, 0.45);
+      }
+      .sidebar-head { display: flex; }
+      body.sidebar-open .sidebar { transform: translateX(0); }
+      body.sidebar-open .sidebar-backdrop { display: block; }
+      .slide { padding: 20px 24px 20px; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cfg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .bottombar { padding: 0 12px; gap: 8px; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar { padding: 8px 12px; gap: 6px; }
+      .brand { font-size: 14px; }
+      .filters { width: 100%; justify-content: space-between; }
+      .filter-btn { flex: 1; text-align: center; padding: 6px 8px; font-size: 11.5px; }
+      .top-actions { width: 100%; justify-content: space-between; gap: 5px; font-size: 12px; }
+      .reset-btn, .config-btn { padding: 6px 9px; font-size: 11.5px; min-height: 34px; }
+      .slide { padding: 16px 14px 18px; gap: 14px; }
+      .slide-header { flex-wrap: wrap; gap: 6px; }
+      .slide-title { font-size: 20px; }
+      .hero h1 { font-size: 26px; }
+      .hero p { font-size: 14px; }
+      .grid-2, .grid-3, .cfg-grid { grid-template-columns: 1fr !important; }
+      .flow-row { flex-direction: column; gap: 6px; overflow-x: visible; }
+      .flow-node { min-width: 0; width: 100%; }
+      .flow-arrow { transform: rotate(90deg); padding: 2px 0; font-size: 14px; }
+      .slide-inner table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .slide-inner th, .slide-inner td { min-width: 96px; font-size: 12.5px; padding: 8px 10px; }
+      #billsTable { min-width: 640px; }
+      .check-item { padding: 11px 12px; gap: 10px; }
+      .check-item input[type="checkbox"] { width: 20px; height: 20px; }
+      .ref { margin-left: 0; }
+      .bottombar { height: auto; min-height: 54px; padding: 8px 10px; gap: 8px; }
+      .nav-btn { padding: 8px 12px; font-size: 12.5px; flex-shrink: 0; }
+      .bottom-status { font-size: 12px; padding: 6px 12px; }
+      .pdf-frame { height: 58dvh; min-height: 280px; }
+      .mobile-pdf-hint {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        background: rgba(56, 189, 248, 0.1);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        border-radius: 10px;
+        padding: 9px 12px;
+        font-size: 12.5px;
+        color: #e2e8f0;
+      }
+      .form-open-link { margin-left: 0; width: 100%; text-align: center; }
+      .info-modal-backdrop { padding: 10px; }
+      .info-modal { padding: 16px; max-height: 90dvh; overflow-y: auto; }
+      .cfg-field input, .cfg-field select, #faqAInput { font-size: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .brand-badge { display: none; }
+      .slide-title { font-size: 18px; }
+      .hero h1 { font-size: 23px; }
+      .card { padding: 13px; }
+    }
+
+    /* Global Search & Calc Helpers */
+    .search-result-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      width: 100%;
+      color: var(--text);
+    }
+    .search-result-item:hover { border-color: var(--accent); background: var(--surface-2); }
+    .search-result-title { font-size: 13px; font-weight: 800; color: var(--accent); }
+    .search-result-snippet { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    /* Print-Only Handover Summary Sheet */
+    #printSheet { display: none; }
+    @media print {
+      body { background: #fff !important; color: #111 !important; height: auto !important; overflow: visible !important; }
+      .topbar, .progress-track, .workspace, .bottombar, .sidebar-backdrop, .info-modal-backdrop { display: none !important; }
+      #printSheet {
+        display: block !important;
+        padding: 16px 22px;
+        font-family: "Malgun Gothic", sans-serif;
+        color: #111;
+      }
+      #printSheet h1 { font-size: 20px; border-bottom: 2px solid #111; padding-bottom: 6px; margin-bottom: 10px; }
+      #printSheet h2 { font-size: 14px; margin: 14px 0 6px; color: #0f172a; border-left: 4px solid #0284c7; padding-left: 8px; }
+      #printSheet table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #cbd5e1; margin-bottom: 8px; font-size: 11.5px; }
+      #printSheet th, #printSheet td { border: 1px solid #cbd5e1; padding: 6px 8px; color: #111; background: #fff; }
+      #printSheet th { background: #f1f5f9; font-weight: 700; }
+      #printSheet .sign-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+      #printSheet .sign-box { border: 1px solid #94a3b8; padding: 10px; border-radius: 6px; font-size: 12px; min-height: 62px; }
+    }
+  </style>
+</head>
+<body data-filter="all">
+  <header class="topbar">
+    <div class="brand">
+      <button class="menu-toggle-btn" id="menuToggleBtn" type="button" title="목차 메뉴 열기/닫기" aria-label="목차 메뉴 열기/닫기">☰</button>
+      <span>📘 회계의 종 업무 매뉴얼</span>
+      <span class="brand-badge">S-27b · S-42b</span>
+    </div>
+
+    <div class="filters" role="group" aria-label="회계 구분 필터">
+      <button class="filter-btn active" data-filter="all">전체 보기</button>
+      <button class="filter-btn" data-filter="cong">🏛️ 회중 (S-27b)</button>
+      <button class="filter-btn" data-filter="khoc">🏢 운영위 (S-42b)</button>
+    </div>
+
+    <div class="top-actions">
+      <button class="back-origin-btn" id="backFlowBtn" style="display:none; padding:5px 10px; font-size:12px;" type="button">↩ 흐름도로</button>
+      <button class="reset-btn" id="globalSearchBtn" type="button" title="전체 슬라이드 검색 (Ctrl+K)">🔍 검색</button>
+      <button class="reset-btn" id="openCalcBtn" type="button" title="목표 잔고 · 월말 검산 계산기">🧮 계산기</button>
+      <button class="reset-btn" id="printHandoverBtn" type="button" title="A4 인수인계 요약서 인쇄/PDF">🖨️ 인쇄</button>
+      <button class="config-btn" id="openConfigBtn" type="button">⚙️ 회중·담당자 설정</button>
+      <span id="slideCounter">1 / 10</span>
+      <button class="reset-btn" id="resetChecks" title="체크리스트 초기화">체크 초기화</button>
+    </div>
+  </header>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="workspace">
+    <aside class="sidebar" id="sidebarNav" aria-label="매뉴얼 목차 메뉴">
+      <div class="sidebar-head">
+        <span>📑 업무 목차</span>
+        <button class="info-modal-close" id="sidebarCloseBtn" type="button">닫기</button>
+      </div>
+      <div id="sideMenuList"></div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="stage">
+    <div class="slides" id="slidesTrack">
+
+      <!-- Slide 1: Cover -->
+      <section class="slide">
+        <div class="slide-inner hero">
+          <div class="hero-pills">
+            <span class="hero-pill">🏛️ 회중 회계 (S-27b)</span>
+            <span class="hero-pill">🏢 3개 회중 운영 위원회 회계 (S-42b)</span>
+          </div>
+          <h1>회계의 종 업무 매뉴얼</h1>
+          <p>
+            왕국회관 공동 사용 <strong>3개 회중의 연락 담당 회중</strong> 기준으로, 회중 회계와 운영 위원회 회계를 함께 돌보기 위한 직무 분리 · 표준 절차 · 일·주·월·분기·연 체크리스트 및 비상 대응 가이드입니다.
+          </p>
+          <div class="hero-pills">
+            <span class="hero-pill">🔗 3개 회중 부담금·초과기금 연동</span>
+            <span class="hero-pill">⬅️ ➡️ 키보드 방향키 이동</span>
+            <span class="hero-pill">☑️ 체크박스 자동 저장</span>
+            <span class="hero-pill">🔍 상단 회중/운영위 필터</span>
+          </div>
+          <div class="cfg-banner" id="heroCongBanner" style="display:none; max-width:760px; width:100%;"></div>
+          <div class="cfg-banner" id="scheduleBanner" style="max-width:760px; width:100%; border-color: rgba(251,191,36,0.45); background: rgba(251,191,36,0.08);"></div>
+        </div>
+      </section>
+
+      <!-- Slide 2: SoD & Key Differences -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">01 · 담당자 · 책임자 역할 및 직무 분리</div>
+              <h2 class="slide-title">지정 담당자별 역할과 책임 (직무 분리 원칙)</h2>
+            </div>
+            <span class="slide-sub">회계의 종은 비용 승인·주 계좌 지불·카드 결제·회계 검사 권한이 없습니다</span>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width:24%">담당자 / 기구</th>
+                <th style="width:58%">역할과 책임</th>
+                <th style="width:18%">핵심 제한</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>장로의 회 &amp; 봉사 위원회</strong></td>
+                <td>회계의 종 임명, 지불 권한 형제(2~5명) 선정·명단 서명, 목표 잔고·승인 한도·입금 주기 승인, 조사자(2명) 선정</td>
+                <td>의무 불이행 시 운영위 통보</td>
+              </tr>
+              <tr>
+                <td><strong>조정자</strong> <span class="note">(회중 / 운영위)</span><div class="assigned-badge" data-role="coord" style="display:none;"></div><span class="cfg-inline" data-cfg="coordDeputy"></span></td>
+                <td>정기·소액·한도 내 비정기 비용 승인(약식 서명), 결의서 서명, 월 광고·배포 마련, 불일치 3인 검토, 검사자 지정</td>
+                <td>지불 실행자 겸임 불가</td>
+              </tr>
+              <tr>
+                <td><strong>서기</strong> <span class="note">(회중 / 연락 담당)</span><div class="assigned-badge" data-role="secretary" style="display:none;"></div><span class="cfg-inline" data-cfg="alertReceiver"></span></td>
+                <td>회계의 종 감독, 전자 지불·카드 알림 수신, 월 내역서 1차 검토·서명, <code>S-24</code> 원본 보관, <code>S-30</code>/<code>S-44</code>·<code>TO-62</code>·지부 서신 검토, 고액(1천만원↑)·불일치 보고</td>
+                <td>분기 검사자 불가</td>
+              </tr>
+              <tr>
+                <td><strong>회계의 종</strong><div class="assigned-badge" data-role="servant" style="display:none;"></div></td>
+                <td><code>S-26</code> 장부 기록, 현금 보호·입금, <code>S-30</code>/<code>S-44</code>·<code>TO-62</code> 작성, 검산, 3종 서류철 관리</td>
+                <td>승인·지불·카드 결제·검사 입회 불가</td>
+              </tr>
+              <tr>
+                <td><strong>지불 권한 형제 (2~5명)</strong><div class="assigned-badge" data-role="payers" style="display:none;"></div></td>
+                <td>승인된 비용 지불 실행(약식 서명·일자·참조 번호 기재), <code>TO-62</code> 승인 가능, 도장 보관(1명), 주·보조 체크카드 소지자 지정</td>
+                <td>승인자 ≠ 지불자</td>
+              </tr>
+              <tr>
+                <td><strong>헌금 수거자 (매 집회 2명) &amp; 분기 검사자</strong><div class="assigned-badge" data-role="collectors" style="display:none;"></div></td>
+                <td>수거자: 2명 공동 계수·<code>S-24</code> 작성(0원 포함)·소액권 교환·서기 원본 전달<br/>검사자: 분기별(<code>S-25b</code>/<code>S-45b</code>) 감사 수행</td>
+                <td>연속 분기 검사 불가</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Slide 3: Role-by-Role Actual Procedures -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">02 · 인수인계용 역할별 실무 절차</div>
+              <h2 class="slide-title">🔄 담당자별 실제 업무 처리 절차 (Step-by-Step)</h2>
+            </div>
+            <span class="slide-sub">담당자가 바뀌어도 역할 탭을 눌러 바로 처리 순서를 따라 할 수 있습니다</span>
+          </div>
+
+          <div class="form-tabs" id="roleProcTabs">
+            <button class="form-tab active" data-rp="collect" type="button">1. 헌금 수거·확증 (2명)</button>
+            <button class="form-tab" data-rp="coord" type="button">2. 조정자 (승인·결의)</button>
+            <button class="form-tab" data-rp="payer" type="button">3. 지불 권한 형제 (2~5명)</button>
+            <button class="form-tab" data-rp="sec" type="button">4. 서기 (감독·검토)</button>
+            <button class="form-tab" data-rp="audit" type="button">5. 분기 회계 검사자</button>
+          </div>
+
+          <div id="roleProcPanels">
+            <div class="card" data-rp-panel="collect">
+              <h3>💰 헌금 수거·계수(2명) &amp; 확증 — “2명이 세고, 사진 올리고, 다른 1명이 확인!”</h3>
+              <ul>
+                <li><strong>① 함께 세기</strong>: 집회 후 <strong>2명이 함께</strong> 헌금함을 열어 셉니다. <span class="note">(동전·잔돈을 큰 지폐로 바꿀 때는 서로 지켜보며, 종이에 적고 입금하기 전에 바꿉니다.)</span></li>
+                <li><strong>② 종이에 적기</strong>: <code>S-24</code>(“헌금” 체크)에 금액과 <strong>두 사람 이름</strong>을 적습니다. <span class="note">(0원이어도 작성)</span></li>
+                <li><strong>③ 사진 올리기 (회계의 종)</strong>: <code>S-24</code>를 찍어 JW Hub <code>수거한 헌금</code>에 올리고(0원 시 “헌금함이 비어 있음”), <strong>함께 센 형제 이름</strong>을 넣어 <strong>QR/링크</strong>를 만듭니다. <span class="note">(대리인 수거 시 사진만 회계의 종에게 전송)</span></li>
+                <li><strong>④ 스마트폰 확인 (함께 센 다른 형제)</strong>: 회계 권한 없이 개인 jw.org 계정으로 QR/링크에 들어가 종이 금액·사진이 맞으면 <strong>확인(저장)</strong>! <span class="note">(끝나면 종이 원본 파기 가능, 계정이 없으면 서기 등 지정 형제에게 전달)</span></li>
+              </ul>
+            </div>
+
+            <div class="card" data-rp-panel="coord" style="display:none;">
+              <h3>✍️ 조정자 (회중 / 운영위) — “쓰기 전에 허락(사인)하고, 큰돈은 동의받기!”</h3>
+              <ul>
+                <li><strong>① 일반 지출 허락</strong>: 영수증·청구서(없으면 “지불” 체크된 <code>S-24</code>)를 보고 정당한 지출이면 <strong>간단히 사인(약식 서명)</strong>합니다. <span class="note">(자동이체 공과금도 매달 청구서에 사인 필요 / 회중→운영위 정해진 월 부담금은 매번 사인 불필요)</span></li>
+                <li><strong>② 큰돈(한도 초과) 동의받기</strong>: 한도를 넘는 비정기 지출은 <strong>큰돈 지출 동의서(일회성 결의서)</strong>를 써서 평일 집회(회중)나 <strong>3개 회중 장로의 회</strong>(운영위)에서 다수 동의를 받은 뒤 서기와 함께 날짜·서명합니다.</li>
+                <li><strong>③ 보고·검사 챙기기</strong>: 매달 <code>S-30</code> 낭독(새 달 두 번째 평일 집회 / 운영위는 <code>S-44</code>·<code>S-45b</code> 3개 회중 배포)을 마련하고, 분기마다 검사자를 정합니다(직전 분기 검사자 연속 불가).</li>
+              </ul>
+            </div>
+
+            <div class="card" data-rp-panel="payer" style="display:none;">
+              <h3>💳 지불 권한 형제 (2~5명) — “허락된 건만 돈 보내고, 날짜·번호 적어 돌려주기!”</h3>
+              <ul>
+                <li><strong>① 허락 확인</strong>: 회계의 종이 준 서류에 <strong>조정자 사인</strong>(한도 초과면 일회성 결의서)이 있는지, 금액·받는 사람이 맞는지 봅니다. <span class="note">(사인 없으면 송금 금지, 승인자 ≠ 지불자)</span></li>
+                <li><strong>② 돈 보내기</strong>: ① <strong>계좌이체</strong>(보낸 뒤 이체 확인증 저장), ② <strong>체크카드</strong>(주/보조 소지자 2명이 허락된 것만 결제·영수증 보관), ③ <strong>출금 전표</strong>(도장 찍어 회계의 종에게 반환), ④ <strong>현금 선지불</strong> 건은 그 형제 계좌로 변상.</li>
+                <li><strong>③ 확인 내용 적고 돌려주기</strong>: 서류에 <strong>내 사인 · 보낸 날짜 · 이체/승인 번호</strong>(계좌이체 거래 번호, 카드 승인 번호, 전표 번호 — 전자 영수증에 이미 적혀 있으면 ‘이체 완료’만 적고 영수증 함께 전달)를 적어 회계의 종에게 돌려줍니다.</li>
+                <li><strong>④ 월말 송금 승인 &amp; 보안</strong>: 회계의 종이 지부 송금 초안을 올리면 내용을 보고 <strong>승인</strong>합니다(초안 작성자 불가). 도장(1명)·카드(2명) 분실·이상 결제 시 <strong>즉시 은행·서기 연락</strong>!</li>
+              </ul>
+            </div>
+
+            <div class="card" data-rp-panel="sec" style="display:none;">
+              <h3>📋 서기 (감독자) — “알림·통장·서류를 먼저 확인해 지켜보기!”</h3>
+              <ul>
+                <li><strong>① 알림 &amp; 고액 보고</strong>: 계좌 이체·카드 결제·미확증 <code>S-24</code> 알림을 확인하고, 1,000만원 초과 단일 현금 헌금은 지부 회계부에 보고합니다.</li>
+                <li><strong>② 통장 내역 1차 확인</strong>: 매달 주 계좌 은행 내역서(개봉 전 또는 다운로드·인쇄)를 먼저 훑어보고 <strong>간단히 사인</strong>한 뒤 회계의 종에게 넘깁니다(장부 검산용).</li>
+                <li><strong>③ 송금·보고·지부 서신</strong>: 월말 지부 송금 초안을 승인하고, 지부 확인서와 <code>S-30</code>/<code>S-44</code>를 검토해 조정자에게 넘깁니다.</li>
+                <li><strong>④ 잔고·불일치·검사</strong>: 목표 잔고 초과 시 헌금을 제안하고, 장부가 안 맞으면 <strong>3명이 함께</strong> 확인합니다. 분기 검사 때는 <code>S-24</code> 사본을 주고, 검사 후 지난 사본은 파기합니다.</li>
+              </ul>
+            </div>
+
+            <div class="card" data-rp-panel="audit" style="display:none;">
+              <h3>🔍 분기 회계 검사자 — “3개월에 한 번, 장부·영수증·통장이 맞는지 확인!”</h3>
+              <ul>
+                <li><strong>① 서류 받기</strong>: 회계의 종에게 최근·승인 서류철을, 서기에게 3개월치 <code>S-24</code> 사본을 받습니다. <span class="note">(검사 중 회계의 종은 입회 금지, 빠진 서류 문의만 가능)</span></li>
+                <li><strong>② 질문지대로 맞추기</strong>: <code>S-25b</code>/<code>S-45b</code> 질문지를 보며 수입·지출·통장·월 보고 1개월치를 대조합니다. <span class="note">(JW Hub <code>보고서 인쇄 &gt; 첨부 파일</code>로 영수증 일괄 확인 가능)</span></li>
+                <li><strong>③ 마무리</strong>: 틀린 곳이 있으면 “의견”란에 적고, 서기·회계의 종과 함께 확인·사인 후 분기 마지막 달 철에 보관합니다(운영위는 3개 회중 배포).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Visual Workflow Diagrams -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">03 · 기본 업무 흐름도</div>
+              <h2 class="slide-title">🗺️ 한눈에 보는 회계 업무 흐름도</h2>
+            </div>
+            <span class="slide-sub">각 카드를 클릭하면 해당 상세 업무 절차로 바로 이동합니다</span>
+          </div>
+
+          <div class="flow-card">
+            <h3>💰 1. 수입 · 전자 확증 · 입금 흐름 <span class="tag tag-cong">회중 헌금함</span> <span class="note">(전자 송금·운영위 부담금은 S-24 없이 바로 S-26 기록)</span></h3>
+            <div class="flow-row">
+              <div class="flow-node cong" data-go-slide="2" data-go-rp="collect"><span class="flow-who">수거자 2명</span><span class="flow-what">헌금함 개봉·계수</span><span class="flow-sub">S-24 작성 (0원 포함)</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node" data-go-slide="2" data-go-rp="collect"><span class="flow-who">회계의 종</span><span class="flow-what">S-24 사진 업로드</span><span class="flow-sub">JW Hub 입력·QR 발급</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node cong" data-go-slide="2" data-go-rp="collect"><span class="flow-who">함께 센 형제</span><span class="flow-what">QR/링크 전자 확증</span><span class="flow-sub">완료 후 원본 파기 가능</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node" data-go-slide="7"><span class="flow-who">회계의 종</span><span class="flow-what">매주 주 계좌 입금</span><span class="flow-sub">S-26(입) + 전표 보관</span></div>
+            </div>
+          </div>
+
+          <div class="flow-card">
+            <h3>💳 2. 지출 · 승인 · 지불 흐름 <span class="tag tag-warn">직무 분리: 승인자 ≠ 지불자 ≠ 회계의 종</span></h3>
+            <div class="flow-row">
+              <div class="flow-node" data-go-slide="5"><span class="flow-who">지출자 · 회계의 종</span><span class="flow-what">청구서·영수증 제출</span><span class="flow-sub">없으면 지불 S-24 작성</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node warn" data-go-slide="2" data-go-rp="coord"><span class="flow-who">조정자 / 회중</span><span class="flow-what">간단한 사인 승인</span><span class="flow-sub">한도 초과 시 일회성 결의</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node khoc" data-go-slide="2" data-go-rp="payer"><span class="flow-who">지불 형제 (2~5명)</span><span class="flow-what">이체·카드·출금 실행</span><span class="flow-sub">사인·날짜·번호 적어 반환</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node" data-go-slide="6"><span class="flow-who">회계의 종</span><span class="flow-what">S-26 지출 기록</span><span class="flow-sub">약호 비 / 공 · 서류철 편철</span></div>
+            </div>
+          </div>
+
+          <div class="flow-card">
+            <h3>📅 3. 월말 송금 · 마감 · 검산 사이클 <span class="tag tag-common">매월 6일 전 마감</span></h3>
+            <div class="flow-row">
+              <div class="flow-node" data-go-slide="8"><span class="flow-who">회계의 종</span><span class="flow-what">송금 초안 대기</span><span class="flow-sub">월말 5일 전~ (0원도 진행)</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node cong" data-go-slide="2" data-go-rp="sec"><span class="flow-who">서기 / 지불 형제</span><span class="flow-what">온라인 송금 승인</span><span class="flow-sub">초안 작성자 승인 불가</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node" data-go-slide="8"><span class="flow-who">회계의 종</span><span class="flow-what">송금·TO-62·월 마감</span><span class="flow-sub">S-30 / S-44 생성·배포</span></div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-node warn" data-go-slide="8"><span class="flow-who">서기 → 회계의 종</span><span class="flow-what">월 내역서 사인 → 검산</span><span class="flow-sub">잔액 차이 0원 확인</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Basic Rules -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">03 · 기본 운영 규칙</div>
+              <h2 class="slide-title">주 계좌 · 은행 카드 · 3종 서류철 체계</h2>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>💳 주 계좌 및 체크카드 규칙</h3>
+              <ul>
+                <li><strong>단일 주 계좌 원칙</strong>: 회중·운영위 각각 하나의 은행 계좌(주 계좌)만 사용하며 <strong>기타 계좌는 미사용</strong>합니다.</li>
+                <li><strong>카드/전자 지불 금지</strong>: 회계의 종은 계좌 내역 조회만 가능하며, 인터넷 이체·체크카드 결제(지불)는 절대 불가합니다. <span class="note">(필요시 입금 용도로만 사용)</span></li>
+                <li><strong>서기 알림 설정</strong>: 이체·카드 결제·알림 설정 변경 시 서기에게 실시간 알림이 가도록 설정합니다.</li>
+                <li><strong><code>S-26</code> 작성 방식 (의무 아님)</strong>: JW Hub 회계 사용 여부는 <strong>장로의 회가 결정</strong>합니다. JW Hub 사용 시 월 마감 때 <code>S-26</code>·<code>S-30</code>/<code>S-44</code>가 자동 생성됩니다. <span class="cfg-inline" data-cfg="hubMode"></span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>📁 3종 서류철 및 보관 기간 <span class="cfg-inline" data-cfg="storageLocation"></span></h3>
+              <ul>
+                <li><strong>최근 서류철</strong>: 직전 검사 완료 3개월분 ~ 현재까지의 월별 회계철 (<code>S-26</code>, 전표, 영수증, <code>S-30</code>/<code>S-44</code>, 통장 내역서, <code>S-25b</code>/<code>S-45b</code>, 회중 <code>S-24</code>·<code>TO-62</code> 등).</li>
+                <li><strong>승인 서류철</strong>: 지불 권한 명단(2~5명), 목표 잔고, 연례 결의서 / 왕국회관 합의서, 조정자 승인 한도, 자동이체 위임 동의서.</li>
+                <li><strong>보관용 서류철</strong>: 검사 완료 이관 자료는 <strong>7년간 보관</strong>, 계좌 개설 서류·합의서 사본 등은 <strong>영구 보관</strong>합니다.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🏷️ <code>S-26</code> 약호 한눈에 보기 <span class="note">(운영위는 <code>세</code>·<code>기</code> 제외 6종만 사용)</span></h3>
+            <p style="font-size:13px; line-height:1.7;">
+              <code>헌</code> 헌금함 회중 헌금 &nbsp;·&nbsp;
+              <code>헌전</code> 전자 송금 헌금 &nbsp;·&nbsp;
+              <code>이</code> 은행 이자 &nbsp;·&nbsp;
+              <code>기</code> 지부 공사 기금(회중) &nbsp;·&nbsp;
+              <code>세</code> 세계적 활동 헌금(회중) &nbsp;·&nbsp;
+              <code>입</code> 주 계좌 입금(월 보고 집계 제외) &nbsp;·&nbsp;
+              <code>비</code> 일반 비용·수수료·부담금 &nbsp;·&nbsp;
+              <code>공</code> 유지보수 훈련자 승인 공사
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: SOP & Public Talk Speaker -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">04 · 지출 처리 기준</div>
+              <h2 class="slide-title">정기 · 비정기 지출 처리 기준 및 금지 사항</h2>
+            </div>
+            <span class="slide-sub">S-27b 20·21·29·30항, 부록 마 / S-42b 15~19항, 부록 나</span>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width:22%">지출 유형</th>
+                <th style="width:39%">승인 및 결의 절차</th>
+                <th style="width:39%">지불 및 S-26 기록</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>회중 → 운영위 월 부담금</strong></td>
+                <td>합의서상 정기 부담금은 <strong>매번 승인 불필요</strong> <span class="note">(자동 인출 포함)</span></td>
+                <td>지불 형제 이체(또는 자동 인출) 후 <code>비</code> 기록</td>
+              </tr>
+              <tr>
+                <td><strong>정기 관리비 · 공과금</strong></td>
+                <td><strong>조정자 매월 사인(약식 서명) 필수</strong> <span class="note">(공급 업체 자동이체도 매월 청구서에 사인 필수)</span></td>
+                <td>지불 형제 실행(또는 자동 출금) → <code>비</code> 기록, 실제 출금 월 보관</td>
+              </tr>
+              <tr>
+                <td><strong>정기 소액 (영수증 미비)</strong></td>
+                <td>공개강연 연사 교통비 등은 <strong>“지불” 체크 <code>S-24</code></strong>에 조정자 간단히 사인</td>
+                <td>주 계좌 이체 또는 현금 변상(선지급 금지) → <code>비</code> 기록</td>
+              </tr>
+              <tr>
+                <td><strong>비정기 (한도 초과 · 특별)</strong> <span class="cfg-inline" data-cfg="limits"></span></td>
+                <td><strong>큰돈 지출 동의서(일회성 결의) 필수</strong> <span class="note">(회중 동의 / 운영위는 3개 회중 장로의 회 동의)</span></td>
+                <td>결의서 + 영수증 첨부 → 지불 형제 실행 → <code>비</code> 기록 <span class="note">(공사는 <code>공</code>, 결의 불필요)</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>💳 지급 실행 &amp; 헌금 현금 변상</h3>
+              <ul>
+                <li><strong>주 계좌 지불 (원칙)</strong>: 승인자 ≠ 지불자(2~5명). 지불 후 내 사인·보낸 날짜·이체/승인 번호(전자 영수증에 있으면 ‘이체 완료’ 표기) 회수 → <code>S-26</code> 기입.</li>
+                <li><strong>헌금 현금 변상 (회중)</strong>: 선지급 금지! 헌금 <code>S-24</code> 먼저 기록 후, 돈 받는 사람/입회 형제 이름·날짜 확증 → <code>S-26</code>에 ① 헌금(<code>현금/수입</code>), ② 지불(<code>현금/지출</code>, <code>비</code>), ③ 잔액 입금(<code>입</code>) 각각 별도 줄 기록.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>🚫 지출 금지 사항</h3>
+              <ul>
+                <li><strong>선물 · 접대 금지</strong>: 연사·순회 감독자에게 실제 지출보다 많은 돈을 선물하거나 식사·접대비로 회중 기금 사용 금지.</li>
+                <li><strong>학교 식사 · 선지급금 금지</strong>: 파이오니아/장로 학교 식사 비용 지불 및 <code>S-24</code> “현금 보관함 입금”·“현금 선지급” 항목 사용 금지.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>⏰ 비자동이체 정기 지출 · 납부 기한 관리표 <span class="tag tag-warn">연체료 예방</span> <span class="note">(설정 백업 시 함께 저장됩니다)</span></h3>
+            <div class="cfg-grid" style="grid-template-columns: 95px 1.2fr 88px 105px 1.2fr auto; align-items: end;">
+              <div class="cfg-field">
+                <label>구분</label>
+                <select id="billScope">
+                  <option value="운영위">운영위</option>
+                  <option value="회중">회중</option>
+                </select>
+              </div>
+              <div class="cfg-field"><label>비용 항목명</label><input id="billName" placeholder="예: 건물 관리비, 청소 용역비" /></div>
+              <div class="cfg-field"><label>납부일</label><input id="billDueDay" type="number" min="1" max="31" placeholder="25" /></div>
+              <div class="cfg-field"><label>예상 금액</label><input id="billAmount" placeholder="예: 15만원" /></div>
+              <div class="cfg-field"><label>메모 (계좌·참고)</label><input id="billMemo" placeholder="예: 조정자 사인 · 가상계좌" /></div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="cfg-save" id="addBillBtn" type="button" style="height:34px; white-space:nowrap;">+ 추가</button>
+                <button class="reset-btn" id="cancelBillEditBtn" type="button" style="height:34px; display:none; white-space:nowrap;">취소</button>
+              </div>
+            </div>
+            <table id="billsTable" style="margin-top:4px;">
+              <thead>
+                <tr>
+                  <th style="width:9%">구분</th>
+                  <th style="width:21%">항목명</th>
+                  <th style="width:10%">납부 기한</th>
+                  <th style="width:11%">예상 금액</th>
+                  <th style="width:19%">메모</th>
+                  <th style="width:16%">상태 (오늘 기준)</th>
+                  <th style="width:14%">관리</th>
+                </tr>
+              </thead>
+              <tbody id="billsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Daily / Ad-hoc -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">05 · 주기별 체크리스트</div>
+              <h2 class="slide-title">📅 일 단위 / 수시 (매 집회 및 거래 발생 시)</h2>
+            </div>
+          </div>
+          <div class="checklist">
+            <label class="check-item" data-scope="cong">
+              <input type="checkbox" data-key="d1" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">매 집회 헌금 수거 → S-24 작성 → 사진 업로드 → QR/링크 전자 확증</span><span class="ref">S-27b 12~13항 · 2026.06~</span></div>
+                <div class="check-desc">① 2명이 함께 계수(잔돈 교환은 기록·입금 전 상호 입회) → ② S-24 작성(0원 포함) → ③ 회계의 종이 사진 찍어 JW Hub 업로드(0원 시 “헌금함이 비어 있음”)·확증자 지정 → ④ 함께 센 형제(기본 jw.org 계정, 회계의 종 불가)가 QR/링크로 확증 후 원본 파기(미확증 시 서기 알림).</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="cong">
+              <input type="checkbox" data-key="d2" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">1,000만원 초과 단일 현금 헌금 즉시 서기 보고</span><span class="ref">부록 다 5항</span></div>
+                <div class="check-desc"><strong>회중 회계의 종</strong>이 헌금 금액·수령 날짜·기부자 이름(알고 있는 경우)을 <strong>회중 서기</strong>에게 즉시 알리면, <strong>회중 서기</strong>가 지부 회계부에 보고합니다.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="khoc">
+              <input type="checkbox" data-key="d3" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">3개 회중 부담금·부가 헌금·지부 기금 수령 (S-24 미작성)</span><span class="ref">S-42b 13·22항</span></div>
+                <div class="check-desc"><strong>연락 담당 회중 회계의 종</strong>이 3개 회중이 보낸 부담금·기금을 수령하되 S-24는 쓰지 않고, 계좌 이체는 운영위 S-26 <code>주 계좌/수입</code>(<code>헌전</code>), 현금은 <code>현금/수입</code>(<code>헌</code>)에 바로 적습니다.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="d4" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">전자 송금 입금 확인(헌전) 및 S-26 날짜순 신속 기록</span><span class="ref">15·33항 / 13·22항</span></div>
+                <div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 전자 송금 입금을 확인해 각 S-26 <code>주 계좌/수입</code>(<code>헌전</code>, 현금 칸 금지)에 적고, 회중은 업체 내역서를 회중 최근 서류철에 보관합니다.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="d5" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">지출 승인·결의서·잔고 확인 → 지불 형제 전달 → S-26 기록</span><span class="ref">20·29항 / 15·18항</span></div>
+                <div class="check-desc">① <strong>회계의 종</strong>이 조정자 사인(한도 초과면 일회성 결의서)·잔고를 확인해 <strong>지불 권한 형제</strong>에게 서류를 전달(승인자 ≠ 지불자) → ② <strong>지불 형제</strong>가 지불 후 서류를 돌려주면 <strong>회계의 종</strong>이 S-26에 기록합니다. 잔고 부족 시 즉시 보고(회중→서기 / 운영위→운영위 조정자).</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="cong">
+              <input type="checkbox" data-key="d6" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">회중 · 정기 소액</span><span class="check-title">공개강연 연사 교통비 · 정기 소액 비품 지출 처리</span><span class="ref">S-27b 20항 1호·부록 마</span></div>
+                <div class="check-desc"><strong>회중 조정자</strong>가 영수증 또는 “지불” 체크 S-24에 사인 → <strong>지불 형제</strong>가 계좌 이체(또는 <strong>회계의 종</strong>이 수거 헌금 S-24 기록 후 확증을 받아 현금 변상, 선지급 금지) → <strong>회중 회계의 종</strong>이 S-26에 <code>비</code> 기록.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Weekly -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">06 · 주기별 체크리스트</div>
+              <h2 class="slide-title">📅 주 단위</h2>
+            </div>
+          </div>
+          <div class="checklist">
+            <label class="check-item" data-scope="cong">
+              <input type="checkbox" data-key="w1" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">헌금함 수거 현금 매주 주 계좌 입금</span><span class="cfg-inline" data-cfg="depositCycle"></span><span class="ref">S-27b 14항</span></div>
+                <div class="check-desc"><strong>회중 회계의 종</strong>이 주중에 모인 현금을 매주 <strong>회중 주 계좌</strong>에 입금합니다. (예외 승인이 있어도 최소 월 1회, 마지막 헌금 수거 후 입금 필수. 다른 달 헌금 합산 입금 금지)</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="cong">
+              <input type="checkbox" data-key="w2" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">S-26 입금 기입(약호 입) 및 예금 전표 월별 회계철 보관</span><span class="ref">S-27b 14·33항</span></div>
+                <div class="check-desc"><strong>회중 회계의 종</strong>이 입금 당일 회중 S-26 같은 줄의 <code>현금/지출</code>과 <code>주 계좌/수입</code> 금액을 동일하게 적고, 예금 전표는 회중 월별 회계철에 순서대로 보관합니다.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="khoc">
+              <input type="checkbox" data-key="w3" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">보유 중인 현금 안전 보호 (월 1회 이상 입금 준비)</span><span class="ref">S-42b 14항</span></div>
+                <div class="check-desc"><strong>연락 담당 회중 회계의 종</strong>은 운영위 현금을 주 단위로 입금할 의무는 없으나, 운영위 주 계좌 입금 전까지 안전하게 보호해야 합니다(개인 용도 사용 절대 금지).</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="w4" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">공통 · 주간 정기 지출</span><span class="check-title">이번 주 공개강연 연사 교통비 · 정기 소액 지출 정산 점검</span><span class="ref">S-27b 20항 1호·29항</span></div>
+                <div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 주간 입금 시 이번 주 발생한 연사 교통비·소액 지출의 조정자 사인(S-24/영수증)·변상·S-26 기입 누락 여부를 한 번에 점검합니다.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: Monthly -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">07 · 주기별 체크리스트</div>
+              <h2 class="slide-title">📅 월 단위 (월말 마감 ~ 익월 6일)</h2>
+            </div>
+          </div>
+          <div class="checklist">
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="m1" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">공통 · 월 정기 지출</span><span class="check-title">월 정기 관리비·공과금(자동이체 포함) 조정자 사인·지불 → 현금/잔고 == 0 확인</span><span class="cfg-inline" data-cfg="manualBillsNote"></span><span class="ref">20·37항 / 15·26항</span></div>
+                <div class="check-desc">① <strong>회계의 종</strong>이 청구서 수령 확인 → <strong>조정자(회중/운영위)</strong>가 매월 간단히 사인(자동이체 포함) → ② <strong>지불 권한 형제</strong>가 실행(또는 자동 출금) → <strong>회계의 종</strong>이 S-26에 <code>비</code> 기록(실제 출금 월 보관). <strong>연락 담당 회중 회계의 종</strong>은 운영위 현금을 월 1회 이상 입금 완료.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="cong">
+              <input type="checkbox" data-key="m9" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">회중 · 월 정기 지출</span><span class="check-title">왕국회관 운영 위원회 월 부담금 송금 또는 자동 인출 확인</span><span class="ref">S-27b 20항 3호·부록 마</span></div>
+                <div class="check-desc"><strong>회중 지불 권한 형제</strong>가 합의서상 월 부담금을 이체(또는 자동 인출 확인, 매번 조정자 사인 불필요) → <strong>회중 회계의 종</strong>이 회중 S-26에 <code>비</code> 기록. (납부 불가 시 회중 봉사 위원회가 즉시 운영위 통보)</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="m2" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">S-26 마감 및 서기 1차 사인된 주 계좌 월 내역서로 잔고 검산</span><span class="cfg-inline" data-cfg="hubMode"></span><span class="ref">34~38항 / 23~27항</span></div>
+                <div class="check-desc"><strong>서기(회중/연락 담당)</strong>가 월 내역서를 1차 검토·사인해 넘기면, <strong>회계의 종(회중/운영위)</strong>이 JW Hub에 업로드(또는 S-26 2면 작성)해 <code>일치하는 거래</code> 체크 후 <strong>잔액 차이 0원</strong> 확인(되돌린 건은 양쪽 다 체크, 과거 달 수정 시 이후 달 재검산 필수). S-30 낭독 후 누락 발견 시 당월 교정 입력.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="cong">
+              <input type="checkbox" data-key="m3" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">송금 진행 후 S-30 생성·월 마감 → 서기 전달 및 낭독 (매월 6일 전)</span><span class="ref">S-27b 40~45항 · JW Hub</span></div>
+                <div class="check-desc"><strong>회중 회계의 종</strong>이 송금 완료 후 S-30을 생성·마감(은행 내역서 전에도 가능)해 <strong>회중 서기</strong>에게 전달 → <strong>회중 조정자</strong>가 새 달 <strong>두 번째 평일 집회</strong>에서 낭독 마련.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="khoc">
+              <input type="checkbox" data-key="m4" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">S-44 작성·월 마감(총액 일치, 대규모 지출 정리) → 3개 회중 장로 배포</span><span class="ref">S-42b 28~33항</span></div>
+                <div class="check-desc"><strong>연락 담당 회중 회계의 종</strong>이 S-44를 작성·마감해 <strong>연락 담당 서기</strong>에게 전달 → 서기 검토 후 <strong>운영위 조정자</strong>가 <strong>3개 회중 장로들에게 사본 배포</strong>.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="cong">
+              <input type="checkbox" data-key="m5" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">월 1회 온라인 송금 완료 후 TO-62 인쇄 및 지부 확인서 대조</span><span class="cfg-inline" data-cfg="monthlyAmounts"></span><span class="ref">26~28·46~48항 · JW Hub</span></div>
+                <div class="check-desc"><strong>회중 회계의 종</strong>이 송금 초안 <code>승인 대기</code>(월말 5일 전부터, 0원도 진행) → <strong>회중 서기·지불 형제</strong> 온라인 승인(초안 작성자 불가) → <strong>회중 회계의 종</strong>이 <code>송금하기</code>·TO-62 인쇄·S-26 마지막 줄 기입(익월 6일 전) 및 서기에게 받은 지부 확인서와 대조.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="khoc">
+              <input type="checkbox" data-key="m6" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">목표 잔고 몇 달간 초과 시 연락 담당 회중 계좌로 초과 기금 이체</span><span class="cfg-inline" data-cfg="targetBalance"></span><span class="cfg-inline" data-cfg="excessPolicy"></span><span class="ref">S-42b 11·15항</span></div>
+                <div class="check-desc"><strong>운영위 지불 권한 형제</strong>가 초과 기금을 <strong>연락 담당 회중 계좌</strong>로 이체하면, <strong>연락 담당 회중</strong>이 지부 사무실로 송금합니다. (2026.09.14~ 내역 설명: “초과된 기금 이체” / 지부 이체분 “왕국회관 운영 위원회 초과 기금”)</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="m7" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">최근 서류철 월별 회계철 편철 및 새 달 S-26 준비(이월된 금액 기입)</span><span class="ref">32·50항 / 21·35항</span></div>
+                <div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 각 최근 서류철에 당월 자료를 편철하고, 새 달 S-26 2면 요약 네모에만 전월 잔고를 이월합니다(1면 수입·지출 칸 이월 금지).</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Quarterly -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">08 · 주기별 체크리스트</div>
+              <h2 class="slide-title">📅 분기 단위 (9~11월, 12~2월, 3~5월, 6~8월)</h2>
+            </div>
+            <button class="config-btn" id="openPreAuditBtn" type="button">✅ 검사 전 자가 점검표</button>
+          </div>
+          <div class="checklist">
+            <label class="check-item" data-scope="cong">
+              <input type="checkbox" data-key="q1" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">회중 (S-25b)</span><span class="check-title">회중 보유 헌금 입금 · 은행 내역서(회중 서기 사인) · 검산 후 검사자 인계</span><span class="ref">S-27b 53항</span></div>
+                <div class="check-desc"><strong>회중 회계의 종</strong>이 최근·승인 서류철(지부 확인서·전자 헌금 내역서 포함) 및 가외 장부를 <strong>회중 회계 검사자</strong>(회중 서기·회계의 종·직전 검사자 제외)에게 전달하고, <strong>회중 서기</strong>가 3개월분 S-24 사본을 함께 전달합니다.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="khoc">
+              <input type="checkbox" data-key="q4" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-khoc">운영위 (S-45b)</span><span class="check-title">운영위 보유 헌금 입금 · 은행 내역서(연락 담당 서기 사인) · 검산 후 검사자 인계</span><span class="ref">S-42b 38항</span></div>
+                <div class="check-desc"><strong>연락 담당 회중 회계의 종</strong>이 운영위 최근·승인 서류철(및 가외 장부)을 <strong>운영위 회계 검사자</strong>(연락 담당 서기·회계의 종·직전 검사자 제외)에게 전달합니다. (운영위는 S-24·지부 확인서 없음)</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="q2" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">회계 검사 진행 중 입회 금지 (질의·누락 서류 요청 시에만 응대)</span><span class="ref">54항 / 39항</span></div>
+                <div class="check-desc">회중·운영위 모두 검사 중 <strong>회계의 종</strong>은 자리에 함께 있지 않으며(JW Hub 시 검사자가 <code>보고서 인쇄 &gt; 첨부 파일</code>로 증빙 일괄 확인), 문제 발견 시 <strong>서기(연락 담당 서기)·검사자·회계의 종</strong>이 함께 검토·논의합니다.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="cong">
+              <input type="checkbox" data-key="q3" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">회중 (S-25b)</span><span class="check-title">완료된 S-25b 보관 · 이전 기록 이관 · S-24 사본 파기/반환</span><span class="ref">S-27b 50·52·55항</span></div>
+                <div class="check-desc"><strong>회중 회계의 종</strong>이 S-25b를 분기 마지막 달 회중 회계철에 보관하고 이전 기록을 회중 보관용 서류철로 옮깁니다. <strong>회중 검사자(또는 서기)</strong>가 검사에 쓴 3개월분 S-24 사본을 파기하고, 다음 분기용 사본은 <strong>회중 서기</strong>에게 돌려줍니다.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="khoc">
+              <input type="checkbox" data-key="q5" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-khoc">운영위 (S-45b)</span><span class="check-title">완료된 S-45b 보관 · 3개 회중 장로 배포 · 이전 기록 이관</span><span class="ref">S-42b 35·37·39항</span></div>
+                <div class="check-desc">완료된 S-45b를 분기 마지막 달 운영위 회계철에 보관하고, <strong>운영위 조정자</strong>가 사본을 <strong>3개 회중 장로들에게</strong> 배포합니다. <strong>연락 담당 회중 회계의 종</strong>이 이전 기록을 운영위 보관용 서류철로 옮깁니다.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: Annual -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">09 · 주기별 체크리스트</div>
+              <h2 class="slide-title">📅 연 단위 (매 봉사 연도 / 연 1회)</h2>
+            </div>
+          </div>
+          <div class="checklist">
+            <label class="check-item" data-scope="khoc">
+              <input type="checkbox" data-key="y1" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">매년 7월 다음 봉사 연도 월 운영비 및 3개 회중별 부담 제안액 산정 지원</span><span class="ref">S-42b 9항</span></div>
+                <div class="check-desc"><strong>연락 담당 회중 회계의 종</strong>이 직전 12개월분 S-44 자료를 <strong>운영 위원회</strong>에 제공하면, 운영위가 다음 해 월 필요액과 3개 회중별 부담 제안액을 산정해 각 장로의 회 동의를 받습니다.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="y2" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">목표 잔고 재산정(12개월 S-30/S-44 기준) 및 승인 서류철 업데이트</span><span class="cfg-inline" data-cfg="targetBalance"></span><span class="ref">8·22·51항 / 10·36항</span></div>
+                <div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 12개월 정기 운영비 자료를 <strong>장로의 회(운영위는 3개 회중 장로의 회)</strong>에 제공하고, 승인된 새 목표 잔고·결의문·합의서를 각 <strong>승인 서류철</strong>에 보관(구버전은 보관용으로 이관)합니다.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="y3" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">보관용 서류철 연도별 정리 및 7년 보관 (계좌 개설·합의서 영구 보관)</span><span class="ref">3·52항·부록 바 / 3·37항·부록 다</span></div>
+                <div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 최근 서류철에서 넘어온 기록을 연도별 회계철로 분류해 인쇄물 또는 전자 파일 형태로 7년간 보관하고, 계좌 개설 서류·합의서 사본 등은 별도 영구 보관합니다.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 10: Emergency & Exceptions -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">10 · 비상 대응</div>
+              <h2 class="slide-title">🚨 예외 상황 및 비상 대응 가이드</h2>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>⚠️ 주 계좌 기금 부족 <span class="tag tag-warn">31항 / 20항</span></h3>
+              <p><strong>① 즉시 보고</strong>: 미지불 비용 감당 불가 시 즉시 알립니다. (회중 → <strong>서기</strong> / 운영위 → <strong>운영위 조정자</strong>)</p>
+              <p><strong>② 후속 조치</strong>: 회중은 세계적인 활동 월 헌금 감액 검토, 1개월 내 미해결 시 봉사부 연락 및 운영위 통보.</p>
+            </div>
+            <div class="card">
+              <h3>🔍 장부-은행 잔액 불일치 <span class="tag tag-warn">49항 / 34항</span></h3>
+              <p><strong>① 3인 검토·조정</strong>: 즉시 서기에게 알리고 서기·조정자·회계의 종 <strong>3명이 함께</strong> 확인 후 <code>S-24</code>에 사유·금액·3인 이름을 적어 최근 <code>S-26</code>에 조정 반영합니다.</p>
+              <p><strong>② 사고 의심 시</strong>: 절도·사기·손실 의심 시 장로의 회가 선정한 2명이 조사하고 <code>TO-5</code>(위험 및 사고 보고서) 작성.</p>
+            </div>
+            <div class="card">
+              <h3>🏦 지부 송금 부족·불일치 <span class="tag tag-cong">회중 28·47항</span></h3>
+              <p><strong>① 원인 확인</strong>: 은행 잔고 부족 알림 또는 <code>TO-62</code>와 지부 확인서 금액 불일치(익월에도 미확인) 시 장부 기록 오류를 확인합니다.</p>
+              <p><strong>② 보고</strong>: 확인 결과를 <strong>서기에게 보고</strong>하면 서기가 관련 서류를 첨부해 지부 회계부에 보고합니다.</p>
+            </div>
+            <div class="card">
+              <h3>💳 체크카드 분실·부정 사용 <span class="tag tag-warn">부록 가 2항</span></h3>
+              <p><strong>① 즉시 정지</strong>: 카드 소지자가 <strong>즉시 발급 은행에 연락</strong>해 분실 신고·정지합니다.</p>
+              <p><strong>② 서기 통보</strong>: 회중 서기(운영위는 연락 담당 회중 서기)에게 즉시 알립니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 11: FAQ -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">11 · 자주 하는 질문 (FAQ · 29문항)</div>
+              <h2 class="slide-title">❓ JW Hub 회계 자주 하는 질문 전체</h2>
+            </div>
+            <span class="slide-sub">카테고리 버튼과 검색창으로 원하는 답변을 빠르게 찾을 수 있습니다</span>
+          </div>
+
+          <div class="card" style="padding:12px 14px; gap:8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:13.5px; color:var(--accent);">🤖 궁금한 점 자동 답변 · 수정 등록 <span class="note">(질문 입력 후 ‘자동 답변’을 누르면 지침·FAQ 기반으로 답을 채워주며, 자유롭게 수정해 등록할 수 있습니다)</span></strong>
+            </div>
+            <div class="cfg-grid" style="grid-template-columns: 1fr auto; align-items: end;">
+              <div class="cfg-field"><label>궁금한 점 (질문)</label><input id="faqQInput" placeholder="예: 공개강연 연사 교통비는? / 은행 내역서 없이 마감 가능? / S-24 사본 파기는 누가?" /></div>
+              <button class="config-btn" id="autoAnswerBtn" type="button" style="height:34px; white-space:nowrap;">🤖 자동 답변</button>
+            </div>
+            <div class="cfg-grid" style="grid-template-columns: 1fr auto; align-items: end;">
+              <div class="cfg-field"><label>답변 (자동 생성 후 자유롭게 수정 가능)</label><textarea id="faqAInput" rows="2" placeholder="‘🤖 자동 답변’ 버튼을 누르면 지침에 맞는 답변이 자동으로 채워집니다. 필요한 부분을 수정한 뒤 등록하세요." style="background:var(--bg); border:1px solid var(--border); color:var(--text); padding:7px 10px; border-radius:8px; font-size:13px; font-family:inherit; resize:vertical;"></textarea></div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="cfg-save" id="addFaqBtn" type="button" style="height:34px; white-space:nowrap;">+ Q&amp;A 등록</button>
+                <button class="reset-btn" id="cancelFaqEditBtn" type="button" style="height:34px; display:none; white-space:nowrap;">취소</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-tabs" id="faqTabs">
+            <button class="form-tab active" data-faq="all" type="button">전체</button>
+            <button class="form-tab" data-faq="custom" id="customFaqTab" type="button">우리 회중 Q&amp;A (0)</button>
+            <button class="form-tab" data-faq="setup" type="button">설정 전·중 (8)</button>
+            <button class="form-tab" data-faq="record" type="button">월간 내역 (11)</button>
+            <button class="form-tab" data-faq="remit" type="button">송금·마감 (5)</button>
+            <button class="form-tab" data-faq="recon" type="button">회계 검산 (5)</button>
+            <input id="faqSearchInput" type="search" placeholder="🔍 질문·답변 검색..." style="margin-left:auto; background:var(--surface); border:1px solid var(--border); color:var(--text); padding:5px 10px; border-radius:8px; font-size:12.5px; width:170px;" />
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <details class="faq-item" data-cat="setup" open>
+              <summary class="faq-q">1. JW Hub 회계는 무엇인가요?</summary>
+              <div class="faq-a">회중 회계 필요를 충족하기 위해 설계된 온라인 도구입니다. S-27 지침에 의거해 컴퓨터·모바일 기기로 전자 기록하며, 입력된 내역을 기반으로 S-26 및 S-30/S-44 인쇄 가능 버전이 생성됩니다.</div>
+            </details>
+            <details class="faq-item" data-cat="setup">
+              <summary class="faq-q">2. JW Hub 회계를 사용하면 어떤 장점이 있나요?</summary>
+              <div class="faq-a">모든 장로의 회가 입출금 내역·잔고·보고서를 언제든 검토할 수 있고, 모바일 기기로 기록·조회가 가능하며, 알림으로 실수를 빠르게 파악하고 월 마감 시 보고서가 자동 생성됩니다.</div>
+            </details>
+            <details class="faq-item" data-cat="setup">
+              <summary class="faq-q">3. JW Hub 회계를 사용하기 전에 미리 체험해 볼 수 있나요?</summary>
+              <div class="faq-a">네. 회계 설정 중 <strong>테스트 모드 사용</strong>을 선택하면 한 달치 내역을 시험해 볼 수 있으며, 월말에 데이터를 유지하거나 삭제하고 새로 시작할 수 있습니다(송금은 영향 없음).</div>
+            </details>
+            <details class="faq-item" data-cat="setup">
+              <summary class="faq-q">4. 언제부터 JW Hub 회계를 사용할 수 있나요?</summary>
+              <div class="faq-a">장로의 회가 사용을 결정하면 회중 서기가 회계의 종에게 알리고 설정 시 함께할 수 있습니다. 테스트 모드로 먼저 익숙해지기를 권장합니다.</div>
+            </details>
+            <details class="faq-item" data-cat="setup">
+              <summary class="faq-q">5. JW Hub 회계의 접근 권한을 부여받으려면 어떻게 해야 하나요?</summary>
+              <div class="faq-a">모든 장로는 이미 권한이 있으며, JW Hub 로그인 계정과 온라인 지원서 제출이 승인된 전도인에게 <code>회중 정보 &gt; 책임 &gt; 회계</code>에서 권한을 부여할 수 있습니다. 연락 담당 회중 장로와 지정 사용자는 운영 위원회 회계 권한도 함께 부여받습니다. (‘기금 이체’ 구 기능은 <code>관리 &gt; 사용자 변경 &gt; 권한 부여</code>)</div>
+            </details>
+            <details class="faq-item" data-cat="setup">
+              <summary class="faq-q">6. JW Hub 회계를 한번 사용하기 시작하면, 사용을 중단할 수는 없나요?</summary>
+              <div class="faq-a">지속적 사용을 위해 설계되어 계속 사용하는 것이 좋습니다. 중단 시 누락된 월과 알림이 누적되며(이전 월이 모두 마감되어야 현재 월 마감 가능), 재설정하려면 서기가 JWPub 이메일로 지부 회계부에 요청해야 합니다.</div>
+            </details>
+            <details class="faq-item" data-cat="setup">
+              <summary class="faq-q">7. 어떤 회계 유형을 사용해야 하나요?</summary>
+              <div class="faq-a">은행·금융 기관 계좌를 기본으로 사용하고 S-27b를 따르면 <strong>은행 계좌</strong>, 현금 관리자가 현금을 보관하고 S-27c를 따르면 <strong>현금 보관함</strong>을 선택합니다.</div>
+            </details>
+            <details class="faq-item" data-cat="setup">
+              <summary class="faq-q">8. 회계 기능의 설정을 어떻게 변경할 수 있나요?</summary>
+              <div class="faq-a"><strong>설정 관리</strong>에서 수정할 수 있습니다. 단, 초기 계좌 잔고는 첫 달이 열려 있을 때만 수정 가능하며, 첫 달을 마감하면 다시 열지 않는 한 수정할 수 없습니다.</div>
+            </details>
+
+            <details class="faq-item" data-cat="record">
+              <summary class="faq-q">9. 「회계 용지」(S-26)을 작성해야 하나요?</summary>
+              <div class="faq-a">아니요. 모든 내역을 회계 기능에 기록하면 월말 마감 후 S-26이 자동 생성됩니다. 인쇄된 사본만 해당 월 최근 서류철에 보관하면 됩니다.</div>
+            </details>
+            <details class="faq-item" data-cat="record">
+              <summary class="faq-q">10. "현금"과 "주 계좌" 항목에 입금 내역이 표시되는 이유는 무엇인가요?</summary>
+              <div class="faq-a">입금하지 않은 헌금이 있는지 쉽게 확인하도록 돕기 위함입니다. "현금" 기록과 "주 계좌" 입금액이 다르면 차액 경고 메시지가 표시됩니다.</div>
+            </details>
+            <details class="faq-item" data-cat="record">
+              <summary class="faq-q">11. 어떤 종류의 입출금을 기록할 수 있나요?</summary>
+              <div class="faq-a">S-27에 명시된 입금, 지불, 은행 이자, 은행 수수료, 공급 업체 환불, 반환된 수표 등을 기록할 수 있으며, 월간 송금 진행 후 세계적인 활동 헌금과 초과된 기금 헌금액이 마지막 내역으로 기록됩니다.</div>
+            </details>
+            <details class="faq-item" data-cat="record">
+              <summary class="faq-q">12. 입출금을 무효화하거나 금액을 반환받으려면 어떻게 해야 하나요?</summary>
+              <div class="faq-a">해당 내역의 세부 정보에서 <strong>취소/되돌리기</strong>를 선택하면 기존 내역을 유지하면서 해당 내역을 상쇄할 새로운 입출금 내역이 입력됩니다.</div>
+            </details>
+            <details class="faq-item" data-cat="record">
+              <summary class="faq-q">13. 공급 업체 환불 금액은 어떻게 기록해야 하나요?</summary>
+              <div class="faq-a">공급 업체 환불이나 과다 기록된 비용 환입은 <strong>추가된 기타 기금</strong> 옵션을 사용하여 입출 내역을 추가합니다.</div>
+            </details>
+            <details class="faq-item" data-cat="record">
+              <summary class="faq-q">14. 지부 사무실에 일회성으로 이체한 초과된 기금은 어떻게 기록해야 하나요?</summary>
+              <div class="faq-a">초과된 기금을 세계적인 활동으로 헌금할 때는 <strong>월간 송금과 함께 기록</strong>되어 보내집니다.</div>
+            </details>
+            <details class="faq-item" data-cat="record">
+              <summary class="faq-q">15. 마감된 월 내역에 있는 실수를 바로잡으려면 어떻게 해야 하나요?</summary>
+              <div class="faq-a">S-30이 낭독되지 않았다면 월을 다시 열어 수정할 수 있습니다. <strong>이미 회중에 낭독되었다면</strong> 입출금 금액을 변경하지 말고 <strong>현재 달에 교정 입출금</strong>을 기록해야 합니다. (송금 기록 후에는 헌금액 변경 불가)</div>
+            </details>
+            <details class="faq-item" data-cat="record">
+              <summary class="faq-q">16. 금액을 잘못 입력하고 송금했다면 어떻게 해야 하나요?</summary>
+              <div class="faq-a">서기의 지시를 받으세요. 작은 실수는 다음 달 송금에서 가감하고, 회중 기금 부족이 우려되는 심각한 실수라면 서기가 지체 없이 JWPub 이메일로 지부 회계부에 연락해야 합니다.</div>
+            </details>
+            <details class="faq-item" data-cat="record">
+              <summary class="faq-q">17. 왜 일부 월은 다시 열 수 없나요?</summary>
+              <div class="faq-a">마감 후 다시 열 수 있는 월은 <strong>최근 4개월</strong> 동안의 내역뿐입니다. 그 이전 월을 마감할 때는 영구 잠금됨을 확인하게 됩니다.</div>
+            </details>
+            <details class="faq-item" data-cat="record">
+              <summary class="faq-q">18. 다음 달이 시작될 때까지 최종 입금을 마치지 못했다면 어떻게 기록해야 하나요?</summary>
+              <div class="faq-a">실제 입금일과 관계없이 <strong>전월 마지막 날</strong> 입금된 것으로 기록해 "현금" 잔액이 0이 되게 하고, <code>입출금 내역 설명</code> 란에 실제 입금일을 함께 기재합니다.</div>
+            </details>
+            <details class="faq-item" data-cat="record">
+              <summary class="faq-q">19. 은행 내역서에 표시된 거래 중 마감 전 기록하지 못한 내역이 있다면?</summary>
+              <div class="faq-a">예금 이자·은행 수수료 등 미기록 내역은 <strong>현재 월에 기록</strong>하고, 은행 내역서상의 실제 거래일을 <code>입출금 내역 설명</code> 칸에 기입합니다.</div>
+            </details>
+
+            <details class="faq-item" data-cat="remit">
+              <summary class="faq-q">20. JW Hub 회계를 사용하여 월간 송금 정보를 지부 사무실에 보낼 수 있나요?</summary>
+              <div class="faq-a">네. ‘기금 이체’가 회계 기능으로 이동되어, 회계 기능의 각 달 <strong>송금 초안</strong> 옵션에서 월간 송금을 준비·진행할 수 있습니다.</div>
+            </details>
+            <details class="faq-item" data-cat="remit">
+              <summary class="faq-q">21. 누가 JW Hub 회계에서 월간 송금을 승인할 수 있나요?</summary>
+              <div class="faq-a">회계의 종이 승인 대기 상태로 표시한 뒤 <strong>서기 또는 지불하도록 승인된 형제</strong>가 검토·승인합니다. <strong>송금 초안을 작성한 사람은 승인할 수 없습니다.</strong></div>
+            </details>
+            <details class="faq-item" data-cat="remit">
+              <summary class="faq-q">22. 월 마감의 의미는 무엇인가요?</summary>
+              <div class="faq-a">전월의 모든 재무 활동과 보고서를 마감하는 절차로, 월을 마감하면 해당 월의 입출금 내역을 수정할 수 없습니다.</div>
+            </details>
+            <details class="faq-item" data-cat="remit">
+              <summary class="faq-q">23. 언제 월 마감을 해야 하나요?</summary>
+              <div class="faq-a">해당 월의 모든 입출 내역을 기록하고 지부 월간 송금을 한 뒤에 월 마감을 하면 S-26과 S-30/S-44가 자동 생성됩니다. S-30은 <strong>새로운 월의 두 번째 평일 집회</strong>에서 낭독해야 합니다.</div>
+            </details>
+            <details class="faq-item" data-cat="remit">
+              <summary class="faq-q">24. 아직 은행 내역서를 받지 못했는데 월을 마감할 수 있나요?</summary>
+              <div class="faq-a">네. 월 보고 기한 이후에 은행 내역서를 받는 경우, 은행 내역서가 없어도 월 마감을 할 수 있습니다.</div>
+            </details>
+
+            <details class="faq-item" data-cat="recon">
+              <summary class="faq-q">25. 회계 검산은 무엇인가요?</summary>
+              <div class="faq-a">회계 기록과 은행 내역서(S-27b) 또는 현금 보관함 잔액(S-27c)을 비교해 누락·오류·부정 활동이 없는지 확인하고 잔액을 일치시키는 작업입니다.</div>
+            </details>
+            <details class="faq-item" data-cat="recon">
+              <summary class="faq-q">26. 미결 거래란 무엇입니까?</summary>
+              <div class="faq-a">S-26에는 기록되었지만 아직 은행 기록상으로 처리되지 않은 거래로, S-26 2면 "은행 계좌" 부분의 입금(2번)과 지불(5번) 항목에 표시됩니다.</div>
+            </details>
+            <details class="faq-item" data-cat="recon">
+              <summary class="faq-q">27. 지불금이 표시되는 은행 내역서를 구할 수 없다면 어떻게 해야 하나요?</summary>
+              <div class="faq-a">지불금이 월간 내역에만 기록되고 은행에서 처리되지 않았다면, 원래 내역을 삭제하지 말고 <strong>취소/되돌리기</strong> 옵션으로 교정 입출금을 추가하세요.</div>
+            </details>
+            <details class="faq-item" data-cat="recon">
+              <summary class="faq-q">28. 입출금 내역을 기록할 때, 은행 내역서에 표시된 날짜와 동일한 월로 기록해야 하나요?</summary>
+              <div class="faq-a">마감 전 기록하지 못한 거래 내역은 현재 월에 기록하고, 은행 내역서에 표시된 실제 거래일을 설명란에 기입합니다.</div>
+            </details>
+            <details class="faq-item" data-cat="recon">
+              <summary class="faq-q">29. 은행 잔고와 기록한 계좌 잔고가 일치하지 않는 경우 어떻게 해야 하나요?</summary>
+              <div class="faq-a">중복, 누락된 거래, 은행 오류 등의 불일치 신호일 수 있습니다. 모든 입출 내역을 검토했음에도 일치시킬 수 없다면 <strong>회중 서기에게 도움을 요청</strong>하세요.</div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 12: Handover Checklist -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">12 · 업무 인수인계</div>
+              <h2 class="slide-title">🤝 빠르고 정확한 업무 인수인계 체크리스트</h2>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span class="slide-sub">전임 · 신임 회계의 종 · 서기 공동 확인</span>
+              <button class="config-btn" id="printHandoverBtn2" type="button">🖨️ A4 인수인계서 인쇄</button>
+            </div>
+          </div>
+
+          <div class="cfg-banner" id="handoverSummaryBanner" style="display:none;"></div>
+
+          <div class="checklist">
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="h1" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">시재·잔고</span><span class="check-title">보유 현금 0원 확인 및 회중·운영위 주 계좌 잔고 일치 대조</span></div>
+                <div class="check-desc"><strong>전임·신임 회계의 종 및 서기</strong>가 인계 전 현금 입금을 마치고, 회중·운영위 각각의 최신 S-26 <code>주 계좌/잔고</code> == 은행 실시간 잔액 == 직전 S-30 / S-44 이월액 일치를 확인합니다.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="h2" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">진행 건</span><span class="check-title">미확증 S-24 · 미결 거래 · 미지급 청구서 · 최근 검사 지적 사항 인계</span></div>
+                <div class="check-desc"><strong>전임 회계의 종</strong>이 <strong>신임 회계의 종</strong>에게 회중·운영위 각각의 S-25b / S-45b 의견란 후속 조치, 직전 TO-62 확인 번호, <code>향후 대규모 지출</code> 예정 항목을 전달합니다.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="h3" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">권한·알림</span><span class="check-title">JW Hub 회계 권한 부여(회중+운영위) 및 인터넷 뱅킹 조회 전용 인계</span></div>
+                <div class="check-desc"><code>회중 정보 &gt; 책임 &gt; 회계</code> 권한 설정. 지불·체크카드 결제 권한 부여 금지, 서기 알림 설정 정상 여부 확인.</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="h4" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">서류·연락망</span><span class="check-title">3종 서류철(최근·승인·보관용) 및 3개 회중 부담금·서기 연락망 인계</span></div>
+                <div class="check-desc">7년/영구 보관 위치 확인. (계좌 개설 도장 및 주/보조 체크카드는 지불 권한 형제 보관 확인)</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="h5" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">온보딩</span><span class="check-title">첫 집회(S-24 사진·QR 확증) · 첫 주(입금) · 첫 월말/월초(송금·검산) 동행 점검</span></div>
+                <div class="check-desc">전임자·서기와 첫 1사이클(마감·TO-62·S-30/S-44·검산)을 함께 확인한 뒤 인계 확인 서명을 마칩니다.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 13: Actual Forms Viewer -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="slide-kicker">13 · 실제 양식 미리보기</div>
+              <h2 class="slide-title">📄 공식 회계 양식 및 지침 PDF 뷰어</h2>
+            </div>
+            <span class="slide-sub">버튼을 눌러 실제 양식을 바로 확인하거나 새 탭에서 크게 열 수 있습니다</span>
+          </div>
+
+          <div class="form-tabs" id="formTabs">
+            <button class="back-origin-btn" id="backOriginBtn" style="display:none;" type="button">↩ 돌아가기</button>
+            <button class="form-tab" data-src="./S-24_KO.pdf">S-24 입출금 기록</button>
+            <button class="form-tab active" data-src="./S-26_KO.pdf">S-26 회계 용지</button>
+            <button class="form-tab" data-src="./S-30_KO.pdf">S-30 회중 월 보고</button>
+            <button class="form-tab" data-src="./S-44_KO.pdf">S-44 운영위 월 보고</button>
+            <button class="form-tab" data-src="./TO-62_KO.pdf">TO-62 송금 기록</button>
+            <button class="form-tab" data-src="./TO-67_KO.pdf">TO-67 헌금 확인서</button>
+            <button class="form-tab" data-src="./S-25b_KO.pdf">S-25b 회중 검사</button>
+            <button class="form-tab" data-src="./S-45b_KO.pdf">S-45b 운영위 검사</button>
+            <button class="form-tab" data-src="./S-27b 회중 회계 지침.pdf">S-27b 회중 지침</button>
+            <button class="form-tab" data-src="./S-42b 왕국회관 운영 위원회 회계 지침.pdf">S-42b 운영위 지침</button>
+            <a class="form-open-link" id="pdfOpenLink" href="./S-26_KO.pdf" target="_blank" rel="noopener">↗ 새 탭에서 크게 열기</a>
+          </div>
+
+          <div class="mobile-pdf-hint">
+            <span>📱 모바일에서는 <strong>‘↗ 새 탭에서 크게 열기’</strong>를 누르면 전체 페이지를 더 편하게 볼 수 있습니다.</span>
+          </div>
+
+          <iframe class="pdf-frame" id="pdfViewer" src="./S-26_KO.pdf" title="회계 양식 미리보기"></iframe>
+        </div>
+      </section>
+
+    </div>
+    </main>
+  </div>
+
+  <footer class="bottombar">
+    <button class="nav-btn" id="prevBtn">← 이전</button>
+    <button class="bottom-status" id="bottomStatus" type="button" title="목차 메뉴 열기">📑 1 / 15 · 표지</button>
+    <button class="nav-btn" id="nextBtn">다음 →</button>
+  </footer>
+
+  <div class="info-modal-backdrop" id="infoModalBackdrop" role="dialog" aria-modal="true">
+    <div class="info-modal">
+      <div class="info-modal-head">
+        <h3 id="infoModalTitle">양식 안내</h3>
+        <button class="info-modal-close" id="infoModalClose" type="button">닫기 (Esc)</button>
+      </div>
+      <div class="info-modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <div class="info-modal-backdrop" id="configModalBackdrop" role="dialog" aria-modal="true">
+    <div class="info-modal cfg-modal">
+      <div class="info-modal-head">
+        <h3>⚙️ 우리 회중 · 담당자 설정 (백업 파일 지원)</h3>
+        <button class="info-modal-close" id="configModalClose" type="button">닫기 (Esc)</button>
+      </div>
+
+      <div class="cfg-section-title">1. 회중 및 왕국회관 기본 정보</div>
+      <div class="cfg-grid">
+        <div class="cfg-field"><label>회중명</label><input id="cfg_congName" placeholder="예: 경기 안성 남부 회중" /></div>
+        <div class="cfg-field"><label>회중 번호 (5자리)</label><input id="cfg_congNumber" placeholder="예: 12345" /></div>
+        <div class="cfg-field">
+          <label>왕국회관 사용 형태</label>
+          <select id="cfg_hallMode">
+            <option value="shared">다중 회중 공동 사용 (연락 담당 · 운영위 겸임)</option>
+            <option value="shared_member">다중 회중 공동 사용 (일반 참여 회중 · 운영위 비겸임)</option>
+            <option value="single">단독 사용 회중</option>
+          </select>
+        </div>
+        <div class="cfg-field"><label>공동 사용 회중 목록</label><input id="cfg_sharedCongs" placeholder="예: A회중, B회중, C회중" /></div>
+      </div>
+
+      <div class="cfg-section-title">2. 지정 담당자 및 책임자 명단</div>
+      <div class="cfg-grid">
+        <div class="cfg-field"><label>서기 (감독자)</label><input id="cfg_secretary" placeholder="성함 / 연락처" /></div>
+        <div class="cfg-field"><label>회계의 종</label><input id="cfg_accountsServant" placeholder="성함 / 연락처" /></div>
+        <div class="cfg-field"><label>장로의 회 조정자</label><input id="cfg_congCoord" placeholder="성함" /></div>
+        <div class="cfg-field"><label>운영 위원회 조정자</label><input id="cfg_khocCoord" placeholder="성함" /></div>
+        <div class="cfg-field"><label>조정자 부재 시 대리인 (회중 / 운영위)</label><input id="cfg_coordDeputy" placeholder="예: 회중 ○○○ 장로 / 운영위 ○○○ 장로" /></div>
+        <div class="cfg-field"><label>금융 실시간 알림 수신자 (이체·카드·설정변경)</label><input id="cfg_alertReceiver" placeholder="예: 서기 (실시간 SMS/앱 알림 수신)" /></div>
+        <div class="cfg-field full"><label>주 계좌 지불 권한 형제 (2~5명) · 카드 소지자 · 도장 보관자</label><input id="cfg_payers" placeholder="예: 홍길동(주카드), 김철수(보조카드), 이영희(도장)" /></div>
+        <div class="cfg-field full"><label>헌금 수거·계수 로테이션(2명) / 분기 검사자</label><input id="cfg_collectors" placeholder="예: 매월 봉사의 종 로테이션 / 검사자: 장로 순환" /></div>
+      </div>
+
+      <div class="cfg-section-title">3. 회중 결의 기준 · 운영 방식 · 보관 위치</div>
+      <div class="cfg-grid">
+        <div class="cfg-field"><label>조정자 1회 승인 한도 (회중 / 운영위)</label><input id="cfg_limits" placeholder="예: 회중 30만원 / 운영위 50만원" /></div>
+        <div class="cfg-field"><label>승인된 목표 잔고 (회중 / 운영위 · 월평균 2~3배)</label><input id="cfg_targetBalance" placeholder="예: 회중 200만원 / 운영위 300만원" /></div>
+        <div class="cfg-field"><label>월 결의 헌금 / 왕국회관 부담금</label><input id="cfg_monthlyAmounts" placeholder="예: 세계적 활동 50만원 / 운영위 40만원" /></div>
+        <div class="cfg-field"><label>3종 서류철 · 영구 서류 보관 위치</label><input id="cfg_storageLocation" placeholder="예: 왕국회관 서기실 2번 캐비닛" /></div>
+        <div class="cfg-field">
+          <label>현금 헌금 입금 주기 (S-27b 14항)</label>
+          <select id="cfg_depositCycle">
+            <option value="weekly">매주 입금 (원칙)</option>
+            <option value="monthly">월 1회 입금 (봉사 위원회 서명 승인)</option>
+          </select>
+        </div>
+        <div class="cfg-field">
+          <label>JW Hub 회계(S-26) 사용 여부</label>
+          <select id="cfg_hubMode">
+            <option value="both">회중·운영위 모두 JW Hub 사용</option>
+            <option value="cong_only">회중만 JW Hub 사용 / 운영위 수기</option>
+            <option value="paper">수기 작성 (S-26 종이/PDF)</option>
+          </select>
+        </div>
+        <div class="cfg-field full"><label>목표 잔고 초과 기금 처리 기준</label><input id="cfg_excessPolicy" placeholder="예: 수개월 초과 시 연락 담당 회중 경유 세계적 활동 송금" /></div>
+        <div class="cfg-field full"><label>비자동이체 정기 지출 · 납부일 메모</label><input id="cfg_manualBillsNote" placeholder="예: 건물 관리비(매월 25일), 운영위 부담금(매월 28일)" /></div>
+      </div>
+
+      <div class="cfg-actions">
+        <button class="cfg-save" id="cfgSaveBtn" type="button">💾 저장 및 적용</button>
+        <button class="cfg-io" id="cfgExportBtn" type="button">💾 설정 백업하기</button>
+        <button class="cfg-io" id="cfgImportBtn" type="button">📂 백업 불러오기</button>
+        <button class="cfg-io" id="cfgResetBtn" type="button">🔄 초기화</button>
+        <input type="file" id="cfgFileInput" accept=".json" style="display:none;" />
+      </div>
+    </div>
+  </div>
+
+  <div class="info-modal-backdrop" id="calcModalBackdrop" role="dialog" aria-modal="true">
+    <div class="info-modal cfg-modal">
+      <div class="info-modal-head">
+        <h3>🧮 목표 잔고 &amp; 월말 잔고 검산 계산기</h3>
+        <button class="info-modal-close" id="calcModalClose" type="button">닫기 (Esc)</button>
+      </div>
+      <div class="cfg-section-title">1. 연 1회 목표 잔고 계산기 (S-27b 8항 / S-42b 10항)</div>
+      <div class="cfg-grid">
+        <div class="cfg-field"><label>직전 12개월 총 지출 (S-30 [ㅁ] / S-44 [ㄷ])</label><input id="calc_totalExp" type="number" placeholder="예: 24000000" /></div>
+        <div class="cfg-field"><label>제외 지출 (초과 헌금 · 합의서 초과 · 대규모 지출)</label><input id="calc_exclExp" type="number" placeholder="예: 6000000" /></div>
+        <div class="cfg-field"><label>다음 연도 예상 증감 조정액 (+/-)</label><input id="calc_adjExp" type="number" value="0" /></div>
+        <div class="cfg-field"><label>계산 결과 (예상 월평균 × 2~3배)</label><input id="calc_targetResult" readonly style="color:var(--cong); font-weight:800;" placeholder="숫자 입력 시 자동 계산" /></div>
+      </div>
+      <div class="cfg-section-title">2. 월말 잔고 검산기 (S-26 ↔ S-30/S-44 ↔ 은행)</div>
+      <div class="cfg-grid">
+        <div class="cfg-field"><label>월초 기금 총액 (전월 말 잔고)</label><input id="calc_beginBal" type="number" placeholder="예: 2000000" /></div>
+        <div class="cfg-field"><label>당월 총 수입 (입금 약호 ‘입’ 제외)</label><input id="calc_monthIn" type="number" placeholder="예: 1500000" /></div>
+        <div class="cfg-field"><label>당월 총 지출 (입금 약호 ‘입’ 제외)</label><input id="calc_monthOut" type="number" placeholder="예: 1200000" /></div>
+        <div class="cfg-field"><label>은행 월 내역서 최종 잔액</label><input id="calc_bankBal" type="number" placeholder="예: 2300000" /></div>
+      </div>
+      <div class="cfg-banner" id="calcReconResult" style="display:flex;"><span>월말 계산 잔액 및 은행 차액이 여기에 표시됩니다.</span></div>
+    </div>
+  </div>
+
+  <div class="info-modal-backdrop" id="preAuditModalBackdrop" role="dialog" aria-modal="true">
+    <div class="info-modal cfg-modal">
+      <div class="info-modal-head">
+        <h3>✅ 분기 검사(S-25b · S-45b) 제출 전 자가 점검표</h3>
+        <button class="info-modal-close" id="preAuditModalClose" type="button">닫기 (Esc)</button>
+      </div>
+      <div class="cfg-banner" id="preAuditScore"><span>점검 진행률: 0 / 8</span></div>
+      <div class="checklist" id="preAuditList">
+        <label class="check-item"><input type="checkbox" data-pa="1" /><div class="check-body"><div class="check-title">1. 보유 현금을 모두 입금해 월말 <code>현금/잔고 == 0</code>인가?</div></div></label>
+        <label class="check-item"><input type="checkbox" data-pa="2" /><div class="check-body"><div class="check-title">2. 회중 헌금은 매주 입금했는가? (예외 시 승인 서류철 보관 및 월 1회 입금)</div></div></label>
+        <label class="check-item"><input type="checkbox" data-pa="3" /><div class="check-body"><div class="check-title">3. 모든 지출 영수증/지불 S-24에 조정자 사인(약식 서명)이 있는가?</div></div></label>
+        <label class="check-item"><input type="checkbox" data-pa="4" /><div class="check-body"><div class="check-title">4. 한도 초과 비정기 지출에 일회성 결의서(조정자·서기 서명)가 첨부되었는가?</div></div></label>
+        <label class="check-item"><input type="checkbox" data-pa="5" /><div class="check-body"><div class="check-title">5. 3개월분 은행 월 내역서 매 페이지 누락 없이 서기의 약식 서명이 있는가?</div></div></label>
+        <label class="check-item"><input type="checkbox" data-pa="6" /><div class="check-body"><div class="check-title">6. S-26 2면 주 계좌 검산(잔액 차이 0원) 및 S-30/S-44 총액이 일치하는가?</div></div></label>
+        <label class="check-item"><input type="checkbox" data-pa="7" /><div class="check-body"><div class="check-title">7. (회중) 매월 TO-62 송금액과 지부 헌금 확인서 금액이 1원 단위까지 일치하는가?</div></div></label>
+        <label class="check-item"><input type="checkbox" data-pa="8" /><div class="check-body"><div class="check-title">8. 승인 서류철에 지불 권한 명단(2~5명)·목표 잔고·합의서 최신본이 있는가?</div></div></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-modal-backdrop" id="searchModalBackdrop" role="dialog" aria-modal="true">
+    <div class="info-modal cfg-modal">
+      <div class="info-modal-head">
+        <h3>🔍 전체 매뉴얼 통합 검색 (Ctrl + K)</h3>
+        <button class="info-modal-close" id="searchModalClose" type="button">닫기 (Esc)</button>
+      </div>
+      <div class="cfg-field">
+        <input id="globalSearchInput" type="search" placeholder="검색어를 입력하세요 (예: 연사 교통비, 4개월, 도장, 약호 공, 검산)" />
+      </div>
+      <div id="globalSearchResults" style="display:flex; flex-direction:column; gap:8px; max-height:52vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <div id="printSheet"></div>
+
+  <script>
+    // Safe storage wrapper (prevents SecurityError inside Google Sites / restricted iframes)
+    const _memStore = {};
+    function safeGet(k) {
+      try { return window.localStorage.getItem(k); } catch { return Object.prototype.hasOwnProperty.call(_memStore, k) ? _memStore[k] : null; }
+    }
+    function safeSet(k, v) {
+      _memStore[k] = String(v);
+      try { window.localStorage.setItem(k, String(v)); } catch {}
+    }
+    function safeRemove(k) {
+      delete _memStore[k];
+      try { window.localStorage.removeItem(k); } catch {}
+    }
+    function safeJsonParse(raw, fallback) {
+      try { return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+    }
+
+    const slideMenuGroups = [
+      {
+        title: "기본 · 체계",
+        items: [
+          { idx: 0, icon: "🏠", label: "표지" },
+          { idx: 1, icon: "⚖️", label: "역할·차이" },
+          { idx: 2, icon: "👥", label: "담당자별 업무" },
+          { idx: 3, icon: "🗺️", label: "업무 흐름도" },
+          { idx: 4, icon: "📏", label: "기본 규칙" },
+          { idx: 5, icon: "💳", label: "지출 처리 기준" }
+        ]
+      },
+      {
+        title: "주기별 업무",
+        items: [
+          { idx: 6, icon: "📅", label: "일 단위" },
+          { idx: 7, icon: "📆", label: "주 단위" },
+          { idx: 8, icon: "🗓️", label: "월 단위" },
+          { idx: 9, icon: "📊", label: "분기 단위" },
+          { idx: 10, icon: "🎯", label: "연 단위" }
+        ]
+      },
+      {
+        title: "지원 · 양식",
+        items: [
+          { idx: 11, icon: "🚨", label: "비상 대응" },
+          { idx: 12, icon: "❓", label: "Q&A" },
+          { idx: 13, icon: "🤝", label: "인수인계" },
+          { idx: 14, icon: "📄", label: "실제 양식" }
+        ]
+      }
+    ];
+    const slideLabels = slideMenuGroups.flatMap((g) => g.items.map((it) => it.label));
+
+    const track = document.getElementById("slidesTrack");
+    const slides = document.querySelectorAll(".slide");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const counter = document.getElementById("slideCounter");
+    const progressFill = document.getElementById("progressFill");
+    const sideMenuList = document.getElementById("sideMenuList");
+    const bottomStatus = document.getElementById("bottomStatus");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const sidebarCloseBtn = document.getElementById("sidebarCloseBtn");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+    let current = 0;
+    const total = slides.length;
+
+    function isMobileOrTablet() {
+      return window.innerWidth <= 1024;
+    }
+    function closeMobileMenu() {
+      document.body.classList.remove("sidebar-open");
+    }
+    function toggleMenu() {
+      if (isMobileOrTablet()) {
+        document.body.classList.toggle("sidebar-open");
+      } else {
+        document.body.classList.toggle("sidebar-collapsed");
+      }
+    }
+    menuToggleBtn.addEventListener("click", toggleMenu);
+    sidebarCloseBtn.addEventListener("click", closeMobileMenu);
+    sidebarBackdrop.addEventListener("click", closeMobileMenu);
+    bottomStatus.addEventListener("click", () => {
+      if (isMobileOrTablet()) document.body.classList.add("sidebar-open");
+      else document.body.classList.remove("sidebar-collapsed");
+    });
+
+    // Build grouped sidebar menu
+    slideMenuGroups.forEach((group) => {
+      const gt = document.createElement("div");
+      gt.className = "side-group-title";
+      gt.textContent = group.title;
+      sideMenuList.appendChild(gt);
+
+      group.items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "side-item" + (item.idx === 0 ? " active" : "");
+        btn.dataset.idx = item.idx;
+        const num = String(item.idx + 1).padStart(2, "0");
+        btn.innerHTML = `<span class="side-num">${num}</span><span>${item.icon} ${item.label}</span><span class="side-badge" style="display:none;"></span>`;
+        btn.addEventListener("click", () => {
+          goTo(item.idx);
+          if (isMobileOrTablet()) closeMobileMenu();
+        });
+        sideMenuList.appendChild(btn);
+      });
+    });
+
+    function goTo(index) {
+      current = Math.max(0, Math.min(total - 1, index));
+      track.style.transform = `translateX(-${current * 100}%)`;
+      counter.textContent = `${current + 1} / ${total}`;
+      bottomStatus.textContent = `📑 ${current + 1} / ${total} · ${slideLabels[current] || ""}`;
+      progressFill.style.width = `${((current + 1) / total) * 100}%`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === total - 1;
+      document.querySelectorAll(".side-item").forEach((el) => {
+        const active = Number(el.dataset.idx) === current;
+        el.classList.toggle("active", active);
+        if (active) el.scrollIntoView({ block: "nearest" });
+      });
+      if (current === 3) {
+        const bf = document.getElementById("backFlowBtn");
+        if (bf) bf.style.display = "none";
+      }
+    }
+
+    // Workflow diagram node click -> jump to detail slide/tab + show return button
+    const backFlowBtn = document.getElementById("backFlowBtn");
+    document.querySelectorAll(".flow-node[data-go-slide]").forEach((node) => {
+      node.addEventListener("click", (e) => {
+        if (e.target.closest(".form-ref-btn")) return;
+        const targetSlide = Number(node.dataset.goSlide);
+        const targetRp = node.dataset.goRp;
+        if (targetRp) {
+          const rpBtn = document.querySelector(`#roleProcTabs .form-tab[data-rp="${targetRp}"]`);
+          if (rpBtn) rpBtn.click();
+        }
+        backFlowBtn.style.display = "inline-flex";
+        goTo(targetSlide);
+      });
+    });
+    backFlowBtn.addEventListener("click", () => {
+      backFlowBtn.style.display = "none";
+      goTo(3);
+    });
+
+    prevBtn.addEventListener("click", () => goTo(current - 1));
+    nextBtn.addEventListener("click", () => goTo(current + 1));
+
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        goTo(current + 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goTo(current - 1);
+      }
+    });
+
+    // Touch swipe support (ignores table/diagram horizontal scroll & vertical scroll)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchIgnore = false;
+    track.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+      touchIgnore = !!e.target.closest("table, input, textarea, select");
+    }, { passive: true });
+    track.addEventListener("touchend", (e) => {
+      if (touchIgnore) return;
+      const diffX = touchStartX - e.changedTouches[0].screenX;
+      const diffY = touchStartY - e.changedTouches[0].screenY;
+      if (Math.abs(diffX) > 65 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
+        goTo(diffX > 0 ? current + 1 : current - 1);
+      }
+    }, { passive: true });
+
+    function updateSidebarProgress() {
+      const activeFilter = document.body.getAttribute("data-filter") || "all";
+      document.querySelectorAll(".side-item").forEach((btn) => {
+        const idx = Number(btn.dataset.idx);
+        const badge = btn.querySelector(".side-badge");
+        const slide = slides[idx];
+        if (!badge || !slide) return;
+        const items = Array.from(slide.querySelectorAll(".check-item")).filter((item) => {
+          const sc = item.dataset.scope;
+          if (activeFilter === "cong" && sc === "khoc") return false;
+          if (activeFilter === "khoc" && sc === "cong") return false;
+          return true;
+        });
+        if (!items.length) {
+          badge.style.display = "none";
+          return;
+        }
+        const doneCount = items.filter((item) => {
+          const cb = item.querySelector('input[type="checkbox"]');
+          return cb && cb.checked;
+        }).length;
+        badge.textContent = `${doneCount}/${items.length}`;
+        badge.classList.toggle("done", doneCount === items.length);
+        badge.style.display = "inline-block";
+      });
+    }
+
+    function setScopeFilter(filter) {
+      document.body.setAttribute("data-filter", filter);
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b.dataset.filter === filter));
+      updateSidebarProgress();
+    }
+
+    // Filter buttons
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setScopeFilter(btn.dataset.filter));
+    });
+
+    // Persistent checklist
+    const STORAGE_KEY = "accounts_servant_manual_checks_v1";
+    const saved = safeJsonParse(safeGet(STORAGE_KEY), {});
+    document.querySelectorAll('.check-item input[type="checkbox"]').forEach((cb) => {
+      const key = cb.dataset.key;
+      if (saved[key]) {
+        cb.checked = true;
+        cb.closest(".check-item").classList.add("checked");
+      }
+      cb.addEventListener("change", () => {
+        saved[key] = cb.checked;
+        safeSet(STORAGE_KEY, JSON.stringify(saved));
+        cb.closest(".check-item").classList.toggle("checked", cb.checked);
+        updateSidebarProgress();
+      });
+    });
+
+    document.getElementById("resetChecks").addEventListener("click", () => {
+      safeRemove(STORAGE_KEY);
+      document.querySelectorAll('.check-item input[type="checkbox"]').forEach((cb) => {
+        cb.checked = false;
+        cb.closest(".check-item").classList.remove("checked");
+      });
+      updateSidebarProgress();
+    });
+    updateSidebarProgress();
+
+    // PDF Form Viewer switcher & Return-to-Origin navigation
+    const FORM_SRC_MAP = {
+      "S-24": "./S-24_KO.pdf",
+      "S-26": "./S-26_KO.pdf",
+      "S-30": "./S-30_KO.pdf",
+      "S-44": "./S-44_KO.pdf",
+      "TO-62": "./TO-62_KO.pdf",
+      "TO-67": "./TO-67_KO.pdf",
+      "S-25b": "./S-25b_KO.pdf",
+      "S-45b": "./S-45b_KO.pdf",
+      "S-27b": "./S-27b 회중 회계 지침.pdf",
+      "S-42b": "./S-42b 왕국회관 운영 위원회 회계 지침.pdf"
+    };
+    const FORM_INFO_MAP = {
+      "TO-60": {
+        title: "TO-60 「기금 이체를 위한 위임 동의서」 (폴더 내 PDF 미포함)",
+        body: "<p><strong>용도:</strong> donate.jw.org 등을 통해 회중/운영위 주 계좌로 전자 헌금을 수령하거나 계좌 정보를 등록·변경할 때 지부 사무실에 제출합니다.</p>"
+      },
+      "TO-5": {
+        title: "TO-5 「위험 및 사고 보고서」 (폴더 내 PDF 미포함)",
+        body: "<p><strong>용도:</strong> 회계 불일치의 원인이 자금 절도, 내·외부 사기 행위, 기타 재정적 손실로 의심될 때 장로의 회가 선정한 형제 2명이 조사 후 TO-5i 지침에 따라 작성합니다.</p>"
+      }
+    };
+    const FORM_SLIDE_INDEX = total - 1;
+    const pdfViewer = document.getElementById("pdfViewer");
+    const pdfOpenLink = document.getElementById("pdfOpenLink");
+    const backOriginBtn = document.getElementById("backOriginBtn");
+    const infoModalBackdrop = document.getElementById("infoModalBackdrop");
+    const infoModalTitle = document.getElementById("infoModalTitle");
+    const infoModalBody = document.getElementById("infoModalBody");
+    const infoModalClose = document.getElementById("infoModalClose");
+    let returnSlideIndex = null;
+
+    function openInfoModal(code) {
+      const info = FORM_INFO_MAP[code];
+      if (!info) return;
+      infoModalTitle.textContent = info.title;
+      infoModalBody.innerHTML = info.body;
+      infoModalBackdrop.classList.add("open");
+    }
+    function closeInfoModal() {
+      infoModalBackdrop.classList.remove("open");
+    }
+    infoModalClose.addEventListener("click", closeInfoModal);
+    infoModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === infoModalBackdrop) closeInfoModal();
+    });
+
+    function setActiveForm(src) {
+      pdfViewer.src = src;
+      pdfOpenLink.href = src;
+      document.querySelectorAll(".form-tab").forEach((t) => t.classList.toggle("active", t.dataset.src === src));
+    }
+
+    function openFormFromManual(src) {
+      if (current !== FORM_SLIDE_INDEX) {
+        returnSlideIndex = current;
+        backOriginBtn.textContent = `↩ 돌아가기 (${slideLabels[returnSlideIndex]})`;
+        backOriginBtn.style.display = "inline-flex";
+      }
+      setActiveForm(src);
+      goTo(FORM_SLIDE_INDEX);
+    }
+
+    backOriginBtn.addEventListener("click", () => {
+      if (returnSlideIndex !== null) {
+        const target = returnSlideIndex;
+        returnSlideIndex = null;
+        backOriginBtn.style.display = "none";
+        goTo(target);
+      }
+    });
+
+    document.querySelectorAll(".form-tab").forEach((tab) => {
+      tab.addEventListener("click", () => setActiveForm(tab.dataset.src));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (infoModalBackdrop.classList.contains("open")) {
+          closeInfoModal();
+        } else if (current === FORM_SLIDE_INDEX && returnSlideIndex !== null) {
+          backOriginBtn.click();
+        }
+      }
+    });
+
+    // Make all form codes clickable across Slides 1~10 (PDF viewer or Info modal)
+    const formRegex = /\b(S-26|S-30|S-44|S-25b|S-45b|S-27b|S-42b|S-24|TO-62|TO-67|TO-60|TO-5)\b/g;
+    function enhanceFormRefs(root) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !formRegex.test(node.nodeValue)) {
+            formRegex.lastIndex = 0;
+            return NodeFilter.FILTER_REJECT;
+          }
+          formRegex.lastIndex = 0;
+          const p = node.parentElement;
+          if (!p || p.closest("button, a, script, style, .form-tabs")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const textNodes = [];
+      let n;
+      while ((n = walker.nextNode())) textNodes.push(n);
+      textNodes.forEach((node) => {
+        const text = node.nodeValue;
+        const frag = document.createDocumentFragment();
+        let lastIdx = 0;
+        formRegex.lastIndex = 0;
+        let match;
+        while ((match = formRegex.exec(text)) !== null) {
+          if (match.index > lastIdx) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+          }
+          const code = match[1];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isPdf = Boolean(FORM_SRC_MAP[code]);
+          btn.className = "form-ref-btn" + (isPdf ? "" : " is-info");
+          btn.textContent = code;
+          btn.title = isPdf ? `${code} 실제 양식/지침 보기` : `${code} 양식 안내 보기`;
+          btn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (isPdf) {
+              openFormFromManual(FORM_SRC_MAP[code]);
+            } else {
+              openInfoModal(code);
+            }
+          });
+          frag.appendChild(btn);
+          lastIdx = match.index + code.length;
+        }
+        if (lastIdx < text.length) {
+          frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+        }
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+    for (let i = 0; i < FORM_SLIDE_INDEX; i++) {
+      enhanceFormRefs(slides[i]);
+    }
+
+    // FAQ category filter, search, and custom Q&A manager
+    const CUSTOM_FAQ_KEY = "accounts_servant_custom_faqs_v1";
+    let currentFaqCat = "all";
+    let editingFaqId = null;
+
+    function loadCustomFaqs() {
+      return safeJsonParse(safeGet(CUSTOM_FAQ_KEY), []);
+    }
+    function saveCustomFaqs(list) {
+      safeSet(CUSTOM_FAQ_KEY, JSON.stringify(list));
+    }
+
+    function applyFaqFilter() {
+      const q = (document.getElementById("faqSearchInput").value || "").trim().toLowerCase();
+      document.querySelectorAll("#faqList .faq-item").forEach((item) => {
+        const matchCat = currentFaqCat === "all" || item.dataset.cat === currentFaqCat;
+        const matchText = !q || item.textContent.toLowerCase().includes(q);
+        item.style.display = (matchCat && matchText) ? "" : "none";
+      });
+    }
+
+    function renderCustomFaqs() {
+      const faqList = document.getElementById("faqList");
+      faqList.querySelectorAll('.faq-item[data-custom="1"]').forEach((el) => el.remove());
+      const list = loadCustomFaqs();
+      document.getElementById("customFaqTab").textContent = `우리 회중 Q&A (${list.length})`;
+      list.slice().reverse().forEach((item) => {
+        const det = document.createElement("details");
+        det.className = "faq-item";
+        det.dataset.cat = "custom";
+        det.dataset.custom = "1";
+        det.open = true;
+        det.innerHTML = `
+          <summary class="faq-q">
+            <span><span class="tag tag-cong" style="margin-right:6px;">회중 추가</span>${item.q}</span>
+          </summary>
+          <div class="faq-a">
+            <div>${item.a}</div>
+            <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:8px;">
+              <button type="button" class="reset-btn" data-faq-edit="${item.id}" style="padding:2px 8px; font-size:11px;">수정</button>
+              <button type="button" class="reset-btn" data-faq-del="${item.id}" style="padding:2px 8px; font-size:11px;">삭제</button>
+            </div>
+          </div>
+        `;
+        faqList.prepend(det);
+      });
+
+      faqList.querySelectorAll("[data-faq-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.faqEdit;
+          const found = loadCustomFaqs().find((x) => x.id === id);
+          if (!found) return;
+          editingFaqId = id;
+          document.getElementById("faqQInput").value = found.q;
+          document.getElementById("faqAInput").value = found.a;
+          document.getElementById("addFaqBtn").textContent = "💾 수정 저장";
+          document.getElementById("cancelFaqEditBtn").style.display = "inline-block";
+          document.getElementById("faqQInput").focus();
+        });
+      });
+
+      faqList.querySelectorAll("[data-faq-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.faqDel;
+          if (editingFaqId === id) resetFaqForm();
+          saveCustomFaqs(loadCustomFaqs().filter((x) => x.id !== id));
+          renderCustomFaqs();
+        });
+      });
+
+      applyFaqFilter();
+    }
+
+    function resetFaqForm() {
+      editingFaqId = null;
+      document.getElementById("faqQInput").value = "";
+      document.getElementById("faqAInput").value = "";
+      document.getElementById("addFaqBtn").textContent = "+ Q&A 등록";
+      document.getElementById("cancelFaqEditBtn").style.display = "none";
+    }
+
+    // Built-in Offline Knowledge Base for Auto-Answering Questions
+    const MANUAL_KB = [
+      { keys: ["연사", "공개강연", "교통비", "여비", "접대", "식사", "선물"], ans: "실제 사용한 교통비만 변상하며, 선물·접대·식사 제공은 금지됩니다. 영수증이 있으면 영수증 원본에, 없으면 ‘지불’ 체크된 S-24에 조정자가 간단히 사인합니다(일반 수준 초과 시 일회성 결의 필수). 지불 형제가 계좌 이체하거나, 헌금 현금 변상 시에는 선지급 없이 헌금 S-24 기록 후 수령인/입회 형제 확증을 받아 지급합니다. (근거: S-27b 20·21·29·30항, 부록 마)" },
+      { keys: ["관리비", "공과금", "자동이체", "부담금", "전기", "수도", "가스", "연체"], ans: "회중이 운영위로 보내는 합의서상 정기 월 부담금은 매번 조정자 사인이 불필요합니다. 반면 운영위(또는 단독 회중)가 납부하는 전기·수도·건물 관리비 등은 자동이체라도 매월 청구서에 조정자 사인(약식 서명)이 필수입니다. 비자동이체 관리비는 ‘지출 처리 기준’ 탭의 납부 기한 관리표로 연체를 예방하세요. (근거: S-27b 20항·부록 마 / S-42b 15항·부록 나)" },
+      { keys: ["전자", "확증", "qr", "링크", "사진", "업로드", "계정"], ans: "헌금 수거 후 회계의 종(또는 대리인)이 S-24를 촬영해 JW Hub ‘수거한 헌금’에 올리고 QR/링크를 발급하면, 함께 헌금을 센 다른 형제(금액 확증자, 회계의 종 불가)가 개인 jw.org 계정으로 접속해 온라인 확증을 완료합니다. 계정이 없다면 서기나 승인된 다른 형제에게 넘깁니다. 확증 완료 후 원본은 파기 가능합니다. (근거: JW Hub 도움말 05_수거한_헌금)" },
+      { keys: ["파기", "사본", "s-24", "반환", "분기", "검사"], ans: "회중 회계(S-25b) 분기 검사가 끝나면, 회계 검사자(또는 서기)가 검사에 사용한 서기용 3개월분 S-24 사본을 파기하고, 다음 분기용 사본은 서기에게 돌려줍니다. 운영위(S-45b)는 수입 시 S-24를 작성하지 않습니다. (근거: S-27b 55항)" },
+      { keys: ["검산", "내역서", "0원", "통장", "불일치", "차이", "3인"], ans: "서기가 주 계좌 월 내역서를 1차 검토·사인해 회계의 종에게 넘기면, 회계의 종이 JW Hub(또는 S-26 2면)로 잔고 검산을 실행해 잔액 차이 0원을 확인합니다. 불일치 시 즉시 서기에게 알리고 서기·조정자·회계의 종 3인이 검토 후 S-24에 사유를 적어 조정합니다(절도·사기 의심 시 2인 조사 및 TO-5 작성). (근거: S-27b 5·38·49항 / S-42b 5·27·34항)" },
+      { keys: ["송금", "to-62", "6일", "초안", "승인", "기금 이체"], ans: "‘기금 이체’ 대신 JW Hub 월간 내역의 ‘송금 초안’에서 월말 5일 전부터(한 달 1회, 0원이어도 진행) 승인 대기 표시 → 서기 또는 지불 형제가 온라인 승인(초안 작성자 불가) → 회계의 종이 송금하기 실행 후 TO-62를 인쇄해 익월 6일 전까지 처리합니다. 송금을 진행해야 S-30을 생성할 수 있습니다. (근거: S-27b 26항, 09_월간_송금)" },
+      { keys: ["s-26", "의무", "jw hub", "작성", "수기", "인쇄"], ans: "S-26을 JW Hub에서 작성하는 것은 의무가 아니며, 장로의 회가 전자 파일(JW Hub 등) 또는 인쇄물 보관 방식을 결정합니다. 단, JW Hub 회계를 사용하면 월 마감 시 S-26과 S-30/S-44가 자동 생성되므로 인쇄 사본만 최근 서류철에 보관하면 됩니다. (근거: S-27b 부록 바 2항, 13_자주_하는_질문)" },
+      { keys: ["마감", "재개봉", "다시 열", "4개월", "낭독", "수정", "교정"], ans: "은행 내역서가 오기 전이라도 매월 6일 전에 월 마감을 할 수 있으며, S-30은 새 달 두 번째 평일 집회에서 낭독합니다. S-30 낭독 전이라면 최근 4개월 이내 월에 한해 ‘월 내역 다시 열기’로 수정할 수 있고, 이미 낭독되었다면 재개봉하지 말고 현재 달에 교정 입출금을 기록하세요. (근거: 13_자주_하는_질문)" },
+      { keys: ["1000만", "천만", "고액", "현금 헌금"], ans: "10,000,000원을 초과하는 단일 현금 헌금이 들어오면 회계의 종이 즉시 회중 서기에게 알리고, 서기가 회계부에 금액·수령 날짜·기부자 이름(알고 있는 경우)을 보고합니다. (근거: S-27b 부록 다 5항)" },
+      { keys: ["카드", "분실", "도난", "부정", "체크카드", "도장"], ans: "체크카드 분실·도난·부정 사용 의심 시 카드 소지자(지불 권한 형제)가 즉시 발급 은행에 연락해 정지하고, 서기(운영위는 연락 담당 서기)에게 알립니다. 회계의 종은 체크카드 결제 및 계좌 지불 권한이 없으며(입금 용도만 가능), 계좌 개설 도장은 지불 권한 형제 중 1명이 보관합니다. (근거: S-27b 부록 가)" },
+      { keys: ["부족", "기금", "잔고 부족"], ans: "미지불 비용을 감당할 주 계좌 기금이 부족하면 회계의 종이 즉시 보고(회중→서기 / 운영위→운영위 조정자)합니다. 회중은 세계적인 활동 월 헌금 감액을 검토하고, 1개월 내 미해결 시 봉사부에 연락하며, 운영위 부담금 납부 불가 시 봉사 위원회가 운영위에 즉시 통보합니다. (근거: S-27b 31항 / S-42b 20항)" },
+      { keys: ["목표 잔고", "7월", "연례", "결의", "초과 기금"], ans: "연 1회 이상 직전 12개월 S-30/S-44 정기 운영비(초과 헌금·대규모 지출 제외)의 2~3배로 목표 잔고를 산정·승인합니다. 운영위는 매년 7월에 다음 봉사 연도 월 운영비와 3개 회중별 부담 제안액을 산정합니다. 몇 달간 목표 잔고를 초과하면 운영위는 연락 담당 회중 계좌로 이체해 지부로 송금합니다. (근거: S-27b 8·22항 / S-42b 9~11항)" },
+      { keys: ["보관", "7년", "영구", "서류철", "최근", "승인"], ans: "서류철은 최근(직전 검사 3개월~현재), 승인(명단·목표 잔고·합의서·결의서·한도·자동이체 동의서), 보관용 3종으로 나눕니다. 검사 완료 후 이관된 기록은 7년간 보관하고, 계좌 개설 서류 및 합의서 사본 등은 영구 보관합니다. (근거: S-27b 50~52항·부록 바 / S-42b 35~37항·부록 다)" },
+      { keys: ["확인 번호", "참조 번호", "이체 번호"], ans: "지불 권한 형제가 인터넷 뱅킹 이체 시 뜨는 거래/이체 번호, 체크카드 매출전표의 승인 번호, 은행 출금 전표 번호를 뜻합니다. 전자 영수증에 이미 적혀 있다면 서류에 ‘이체 완료’만 적고 영수증을 함께 전달하면 됩니다. (근거: S-27b 29항, 04_계좌에_입출_내역_추가)" },
+      { keys: ["영수증", "분실", "증빙", "없을 때"], ans: "방문 연사 교통비처럼 영수증이나 청구서가 없는 지출은 ‘지불’ 항목이 체크된 「입출금 기록」(S-24)에 조정자가 간단히 사인하여 승인을 증빙합니다. (근거: S-27b 20항 / S-42b 15항)" },
+      { keys: ["약호", "헌전", "세", "기", "입", "비", "공"], ans: "S-26 약호는 헌(헌금함 회중 헌금), 헌전(전자 송금), 이(은행 이자), 기(지부 공사 기금), 세(세계적 활동), 입(주 계좌 입금, 월 보고 집계 제외), 비(일반 비용·수수료·부담금), 공(유지보수 훈련자 승인 공사) 8종이며, 운영위는 세·기 제외 6종만 사용합니다. (근거: S-27b 33항 / S-42b 22항)" }
+    ];
+
+    function findBestAutoAnswer(question) {
+      const qLower = question.toLowerCase().replace(/[?.,!~\s]+/g, " ").trim();
+      const tokens = qLower.split(" ").filter((t) => t.length >= 2);
+      let bestScore = 0;
+      let bestAnswer = "";
+
+      // 1. Search curated MANUAL_KB
+      MANUAL_KB.forEach((entry) => {
+        let score = 0;
+        entry.keys.forEach((k) => {
+          if (qLower.includes(k)) score += 3;
+          tokens.forEach((t) => { if (k.includes(t) || t.includes(k)) score += 2; });
+        });
+        if (score > bestScore) {
+          bestScore = score;
+          bestAnswer = entry.ans;
+        }
+      });
+
+      // 2. Search official 29 FAQs in DOM
+      document.querySelectorAll('#faqList .faq-item:not([data-custom="1"])').forEach((item) => {
+        const qText = (item.querySelector(".faq-q")?.textContent || "").toLowerCase();
+        const aText = (item.querySelector(".faq-a")?.textContent || "").trim();
+        let score = 0;
+        tokens.forEach((t) => {
+          if (qText.includes(t)) score += 3;
+          else if (aText.toLowerCase().includes(t)) score += 1;
+        });
+        if (score > bestScore) {
+          bestScore = score;
+          bestAnswer = aText + " (출처: 13_자주_하는_질문.txt)";
+        }
+      });
+
+      if (bestScore >= 2 && bestAnswer) return bestAnswer;
+      return "[자동 답변 미매칭 — 직접 수정해 주세요] 입력하신 질문과 정확히 일치하는 항목을 찾지 못했습니다. 위 ‘지출 처리 기준’, ‘일·주·월·분기·연’ 탭 또는 ‘실제 양식’의 S-27b/S-42b 지침을 참고해 답변을 작성해 주세요.";
+    }
+
+    document.getElementById("autoAnswerBtn").addEventListener("click", () => {
+      const q = document.getElementById("faqQInput").value.trim();
+      if (!q) {
+        alert("먼저 궁금한 점(질문)을 입력해 주세요.");
+        document.getElementById("faqQInput").focus();
+        return;
+      }
+      const aInput = document.getElementById("faqAInput");
+      aInput.value = findBestAutoAnswer(q);
+      aInput.focus();
+    });
+
+    document.getElementById("faqQInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("autoAnswerBtn").click();
+      }
+    });
+
+    document.getElementById("cancelFaqEditBtn").addEventListener("click", resetFaqForm);
+    document.getElementById("addFaqBtn").addEventListener("click", () => {
+      const q = document.getElementById("faqQInput").value.trim();
+      const a = document.getElementById("faqAInput").value.trim();
+      if (!q || !a) {
+        alert("궁금한 점(질문)과 답변을 모두 입력해 주세요.");
+        return;
+      }
+      let list = loadCustomFaqs();
+      if (editingFaqId) {
+        list = list.map((x) => x.id === editingFaqId ? { ...x, q, a } : x);
+      } else {
+        list.push({ id: "fq_" + Date.now(), q, a });
+      }
+      saveCustomFaqs(list);
+      resetFaqForm();
+      renderCustomFaqs();
+    });
+
+    document.querySelectorAll("#faqTabs .form-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFaqCat = btn.dataset.faq;
+        document.querySelectorAll("#faqTabs .form-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        applyFaqFilter();
+      });
+    });
+    document.getElementById("faqSearchInput").addEventListener("input", applyFaqFilter);
+    renderCustomFaqs();
+
+    // Role-by-role procedure tabs (Slide 3)
+    document.querySelectorAll("#roleProcTabs .form-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const rp = btn.dataset.rp;
+        document.querySelectorAll("#roleProcTabs .form-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("#roleProcPanels [data-rp-panel]").forEach((panel) => {
+          panel.style.display = panel.dataset.rpPanel === rp ? "" : "none";
+        });
+      });
+    });
+
+    // Congregation & Personnel Config Manager (JSON Export/Import + localStorage)
+    const CFG_KEY = "accounts_servant_cong_config_v1";
+    const CFG_FIELDS = [
+      "congName", "congNumber", "hallMode", "sharedCongs",
+      "secretary", "accountsServant", "congCoord", "khocCoord", "coordDeputy", "alertReceiver",
+      "payers", "collectors", "limits", "targetBalance", "monthlyAmounts", "storageLocation",
+      "depositCycle", "hubMode", "excessPolicy", "manualBillsNote"
+    ];
+    const DEFAULT_CFG = {
+      congName: "경기 안성 남부 회중",
+      congNumber: "12345",
+      hallMode: "shared",
+      sharedCongs: "A회중, B회중, C회중",
+      secretary: "서기 성함 / 연락처",
+      accountsServant: "회계의 종 성함 / 연락처",
+      congCoord: "조정자 성함",
+      khocCoord: "운영위 조정자 성함",
+      coordDeputy: "회중 ○○○ 장로 / 운영위 ○○○ 장로",
+      alertReceiver: "서기 (전자 지불·카드·알림 변경 시 수신)",
+      payers: "홍길동(주카드), 김철수(보조카드), 이영희(도장)",
+      collectors: "매월 봉사의 종 로테이션 / 검사자: 장로 순환",
+      limits: "회중 30만원 / 운영위 50만원",
+      targetBalance: "회중 200만원 / 운영위 300만원",
+      monthlyAmounts: "세계적 활동 50만원 / 운영위 40만원",
+      storageLocation: "왕국회관 서기실 2번 캐비닛",
+      depositCycle: "weekly",
+      hubMode: "both",
+      excessPolicy: "수개월 초과 시 연락 담당 회중 경유 세계적 활동 송금",
+      manualBillsNote: "건물 관리비(매월 25일), 운영위 부담금(매월 28일)"
+    };
+    const configModalBackdrop = document.getElementById("configModalBackdrop");
+    const openConfigBtn = document.getElementById("openConfigBtn");
+    const configModalClose = document.getElementById("configModalClose");
+
+    function loadConfig() {
+      return safeJsonParse(safeGet(CFG_KEY), {});
+    }
+
+    function applyConfigToUI(cfg) {
+      // 1. Hero banner
+      const heroBanner = document.getElementById("heroCongBanner");
+      if (cfg.congName) {
+        const modeText = cfg.hallMode === "single"
+          ? "단독 사용 회중"
+          : cfg.hallMode === "shared_member"
+            ? `다중 회중 일반 참여 (${cfg.sharedCongs || "공동 사용"}) · 운영위 비겸임`
+            : `다중 회중 운영위 겸임 (${cfg.sharedCongs || "3개 회중"})`;
+        heroBanner.innerHTML = `<span>🏛️ <strong>${cfg.congName}</strong>${cfg.congNumber ? ` (${cfg.congNumber})` : ""} · ${modeText}</span>` +
+          (cfg.targetBalance ? `<span class="tag tag-cong">목표 잔고: ${cfg.targetBalance}</span>` : "");
+        heroBanner.style.display = "flex";
+        openConfigBtn.textContent = `⚙️ ${cfg.congName}`;
+      } else {
+        heroBanner.style.display = "none";
+        openConfigBtn.textContent = "⚙️ 회중·담당자 설정";
+      }
+
+      // 2. Slide 2 role badges
+      const roleValues = {
+        coord: [cfg.congCoord ? `회중: ${cfg.congCoord}` : "", cfg.khocCoord ? `운영위: ${cfg.khocCoord}` : ""].filter(Boolean).join(" / "),
+        secretary: cfg.secretary || "",
+        servant: cfg.accountsServant || "",
+        payers: cfg.payers || "",
+        collectors: cfg.collectors || ""
+      };
+      document.querySelectorAll(".assigned-badge[data-role]").forEach((el) => {
+        const val = roleValues[el.dataset.role];
+        if (val) {
+          el.textContent = `담당: ${val}`;
+          el.style.display = "inline-block";
+        } else {
+          el.style.display = "none";
+        }
+      });
+
+      // 3. Slide 12 handover banner
+      const hoBanner = document.getElementById("handoverSummaryBanner");
+      const parts = [];
+      if (cfg.congName) parts.push(`회중: <strong>${cfg.congName}</strong>`);
+      if (cfg.accountsServant) parts.push(`회계의 종: <strong>${cfg.accountsServant}</strong>`);
+      if (cfg.secretary) parts.push(`서기: <strong>${cfg.secretary}</strong>`);
+      if (cfg.limits) parts.push(`승인 한도: ${cfg.limits}`);
+      if (cfg.storageLocation) parts.push(`보관 위치: ${cfg.storageLocation}`);
+      if (cfg.depositCycle) parts.push(`입금 주기: ${cfg.depositCycle === "monthly" ? "월 1회" : "매주"}`);
+      if (cfg.hubMode) parts.push(`JW Hub: ${cfg.hubMode === "paper" ? "수기" : cfg.hubMode === "cong_only" ? "회중만" : "모두 사용"}`);
+      if (parts.length > 0) {
+        hoBanner.innerHTML = `<span>📌 ${parts.join(" · ")}</span>`;
+        hoBanner.style.display = "flex";
+      } else {
+        hoBanner.style.display = "none";
+      }
+
+      // 4. Body inline dynamic badges across manual slides
+      const depositText = cfg.depositCycle === "monthly" ? "월 1회 입금(봉사위 승인)" : (cfg.depositCycle ? "매주 입금(원칙)" : "");
+      const hubText = cfg.hubMode === "paper" ? "수기 작성(S-26 종이/PDF)" : cfg.hubMode === "cong_only" ? "회중만 JW Hub / 운영위 수기" : (cfg.hubMode ? "회중·운영위 모두 JW Hub" : "");
+      const inlineMap = {
+        coordDeputy: cfg.coordDeputy ? `대리: ${cfg.coordDeputy}` : "",
+        alertReceiver: cfg.alertReceiver ? `알림: ${cfg.alertReceiver}` : "",
+        storageLocation: cfg.storageLocation ? `보관: ${cfg.storageLocation}` : "",
+        limits: cfg.limits ? `한도: ${cfg.limits}` : "",
+        targetBalance: cfg.targetBalance ? `목표 잔고: ${cfg.targetBalance}` : "",
+        monthlyAmounts: cfg.monthlyAmounts ? `정기 금액: ${cfg.monthlyAmounts}` : "",
+        depositCycle: depositText ? `우리 회중: ${depositText}` : "",
+        hubMode: hubText ? `방식: ${hubText}` : "",
+        excessPolicy: cfg.excessPolicy ? `초과 처리: ${cfg.excessPolicy}` : "",
+        manualBillsNote: cfg.manualBillsNote ? `정기 지출: ${cfg.manualBillsNote}` : ""
+      };
+      document.querySelectorAll(".cfg-inline[data-cfg]").forEach((el) => {
+        el.textContent = inlineMap[el.dataset.cfg] || "";
+      });
+
+      // 5. Auto-sync filter when congregation does not manage KHOC directly
+      if (cfg.hallMode === "single" || cfg.hallMode === "shared_member") {
+        setScopeFilter("cong");
+      }
+    }
+
+    function populateConfigForm(cfg) {
+      CFG_FIELDS.forEach((f) => {
+        const el = document.getElementById(`cfg_${f}`);
+        if (el) el.value = cfg[f] || DEFAULT_CFG[f] || "";
+      });
+    }
+
+    function readConfigForm() {
+      const cfg = {};
+      CFG_FIELDS.forEach((f) => {
+        const el = document.getElementById(`cfg_${f}`);
+        if (el) cfg[f] = el.value.trim();
+      });
+      return cfg;
+    }
+
+    openConfigBtn.addEventListener("click", () => {
+      populateConfigForm(loadConfig());
+      configModalBackdrop.classList.add("open");
+    });
+    configModalClose.addEventListener("click", () => configModalBackdrop.classList.remove("open"));
+    configModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === configModalBackdrop) configModalBackdrop.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && configModalBackdrop.classList.contains("open")) {
+        configModalBackdrop.classList.remove("open");
+      }
+    });
+
+    document.getElementById("cfgSaveBtn").addEventListener("click", () => {
+      const cfg = readConfigForm();
+      safeSet(CFG_KEY, JSON.stringify(cfg));
+      applyConfigToUI(cfg);
+      configModalBackdrop.classList.remove("open");
+    });
+
+    document.getElementById("cfgExportBtn").addEventListener("click", () => {
+      const cfg = readConfigForm();
+      cfg.recurringBills = loadBills();
+      cfg.customFaqs = loadCustomFaqs();
+      safeSet(CFG_KEY, JSON.stringify(cfg));
+      applyConfigToUI(cfg);
+      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `회계매뉴얼_설정_${cfg.congName || "공통"}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const cfgFileInput = document.getElementById("cfgFileInput");
+    document.getElementById("cfgImportBtn").addEventListener("click", () => cfgFileInput.click());
+    cfgFileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const cfg = JSON.parse(reader.result);
+          if (Array.isArray(cfg.recurringBills)) {
+            saveBills(cfg.recurringBills);
+            renderBills();
+          }
+          if (Array.isArray(cfg.customFaqs)) {
+            saveCustomFaqs(cfg.customFaqs);
+            renderCustomFaqs();
+          }
+          safeSet(CFG_KEY, JSON.stringify(cfg));
+          populateConfigForm(cfg);
+          applyConfigToUI(cfg);
+          alert("회중 설정을 성공적으로 불러왔습니다.");
+        } catch {
+          alert("올바른 설정 백업 파일이 아닙니다.");
+        }
+      };
+      reader.readAsText(file);
+      cfgFileInput.value = "";
+    });
+
+    document.getElementById("cfgResetBtn").addEventListener("click", () => {
+      safeRemove(CFG_KEY);
+      populateConfigForm({});
+      applyConfigToUI({});
+    });
+
+    applyConfigToUI(loadConfig());
+
+    // Non-auto-debit Recurring Bills Tracker (Late-fee prevention)
+    const BILLS_KEY = "accounts_servant_bills_v1";
+    const DEFAULT_BILLS = [
+      { id: "b1", scope: "운영위", name: "건물 관리비 (예시)", dueDay: 25, amount: "예: 15만원", memo: "조정자 사인 필수 · 관리사무소", paidMonth: "" },
+      { id: "b2", scope: "회중", name: "운영위 월 부담금 (예시)", dueDay: 28, amount: "합의서 금액", memo: "매번 사인 불필요 · 운영위 계좌", paidMonth: "" }
+    ];
+
+    function getCurrentMonthKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+    function loadBills() {
+      const raw = safeGet(BILLS_KEY);
+      return raw ? safeJsonParse(raw, DEFAULT_BILLS.slice()) : DEFAULT_BILLS.slice();
+    }
+    function saveBills(list) {
+      safeSet(BILLS_KEY, JSON.stringify(list));
+    }
+    function renderBills() {
+      const tbody = document.getElementById("billsTbody");
+      if (!tbody) return;
+      const bills = loadBills();
+      const monthKey = getCurrentMonthKey();
+      const todayDay = new Date().getDate();
+      tbody.innerHTML = "";
+      if (bills.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted);">등록된 비자동이체 정기 지출이 없습니다. 위에서 추가하세요.</td></tr>';
+        return;
+      }
+      bills.forEach((b) => {
+        const isPaid = b.paidMonth === monthKey;
+        const diff = b.dueDay - todayDay;
+        let statusHtml = "";
+        if (isPaid) {
+          statusHtml = '<span class="tag tag-cong">✅ 이번 달 완료</span>';
+        } else if (diff < 0) {
+          statusHtml = '<span class="tag" style="background:rgba(248,113,113,0.16); color:var(--danger); border:1px solid rgba(248,113,113,0.4);">🚨 연체 주의</span>';
+        } else if (diff <= 3) {
+          statusHtml = '<span class="tag tag-warn">⚠️ 마감 임박</span>';
+        } else {
+          statusHtml = `<span class="tag tag-common">⏳ D-${diff}</span>`;
+        }
+        const scopeTag = b.scope === "운영위" ? "tag-khoc" : "tag-cong";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="tag ${scopeTag}">${b.scope}</span></td>
+          <td><strong>${b.name}</strong></td>
+          <td>매월 ${b.dueDay}일</td>
+          <td>${b.amount || "-"}</td>
+          <td>${b.memo || "-"}</td>
+          <td><label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" ${isPaid ? "checked" : ""} data-bill-toggle="${b.id}" /> ${statusHtml}</label></td>
+          <td>
+            <div style="display:inline-flex; gap:4px;">
+              <button type="button" class="reset-btn" data-bill-edit="${b.id}" style="padding:2px 8px; font-size:11px;">수정</button>
+              <button type="button" class="reset-btn" data-bill-del="${b.id}" style="padding:2px 8px; font-size:11px;">삭제</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("[data-bill-toggle]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const id = cb.dataset.billToggle;
+          const list = loadBills().map((x) => x.id === id ? { ...x, paidMonth: cb.checked ? monthKey : "" } : x);
+          saveBills(list);
+          renderBills();
+        });
+      });
+      tbody.querySelectorAll("[data-bill-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.billEdit;
+          const item = loadBills().find((x) => x.id === id);
+          if (!item) return;
+          editingBillId = id;
+          document.getElementById("billScope").value = item.scope || "운영위";
+          document.getElementById("billName").value = item.name || "";
+          document.getElementById("billDueDay").value = item.dueDay || "";
+          document.getElementById("billAmount").value = item.amount || "";
+          document.getElementById("billMemo").value = item.memo || "";
+          addBillBtn.textContent = "💾 수정 저장";
+          cancelBillEditBtn.style.display = "inline-block";
+          document.getElementById("billName").focus();
+        });
+      });
+      tbody.querySelectorAll("[data-bill-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.billDel;
+          if (editingBillId === id) resetBillForm();
+          saveBills(loadBills().filter((x) => x.id !== id));
+          renderBills();
+        });
+      });
+    }
+
+    let editingBillId = null;
+    const addBillBtn = document.getElementById("addBillBtn");
+    const cancelBillEditBtn = document.getElementById("cancelBillEditBtn");
+
+    function resetBillForm() {
+      editingBillId = null;
+      document.getElementById("billName").value = "";
+      document.getElementById("billDueDay").value = "";
+      document.getElementById("billAmount").value = "";
+      document.getElementById("billMemo").value = "";
+      addBillBtn.textContent = "+ 추가";
+      cancelBillEditBtn.style.display = "none";
+    }
+
+    cancelBillEditBtn.addEventListener("click", resetBillForm);
+
+    addBillBtn.addEventListener("click", () => {
+      const scope = document.getElementById("billScope").value;
+      const name = document.getElementById("billName").value.trim();
+      const dueDay = parseInt(document.getElementById("billDueDay").value, 10);
+      const amount = document.getElementById("billAmount").value.trim();
+      const memo = document.getElementById("billMemo").value.trim();
+      if (!name || !dueDay || dueDay < 1 || dueDay > 31) {
+        alert("비용 항목명과 매월 납부일(1~31)을 입력해 주세요.");
+        return;
+      }
+      let list = loadBills();
+      if (editingBillId) {
+        list = list.map((x) => x.id === editingBillId ? { ...x, scope, name, dueDay, amount, memo } : x);
+      } else {
+        list.push({ id: "b_" + Date.now(), scope, name, dueDay, amount, memo, paidMonth: "" });
+      }
+      list.sort((a, b) => a.dueDay - b.dueDay);
+      saveBills(list);
+      resetBillForm();
+      renderBills();
+    });
+    renderBills();
+
+    // 1. Dynamic Schedule Banner (Slide 1)
+    function renderScheduleBanner() {
+      const el = document.getElementById("scheduleBanner");
+      if (!el) return;
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = now.getMonth() + 1;
+      const d = now.getDate();
+      const alerts = [];
+      if (d <= 6) {
+        alerts.push(`📌 <strong>월말 마감·지부 송금(TO-62) 기한</strong>: 매월 6일 전까지 (D-${6 - d})`);
+      }
+      if (d <= 15) {
+        alerts.push(`📢 <strong>S-30 낭독</strong>: 이번 달 두 번째 평일 집회`);
+      }
+      if ([3, 6, 9, 12].includes(m)) {
+        alerts.push(`🔍 <strong>분기 회계 검사 달</strong>: 직전 3개월분 S-25b / S-45b 준비`);
+      }
+      if (m === 7) {
+        alerts.push(`📊 <strong>7월 연례 산정</strong>: 다음 봉사 연도 운영위 월 운영비·3개 회중 부담금 산정`);
+      }
+      const monthKey = getCurrentMonthKey();
+      const unpaidUrgent = loadBills().filter((b) => b.paidMonth !== monthKey && (b.dueDay - d) <= 3);
+      if (unpaidUrgent.length > 0) {
+        alerts.push(`⏰ <strong>비자동이체 관리비 임박/연체</strong>: ${unpaidUrgent.length}건 (지출 처리 기준 탭 확인)`);
+      }
+      if (alerts.length === 0) {
+        alerts.push(`✅ <strong>${y}년 ${m}월 ${d}일</strong>: 매주 헌금 입금 및 S-26 수시 기록을 진행하세요.`);
+      }
+      el.innerHTML = `<div style="display:flex; flex-direction:column; gap:4px; width:100%;">
+        <div style="font-size:12px; font-weight:800; color:var(--warn);">📅 오늘(${y}.${m}.${d}) 기준 회계 일정 알림</div>
+        <div style="font-size:12.5px; line-height:1.55;">${alerts.join("<br/>")}</div>
+      </div>`;
+    }
+    renderScheduleBanner();
+
+    // 2. Calculator Modal (Target Balance + Monthly Reconciliation)
+    const calcModalBackdrop = document.getElementById("calcModalBackdrop");
+    document.getElementById("openCalcBtn").addEventListener("click", () => calcModalBackdrop.classList.add("open"));
+    document.getElementById("calcModalClose").addEventListener("click", () => calcModalBackdrop.classList.remove("open"));
+    calcModalBackdrop.addEventListener("click", (e) => { if (e.target === calcModalBackdrop) calcModalBackdrop.classList.remove("open"); });
+
+    function updateTargetCalc() {
+      const totalExp = Number(document.getElementById("calc_totalExp").value) || 0;
+      const exclExp = Number(document.getElementById("calc_exclExp").value) || 0;
+      const adjExp = Number(document.getElementById("calc_adjExp").value) || 0;
+      if (!totalExp) { document.getElementById("calc_targetResult").value = ""; return; }
+      const monthly = Math.round((totalExp - exclExp + adjExp) / 12);
+      const minB = (monthly * 2).toLocaleString("ko-KR");
+      const maxB = (monthly * 3).toLocaleString("ko-KR");
+      document.getElementById("calc_targetResult").value = `${minB}원 ~ ${maxB}원 (월평균 ${monthly.toLocaleString("ko-KR")}원)`;
+    }
+    ["calc_totalExp", "calc_exclExp", "calc_adjExp"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateTargetCalc);
+    });
+
+    function updateReconCalc() {
+      const begin = Number(document.getElementById("calc_beginBal").value) || 0;
+      const mIn = Number(document.getElementById("calc_monthIn").value) || 0;
+      const mOut = Number(document.getElementById("calc_monthOut").value) || 0;
+      const bank = Number(document.getElementById("calc_bankBal").value) || 0;
+      const endBal = begin + mIn - mOut;
+      const diff = endBal - bank;
+      const resEl = document.getElementById("calcReconResult");
+      if (diff === 0 && (begin || mIn || mOut || bank)) {
+        resEl.innerHTML = `<span style="color:var(--cong); font-weight:800;">✅ 일치! 장부 월말 잔액 ${endBal.toLocaleString("ko-KR")}원 == 은행 잔액 (차이 0원)</span>`;
+      } else {
+        resEl.innerHTML = `<span>장부 계산 잔액: <strong>${endBal.toLocaleString("ko-KR")}원</strong> · 은행과의 차이: <strong style="color:${diff === 0 ? 'var(--cong)' : 'var(--danger)'};">${diff.toLocaleString("ko-KR")}원</strong></span>`;
+      }
+    }
+    ["calc_beginBal", "calc_monthIn", "calc_monthOut", "calc_bankBal"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateReconCalc);
+    });
+
+    // 3. Pre-Audit Self-Check Modal
+    const PA_KEY = "accounts_servant_pre_audit_v1";
+    const preAuditModalBackdrop = document.getElementById("preAuditModalBackdrop");
+    document.getElementById("openPreAuditBtn").addEventListener("click", () => preAuditModalBackdrop.classList.add("open"));
+    document.getElementById("preAuditModalClose").addEventListener("click", () => preAuditModalBackdrop.classList.remove("open"));
+    preAuditModalBackdrop.addEventListener("click", (e) => { if (e.target === preAuditModalBackdrop) preAuditModalBackdrop.classList.remove("open"); });
+
+    function updatePreAuditScore() {
+      const cbs = document.querySelectorAll("#preAuditList input[data-pa]");
+      const done = Array.from(cbs).filter((c) => c.checked).length;
+      const scoreEl = document.getElementById("preAuditScore");
+      scoreEl.innerHTML = done === cbs.length
+        ? `<span style="color:var(--cong); font-weight:800;">🎉 ${done} / ${cbs.length} 완료 — 검사자 인계 준비 완료!</span>`
+        : `<span>점검 진행률: <strong>${done} / ${cbs.length}</strong> 완료</span>`;
+    }
+    const paSaved = safeJsonParse(safeGet(PA_KEY), {});
+    document.querySelectorAll("#preAuditList input[data-pa]").forEach((cb) => {
+      const k = cb.dataset.pa;
+      if (paSaved[k]) { cb.checked = true; cb.closest(".check-item").classList.add("checked"); }
+      cb.addEventListener("change", () => {
+        paSaved[k] = cb.checked;
+        safeSet(PA_KEY, JSON.stringify(paSaved));
+        cb.closest(".check-item").classList.toggle("checked", cb.checked);
+        updatePreAuditScore();
+      });
+    });
+    updatePreAuditScore();
+
+    // 4. Global Search Modal (Ctrl + K)
+    const searchModalBackdrop = document.getElementById("searchModalBackdrop");
+    const globalSearchInput = document.getElementById("globalSearchInput");
+    const globalSearchResults = document.getElementById("globalSearchResults");
+
+    function openGlobalSearch() {
+      searchModalBackdrop.classList.add("open");
+      setTimeout(() => globalSearchInput.focus(), 30);
+    }
+    document.getElementById("globalSearchBtn").addEventListener("click", openGlobalSearch);
+    document.getElementById("searchModalClose").addEventListener("click", () => searchModalBackdrop.classList.remove("open"));
+    searchModalBackdrop.addEventListener("click", (e) => { if (e.target === searchModalBackdrop) searchModalBackdrop.classList.remove("open"); });
+
+    globalSearchInput.addEventListener("input", () => {
+      const kw = globalSearchInput.value.trim().toLowerCase();
+      globalSearchResults.innerHTML = "";
+      if (!kw) {
+        globalSearchResults.innerHTML = '<div style="font-size:12.5px; color:var(--muted);">검색어를 입력하면 전체 15개 슬라이드에서 일치하는 내용을 찾습니다.</div>';
+        return;
+      }
+      let count = 0;
+      slides.forEach((sl, idx) => {
+        const text = (sl.innerText || "").replace(/\s+/g, " ").trim();
+        const pos = text.toLowerCase().indexOf(kw);
+        if (pos !== -1) {
+          count++;
+          const start = Math.max(0, pos - 35);
+          const end = Math.min(text.length, pos + kw.length + 75);
+          const snippet = (start > 0 ? "..." : "") + text.slice(start, end) + (end < text.length ? "..." : "");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "search-result-item";
+          btn.innerHTML = `<span class="search-result-title">${idx + 1}. ${slideLabels[idx]}</span><span class="search-result-snippet">${snippet}</span>`;
+          btn.addEventListener("click", () => {
+            searchModalBackdrop.classList.remove("open");
+            goTo(idx);
+          });
+          globalSearchResults.appendChild(btn);
+        }
+      });
+      if (count === 0) {
+        globalSearchResults.innerHTML = '<div style="font-size:12.5px; color:var(--muted);">일치하는 내용이 없습니다.</div>';
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openGlobalSearch();
+      } else if (e.key === "Escape") {
+        calcModalBackdrop.classList.remove("open");
+        preAuditModalBackdrop.classList.remove("open");
+        searchModalBackdrop.classList.remove("open");
+        closeMobileMenu();
+      }
+    });
+
+    // 5. Print-Ready A4 Handover Sheet
+    function triggerHandoverPrint() {
+      const cfg = loadConfig();
+      const bills = loadBills();
+      const today = new Date().toISOString().slice(0, 10);
+      const sheet = document.getElementById("printSheet");
+      const hallModeLabel = cfg.hallMode === "single"
+        ? "단독 사용"
+        : cfg.hallMode === "shared_member"
+          ? `다중 회중 일반 참여 (${cfg.sharedCongs || "공동 사용"}) · 운영위 비겸임`
+          : `다중 회중 운영위 겸임 (${cfg.sharedCongs || "3개 회중"})`;
+      sheet.innerHTML = `
+        <h1>회계의 종 업무 인수인계 요약서 (${cfg.congName || "회중명 미입력"}${cfg.congNumber ? ` · ${cfg.congNumber}` : ""})</h1>
+        <p style="font-size:12px; color:#475569; margin-bottom:10px;">출력일: ${today} &nbsp;|&nbsp; 사용 형태: ${hallModeLabel}</p>
+        <h2>1. 지정 담당자 및 기준값</h2>
+        <table>
+          <tbody>
+            <tr><th style="width:22%">서기 (감독자)</th><td style="width:28%">${cfg.secretary || "-"}</td><th style="width:22%">회계의 종</th><td style="width:28%">${cfg.accountsServant || "-"}</td></tr>
+            <tr><th>회중 조정자</th><td>${cfg.congCoord || "-"}</td><th>운영위 조정자</th><td>${cfg.khocCoord || "-"}</td></tr>
+            <tr><th>조정자 대리인</th><td>${cfg.coordDeputy || "-"}</td><th>금융 알림 수신자</th><td>${cfg.alertReceiver || "-"}</td></tr>
+            <tr><th>지불 권한 · 카드 · 도장</th><td colspan="3">${cfg.payers || "-"}</td></tr>
+            <tr><th>수거 · 검사 메모</th><td colspan="3">${cfg.collectors || "-"}</td></tr>
+            <tr><th>조정자 승인 한도</th><td>${cfg.limits || "-"}</td><th>승인된 목표 잔고</th><td>${cfg.targetBalance || "-"}</td></tr>
+            <tr><th>월 결의 / 부담금</th><td>${cfg.monthlyAmounts || "-"}</td><th>3종 서류철 보관 위치</th><td>${cfg.storageLocation || "-"}</td></tr>
+            <tr><th>현금 입금 주기</th><td>${cfg.depositCycle === "monthly" ? "월 1회 입금(봉사위 승인)" : "매주 입금(원칙)"}</td><th>JW Hub(S-26) 사용</th><td>${cfg.hubMode === "paper" ? "수기 작성" : cfg.hubMode === "cong_only" ? "회중만 JW Hub / 운영위 수기" : "회중·운영위 모두 JW Hub"}</td></tr>
+            <tr><th>초과 기금 처리 기준</th><td colspan="3">${cfg.excessPolicy || "-"}</td></tr>
+            <tr><th>비자동이체 메모</th><td colspan="3">${cfg.manualBillsNote || "-"}</td></tr>
+          </tbody>
+        </table>
+        <h2>2. 비자동이체 정기 지출 관리 목록 (연체 예방)</h2>
+        <table>
+          <thead><tr><th>구분</th><th>항목명</th><th>납부 기한</th><th>예상 금액</th><th>메모</th></tr></thead>
+          <tbody>
+            ${bills.length ? bills.map((b) => `<tr><td>${b.scope}</td><td>${b.name}</td><td>매월 ${b.dueDay}일</td><td>${b.amount || "-"}</td><td>${b.memo || "-"}</td></tr>`).join("") : '<tr><td colspan="5">등록된 항목 없음</td></tr>'}
+          </tbody>
+        </table>
+        <h2>3. 인수인계 시재 확인 및 서명</h2>
+        <table>
+          <tbody>
+            <tr><th style="width:24%">회중 주 계좌 확인 잔고</th><td>______________ 원 (미입금 현금: ______ 원)</td><th style="width:24%">운영위 주 계좌 확인 잔고</th><td>______________ 원 (미입금 현금: ______ 원)</td></tr>
+          </tbody>
+        </table>
+        <div class="sign-grid">
+          <div class="sign-box"><strong>인계자 (전임 회계의 종)</strong><br/><br/>성명/서명: _______________</div>
+          <div class="sign-box"><strong>인수자 (신임 회계의 종)</strong><br/><br/>성명/서명: _______________</div>
+          <div class="sign-box"><strong>감독자 (서기)</strong><br/><br/>성명/서명: _______________</div>
+        </div>
+      `;
+      window.print();
+    }
+    document.getElementById("printHandoverBtn").addEventListener("click", triggerHandoverPrint);
+    document.getElementById("printHandoverBtn2").addEventListener("click", triggerHandoverPrint);
+
+    goTo(0);
+  </script>
+</body>
+</html>
