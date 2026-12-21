@@ -1350,6 +1350,7 @@
               <ul>
                 <li><strong>주 계좌 지불 (원칙)</strong>: 승인자 ≠ 지불자(2~5명). 지불 후 내 사인·보낸 날짜·이체/승인 번호(전자 영수증에 있으면 ‘이체 완료’ 표기) 회수 → <code>S-26</code> 기입.</li>
                 <li><strong>헌금 현금 변상 (회중)</strong>: 선지급 금지! 헌금 <code>S-24</code> 먼저 기록 후, 돈 받는 사람/입회 형제 이름·날짜 확증 → <code>S-26</code>에 ① 헌금(<code>현금/수입</code>), ② 지불(<code>현금/지출</code>, <code>비</code>), ③ 잔액 입금(<code>입</code>) 각각 별도 줄 기록.</li>
+                <li><strong>영수증 분실·미발급 시</strong>: 일반 지출 후 영수증을 분실했거나 발급되지 않는 경우, 지불 <code>S-24</code>(“지불” 체크)에 지출처·금액·날짜·분실 사유를 적고 <strong>조정자 약식 서명</strong>을 받아 증빙으로 보관합니다.</li>
               </ul>
             </div>
             <div class="card">
@@ -1533,7 +1534,7 @@
               <input type="checkbox" data-key="m2" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">S-26 마감 및 서기 1차 사인된 주 계좌 월 내역서로 잔고 검산</span><span class="cfg-inline" data-cfg="hubMode"></span><span class="ref">34~38항 / 23~27항</span></div>
-                <div class="check-desc"><strong>서기(회중/연락 담당)</strong>가 월 내역서를 1차 검토·사인해 넘기면, <strong>회계의 종(회중/운영위)</strong>이 JW Hub <code>주 계좌 검산</code>(최초 시작 시 <code>검산 설정 및 첫 번째 검산</code>으로 초기 미결 거래 구분) 또는 S-26 2면을 작성해 <code>일치하는 거래</code> 체크 후 <strong>잔액 차이 0원</strong> 확인(되돌린 건은 양쪽 다 체크, 과거 달 수정 시 이후 달 재검산 필수). 불일치 해결 안 되면 서기에게 연락.</div>
+                <div class="check-desc"><strong>서기(회중/연락 담당)</strong>가 월 내역서를 1차 검토·사인해 넘기면, <strong>회계의 종(회중/운영위)</strong>이 JW Hub <code>주 계좌 검산</code>(최초 시작 시 <code>검산 설정 및 첫 번째 검산</code>으로 초기 미결 거래 구분) 또는 S-26 2면을 작성해 <strong>은행 이자(<code>이</code>)·이체/계좌 수수료(<code>비</code>)</strong>를 빠뜨리지 않고 기입한 뒤 <code>일치하는 거래</code> 체크 후 <strong>잔액 차이 0원</strong> 확인(되돌린 건은 양쪽 다 체크, 과거 달 수정 시 이후 달 재검산 필수). 불일치 해결 안 되면 서기에게 연락.</div>
               </div>
             </label>
             <label class="check-item" data-scope="cong">
@@ -1688,9 +1689,18 @@
               <p><strong>② 보고</strong>: 확인 결과를 <strong>서기에게 보고</strong>하면 서기가 관련 서류를 첨부해 지부 회계부에 보고합니다.</p>
             </div>
             <div class="card">
-              <h3>💳 체크카드 분실·부정 사용 <span class="tag tag-warn">부록 가 2항</span></h3>
-              <p><strong>① 즉시 정지</strong>: 카드 소지자가 <strong>즉시 발급 은행에 연락</strong>해 분실 신고·정지합니다.</p>
-              <p><strong>② 서기 통보</strong>: 회중 서기(운영위는 연락 담당 회중 서기)에게 즉시 알립니다.</p>
+              <h3>💳 체크카드 · 통장 도장(인감) · OTP 분실/부정 사용 <span class="tag tag-warn">부록 가 2항</span></h3>
+              <p><strong>① 즉시 정지</strong>: 소지자가 <strong>즉시 발급 은행에 연락</strong>해 체크카드·통장·인감·OTP 분실 신고 및 지급 정지 처리합니다.</p>
+              <p><strong>② 서기 통보</strong>: 회중 서기(운영위는 연락 담당 회중 서기)에게 즉시 알리고 재발급 절차를 진행합니다.</p>
+            </div>
+            <div class="card">
+              <h3>🧾 반환된 헌금 수표 · 전자 이체 취소 <span class="tag tag-warn">부도·취소</span></h3>
+              <p><strong>① 차감 입력</strong>: 입금했던 헌금 수표가 부도·반환되거나 전자 이체가 취소되면, JW Hub <code>월간 내역 &gt; 입출 내역 추가 &gt; 헌금으로 들어왔으나 반환된 수표</code>로 입력하고 <code>S-26</code>에서 차감합니다.</p>
+              <p><strong>② 수수료·보고</strong>: 반환 수수료 발생 시 <code>비</code>로 기록하고 <strong>서기에게 보고</strong>합니다.</p>
+            </div>
+            <div class="card">
+              <h3>🏛️ 회중 합병·해산 &amp; 지부 대여금 상환 <span class="tag tag-common">특수 상황</span></h3>
+              <p><strong>① 지부 지침 확인</strong>: 회중 합병·분할·해산으로 잔고·서류철을 이관하거나 지부 대여금(대출) 상환이 있는 경우, 임의 처리하지 않고 <strong>서기를 통해 지부 회계부의 안내</strong>를 받아 처리합니다.</p>
             </div>
           </div>
         </div>
@@ -2013,6 +2023,13 @@
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-common">매뉴얼 설정 인계</span><span class="check-title">PC · 핸드폰 동기화 및 후임자에게 회중 설정·목록 넘기기</span></div>
                 <div class="check-desc"><strong>전임 회계의 종</strong>이 상단 <code>⚙️ 회중·담당자 설정</code> → <code>🔗 설정 공유 링크 복사</code>를 눌러 카톡·메신저로 <strong>신임 회계의 종(또는 본인 핸드폰)</strong>에게 보내면, 받는 기기에서 링크를 여는 즉시 회중 설정·정기 지출 목록·Q&amp;A가 그대로 적용됩니다. *(<code>💾 설정 백업하기</code> JSON 파일로도 동일하게 전달 가능)*</div>
+              </div>
+            </label>
+            <label class="check-item" data-scope="common">
+              <input type="checkbox" data-key="h7" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-warn">지불 권한 변경</span><span class="check-title">지불 권한 형제(2~5명) 변경·이주·해제 시 금융 권한 회수 및 명단 갱신</span></div>
+                <div class="check-desc">지불 권한 형제가 바뀌면 즉시 ① 보유 중이던 <strong>체크카드·통장 도장(인감)·OTP 회수</strong>, ② <strong>인터넷 뱅킹 이체·승인 권한 해지</strong> 및 신규 형제 권한 부여, ③ <code>승인 서류철</code>의 지불 권한 형제 명단(2~5명) 최신본 재서명(구버전은 보관용 이관)을 마칩니다.</div>
               </div>
             </label>
           </div>
