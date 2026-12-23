@@ -3044,6 +3044,7 @@
         const saveBtn = editor.querySelector(".memo-save-btn");
         const delBtn = editor.querySelector(".memo-del-btn");
         const closeBtn = editor.querySelector(".memo-close-btn");
+        editor.addEventListener("click", (e) => e.stopPropagation());
 
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -4189,7 +4190,7 @@
         cb.setAttribute("aria-label", titleEl.textContent.trim());
       }
       row.addEventListener("click", (e) => {
-        if (e.target.closest("details, summary, button, a, input")) return;
+        if (e.target.closest("details, summary, button, a, input, textarea, .memo-editor, .memo-preview")) return;
         if (cb) {
           cb.checked = !cb.checked;
           cb.dispatchEvent(new Event("change"));
