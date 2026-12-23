@@ -1336,7 +1336,7 @@
               <div class="flow-arrow">→</div>
               <div class="flow-node khoc" data-go-slide="2" data-go-rp="payer"><span class="flow-who">지불 형제 (2~5명)</span><span class="flow-what">이체·카드·출금·변상</span><span class="flow-sub">운영위 소액은 선지출 후 변상</span></div>
               <div class="flow-arrow">→</div>
-              <div class="flow-node" data-go-slide="6"><span class="flow-who">회계의 종</span><span class="flow-what">S-26 · 비자동이체 관리</span><span class="flow-sub">약호 비/공 · 자동이체 사인 확인</span></div>
+              <div class="flow-node" data-go-slide="5" data-go-scroll="billsCard"><span class="flow-who">회계의 종</span><span class="flow-what">S-26 · 비자동이체 관리</span><span class="flow-sub">약호 비/공 · 자동이체 사인 확인</span></div>
             </div>
           </div>
 
@@ -1572,7 +1572,7 @@
             </ul>
           </div>
 
-          <div class="card">
+          <div class="card" id="billsCard">
             <h3>⏰ 비자동이체 정기 지출 · 납부 기한 관리표 <span class="tag tag-warn">연체료 예방</span> <span class="note">(설정 백업 시 함께 저장됩니다)</span></h3>
             <div class="cfg-grid" style="grid-template-columns: 95px 1.2fr 88px 105px 1.2fr auto; align-items: end;">
               <div class="cfg-field">
@@ -2644,6 +2644,13 @@
         }
         backFlowBtn.style.display = "inline-flex";
         goTo(targetSlide);
+        const scrollId = node.dataset.goScroll;
+        if (scrollId) {
+          setTimeout(() => {
+            const targetEl = document.getElementById(scrollId);
+            if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 220);
+        }
       };
       node.addEventListener("click", activateNode);
       node.addEventListener("keydown", (e) => {
