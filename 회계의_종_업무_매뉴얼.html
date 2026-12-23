@@ -4363,6 +4363,14 @@
     });
 
     // 4-2. Monthly Closing Archive
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
     const ARCHIVE_KEY = "accounts_servant_monthly_archive_v1";
     const SCOPE_LABELS = { cong: "회중 (S-27b)", khoc: "운영위 (S-42b)", all: "전체" };
     function loadArchive() {
