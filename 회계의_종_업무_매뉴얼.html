@@ -268,10 +268,94 @@
       min-width: 0;
       position: relative;
       overflow: hidden;
-    }
-    .slides {
       display: flex;
-      height: 100%;
+      flex-direction: column;
+    }
+    .deadline-banner {
+      background: rgba(30, 41, 59, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      z-index: 15;
+    }
+    .deadline-banner.collapsed .deadline-chips { display: none; }
+    .deadline-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .deadline-date {
+      font-weight: 800;
+      color: var(--heading);
+      white-space: nowrap;
+    }
+    .deadline-dday {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--warn);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      white-space: nowrap;
+    }
+    .deadline-dday.qtr {
+      background: rgba(167, 139, 250, 0.14);
+      color: var(--khoc);
+      border-color: rgba(167, 139, 250, 0.32);
+    }
+    .deadline-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .deadline-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .deadline-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .deadline-chip.all-done {
+      background: var(--cong-bg);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: var(--cong);
+    }
+    .deadline-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .deadline-toggle:hover { border-color: var(--accent); color: var(--text); }
+    .slides {
+      flex: 1;
+      min-height: 0;
+      display: flex;
       transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
     }
     .slides.is-fading {
@@ -619,6 +703,69 @@
       white-space: nowrap;
     }
     .toggle-all-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    /* Congregation Item Memos */
+    .memo-btn {
+      margin-left: auto;
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .memo-btn:hover { border-color: var(--accent); color: var(--text); }
+    .memo-btn.has-memo {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--warn);
+      font-weight: 700;
+    }
+    .memo-preview {
+      font-size: 12px;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.08);
+      border-left: 2px solid rgba(251, 191, 36, 0.55);
+      padding: 4px 8px;
+      border-radius: 0 6px 6px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 740px;
+    }
+    .memo-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-width: 740px;
+    }
+    .memo-editor textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--heading);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 13px;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .memo-editor textarea:focus { outline: none; border-color: var(--accent); }
+    .memo-editor-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
     /* Filter visibility */
     body[data-filter="cong"] [data-scope="khoc"] { display: none !important; }
@@ -1021,6 +1168,9 @@
       #billsTable { min-width: 640px; }
       .check-item { padding: 11px 12px; gap: 10px; }
       .check-item input[type="checkbox"] { width: 20px; height: 20px; }
+      .deadline-banner { padding: 6px 12px; gap: 6px; }
+      .deadline-chips { margin-left: 0; width: 100%; }
+      .memo-editor textarea { font-size: 16px; }
       .ref { margin-left: 0; }
       .bottombar { height: auto; min-height: 54px; padding: 8px 10px; gap: 8px; }
       .nav-btn { padding: 8px 12px; font-size: 12.5px; flex-shrink: 0; }
@@ -1081,7 +1231,7 @@
     #printSheet { display: none; }
     @media print {
       body { background: #fff !important; color: #111 !important; height: auto !important; overflow: visible !important; }
-      .topbar, .progress-track, .workspace, .bottombar, .sidebar-backdrop, .info-modal-backdrop { display: none !important; }
+      .topbar, .progress-track, .workspace, .bottombar, .sidebar-backdrop, .info-modal-backdrop, .deadline-banner { display: none !important; }
       #printSheet {
         display: block !important;
         padding: 16px 22px;
@@ -1136,6 +1286,11 @@
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
     <main class="stage">
+    <div class="deadline-banner" id="deadlineBanner" aria-label="이번 주 및 이번 달 마감 요약">
+      <div class="deadline-left" id="deadlineLeft"></div>
+      <div class="deadline-chips" id="deadlineChips"></div>
+      <button class="deadline-toggle" id="deadlineToggleBtn" type="button" aria-expanded="true" title="마감 요약 접기/펼치기">▾</button>
+    </div>
     <div class="slides" id="slidesTrack">
 
       <!-- Slide 1: Cover -->
@@ -2245,55 +2400,55 @@
           <div class="cfg-banner" id="handoverSummaryBanner" style="display:none;"></div>
 
           <div class="checklist">
-            <label class="check-item" data-scope="common">
+            <div class="check-item" data-scope="common">
               <input type="checkbox" data-key="h1" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-common">시재·잔고</span><span class="check-title">보유 현금 0원 확인 및 회중·운영위 주 계좌 잔고 일치 대조</span></div>
                 <div class="check-desc"><strong>전임·신임 회계의 종 및 서기</strong>가 인계 전 현금 입금을 마치고, 회중·운영위 각각의 최신 S-26 <code>주 계좌/잔고</code> == 은행 실시간 잔액 == 직전 S-30 / S-44 이월액 일치를 확인합니다.</div>
               </div>
-            </label>
-            <label class="check-item" data-scope="common">
+            </div>
+            <div class="check-item" data-scope="common">
               <input type="checkbox" data-key="h2" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-common">진행 건</span><span class="check-title">미확증 S-24 · 미결 거래 · 미지급 청구서 · 최근 검사 지적 사항 인계</span></div>
                 <div class="check-desc"><strong>전임 회계의 종</strong>이 <strong>신임 회계의 종</strong>에게 회중·운영위 각각의 S-25b / S-45b 의견란 후속 조치, 직전 TO-62 확인 번호, <code>향후 대규모 지출</code> 예정 항목을 전달합니다.</div>
               </div>
-            </label>
-            <label class="check-item" data-scope="common">
+            </div>
+            <div class="check-item" data-scope="common">
               <input type="checkbox" data-key="h3" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-common">권한·알림</span><span class="check-title">JW Hub 회계 권한 부여(회중+운영위) 및 인터넷 뱅킹 조회 전용 인계</span></div>
                 <div class="check-desc"><code>회중 정보<span class="crumb-sep">›</span>책임<span class="crumb-sep">›</span>회계</code> 권한 설정. 지불·체크카드 결제 권한 부여 금지, 서기 알림 설정 정상 여부 확인.</div>
               </div>
-            </label>
-            <label class="check-item" data-scope="common">
+            </div>
+            <div class="check-item" data-scope="common">
               <input type="checkbox" data-key="h4" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-common">서류·연락망</span><span class="check-title">3종 서류철(최근·승인·보관용) 및 3개 회중 부담금·서기 연락망 인계</span></div>
                 <div class="check-desc">7년/영구 보관 위치 확인. (계좌 개설 도장 및 주/보조 체크카드는 지불 권한 형제 보관 확인)</div>
               </div>
-            </label>
-            <label class="check-item" data-scope="common">
+            </div>
+            <div class="check-item" data-scope="common">
               <input type="checkbox" data-key="h5" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-cong">온보딩</span><span class="check-title">첫 집회(S-24 사진·QR 확증) · 첫 주(입금) · 첫 월말/월초(송금·검산) 동행 점검</span></div>
                 <div class="check-desc">전임자·서기와 첫 1사이클(마감·TO-62·S-30/S-44·검산)을 함께 확인한 뒤 인계 확인 서명을 마칩니다.</div>
               </div>
-            </label>
-            <label class="check-item" data-scope="common">
+            </div>
+            <div class="check-item" data-scope="common">
               <input type="checkbox" data-key="h6" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-common">매뉴얼 설정 인계</span><span class="check-title">PC · 핸드폰 동기화 및 후임자에게 회중 설정·목록 넘기기</span></div>
                 <div class="check-desc"><strong>전임 회계의 종</strong>이 상단 <code>⚙️ 회중·담당자 설정</code> → <code>🔗 설정 공유 링크 복사</code>를 눌러 카톡·메신저로 <strong>신임 회계의 종(또는 본인 핸드폰)</strong>에게 보내면, 받는 기기에서 링크를 여는 즉시 회중 설정·정기 지출 목록·Q&amp;A가 그대로 적용됩니다. <span class="note">(<code>💾 설정 백업하기</code> 백업 파일로도 동일하게 전달 가능)</span></div>
               </div>
-            </label>
-            <label class="check-item" data-scope="common">
+            </div>
+            <div class="check-item" data-scope="common">
               <input type="checkbox" data-key="h7" />
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-warn">지불 권한 변경</span><span class="check-title">지불 권한 형제(2~5명) 변경·이주·해제 시 금융 권한 회수 및 명단 갱신</span></div>
                 <div class="check-desc">지불 권한 형제가 바뀌면 즉시 ① 보유 중이던 <strong>체크카드·통장 도장(인감)·OTP 회수</strong>, ② <strong>인터넷 뱅킹 이체·승인 권한 해지</strong> 및 신규 형제 권한 부여, ③ <code>승인 서류철</code>의 지불 권한 형제 명단(2~5명) 최신본 재서명(구버전은 보관용 이관)을 마칩니다.</div>
               </div>
-            </label>
+            </div>
           </div>
         </div>
       </section>
@@ -2723,6 +2878,78 @@
         badge.classList.toggle("done", doneCount === items.length);
         badge.style.display = "inline-block";
       });
+      if (typeof renderDeadlineBanner === "function") renderDeadlineBanner();
+    }
+
+    // Today's deadline summary banner
+    const DEADLINE_SLIDES = [
+      { idx: 7, label: "주 단위" },
+      { idx: 8, label: "월 단위" },
+      { idx: 9, label: "분기 단위" }
+    ];
+    function renderDeadlineBanner() {
+      const leftEl = document.getElementById("deadlineLeft");
+      const chipsEl = document.getElementById("deadlineChips");
+      if (!leftEl || !chipsEl) return;
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+      const dateStr = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${weekdays[now.getDay()]})`;
+
+      const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+      const monthDiff = Math.round((monthEnd - today) / 86400000);
+      const monthDDay = monthDiff === 0 ? "월말 마감 D-DAY" : `월말 마감 D-${monthDiff}`;
+
+      // 10 분기 단위 기준(9~11월, 12~2월, 3~5월, 6~8월) -> 분기 말월: 2, 5, 8, 11월
+      const qMonths = [2, 5, 8, 11];
+      let qEnd = null;
+      for (const m of qMonths) {
+        const cand = new Date(now.getFullYear(), m, 0);
+        if (cand >= today) {
+          qEnd = cand;
+          break;
+        }
+      }
+      if (!qEnd) qEnd = new Date(now.getFullYear() + 1, 2, 0);
+      const qDiff = Math.round((qEnd - today) / 86400000);
+      const qMonthNum = qEnd.getMonth() + 1;
+      const qDDay = qDiff === 0 ? `분기 마감(${qMonthNum}월) D-DAY` : `분기 마감(${qMonthNum}월) D-${qDiff}`;
+
+      leftEl.innerHTML =
+        `<span class="deadline-date">📅 ${dateStr}</span>` +
+        `<span class="deadline-dday">${monthDDay}</span>` +
+        `<span class="deadline-dday is-quarter">${qDDay}</span>`;
+
+      const activeFilter = document.body.getAttribute("data-filter") || "all";
+      chipsEl.innerHTML = DEADLINE_SLIDES.map(({ idx, label }) => {
+        const slide = slides[idx];
+        if (!slide) return "";
+        const items = Array.from(slide.querySelectorAll(".check-item")).filter((el) => {
+          const s = el.dataset.scope;
+          return activeFilter === "all" || s === "common" || s === activeFilter;
+        });
+        const remain = items.filter((el) => {
+          const cb = el.querySelector('input[type="checkbox"]');
+          return !cb || !cb.checked;
+        }).length;
+        return `<button type="button" class="deadline-chip ${remain === 0 ? "is-done" : ""}" data-go-slide="${idx}">${label} <strong>${remain}</strong>개 남음</button>`;
+      }).join("");
+
+      chipsEl.querySelectorAll("[data-go-slide]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          goTo(Number(btn.dataset.goSlide));
+        });
+      });
+    }
+    const deadlineBanner = document.getElementById("deadlineBanner");
+    const deadlineToggleBtn = document.getElementById("deadlineToggleBtn");
+    if (deadlineBanner && deadlineToggleBtn) {
+      deadlineToggleBtn.addEventListener("click", () => {
+        const collapsed = deadlineBanner.classList.toggle("collapsed");
+        deadlineToggleBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        deadlineToggleBtn.textContent = collapsed ? "펼치기" : "접기";
+      });
     }
 
     function setScopeFilter(filter) {
@@ -2736,8 +2963,137 @@
       btn.addEventListener("click", () => setScopeFilter(btn.dataset.filter));
     });
 
-    // Persistent checklist
+    // Persistent checklist & per-item congregation memos
     const STORAGE_KEY = "accounts_servant_manual_checks_v1";
+    const MEMOS_KEY = "accounts_servant_item_memos_v1";
+    function loadMemos() {
+      const raw = safeJsonParse(safeGet(MEMOS_KEY), {});
+      return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    }
+    function saveMemos(memos) {
+      safeSet(MEMOS_KEY, JSON.stringify(memos || {}));
+    }
+    function refreshAllMemoUI() {
+      const memos = loadMemos();
+      document.querySelectorAll(".check-item[data-memo-key]").forEach((row) => {
+        const key = row.dataset.memoKey;
+        const text = (memos[key] || "").trim();
+        const btn = row.querySelector(".memo-btn");
+        const preview = row.querySelector(".memo-preview");
+        if (btn) {
+          btn.classList.toggle("has-memo", Boolean(text));
+          btn.setAttribute("title", text ? "우리 회중 메모 수정" : "우리 회중 메모 추가");
+        }
+        if (preview) {
+          if (text) {
+            preview.textContent = `📝 ${text}`;
+            preview.style.display = "block";
+          } else {
+            preview.textContent = "";
+            preview.style.display = "none";
+          }
+        }
+      });
+    }
+    function initItemMemos() {
+      document.querySelectorAll(".check-item").forEach((row) => {
+        const cb = row.querySelector('input[type="checkbox"]');
+        if (!cb) return;
+        const key = cb.dataset.key;
+        if (!key || !/^(d|w|m|q|y|h)\d+$/.test(key)) return;
+        row.dataset.memoKey = key;
+        const body = row.querySelector(".check-body");
+        if (!body) return;
+        const top = body.querySelector(".check-top");
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "memo-btn";
+        btn.setAttribute("aria-label", "우리 회중 메모");
+        btn.innerHTML = '📝<span class="memo-dot" aria-hidden="true"></span>';
+        if (top) {
+          top.appendChild(btn);
+        } else {
+          body.prepend(btn);
+        }
+
+        const preview = document.createElement("div");
+        preview.className = "memo-preview";
+        preview.style.display = "none";
+
+        const editor = document.createElement("div");
+        editor.className = "memo-editor";
+        editor.style.display = "none";
+        editor.innerHTML =
+          '<textarea rows="2" placeholder="우리 회중만의 특이사항이나 기한을 메모하세요 (예: 매월 둘째 주 수요일까지 서기 전달)"></textarea>' +
+          '<div class="memo-editor-actions">' +
+          '<button type="button" class="memo-save-btn">저장</button>' +
+          '<button type="button" class="memo-del-btn">삭제</button>' +
+          '<button type="button" class="memo-close-btn">닫기 (Esc)</button>' +
+          "</div>";
+
+        if (top) {
+          top.insertAdjacentElement("afterend", editor);
+          top.insertAdjacentElement("afterend", preview);
+        } else {
+          body.appendChild(preview);
+          body.appendChild(editor);
+        }
+
+        const textarea = editor.querySelector("textarea");
+        const saveBtn = editor.querySelector(".memo-save-btn");
+        const delBtn = editor.querySelector(".memo-del-btn");
+        const closeBtn = editor.querySelector(".memo-close-btn");
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = editor.style.display !== "none";
+          document.querySelectorAll(".memo-editor").forEach((ed) => { ed.style.display = "none"; });
+          if (!isOpen) {
+            const memos = loadMemos();
+            textarea.value = memos[key] || "";
+            editor.style.display = "block";
+            textarea.focus();
+          }
+        });
+        saveBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const memos = loadMemos();
+          const val = textarea.value.trim();
+          if (val) memos[key] = val;
+          else delete memos[key];
+          saveMemos(memos);
+          editor.style.display = "none";
+          refreshAllMemoUI();
+        });
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const memos = loadMemos();
+          delete memos[key];
+          saveMemos(memos);
+          textarea.value = "";
+          editor.style.display = "none";
+          refreshAllMemoUI();
+        });
+        closeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          editor.style.display = "none";
+        });
+        textarea.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            e.stopPropagation();
+            editor.style.display = "none";
+          }
+        });
+      });
+      refreshAllMemoUI();
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".memo-editor").forEach((ed) => { ed.style.display = "none"; });
+      }
+    });
+
     const saved = safeJsonParse(safeGet(STORAGE_KEY), {});
     document.querySelectorAll('.check-item input[type="checkbox"]').forEach((cb) => {
       const key = cb.dataset.key;
@@ -2761,6 +3117,7 @@
       });
       updateSidebarProgress();
     });
+    initItemMemos();
     updateSidebarProgress();
 
     // PDF Form Viewer switcher & Return-to-Origin navigation
@@ -3310,6 +3667,7 @@
       const cfg = readConfigForm();
       cfg.recurringBills = loadBills();
       cfg.customFaqs = loadCustomFaqs();
+      cfg.itemMemos = loadMemos();
       safeSet(CFG_KEY, JSON.stringify(cfg));
       applyConfigToUI(cfg);
       const base = location.origin && location.origin !== "null"
@@ -3330,6 +3688,7 @@
       const cfg = readConfigForm();
       cfg.recurringBills = loadBills();
       cfg.customFaqs = loadCustomFaqs();
+      cfg.itemMemos = loadMemos();
       safeSet(CFG_KEY, JSON.stringify(cfg));
       applyConfigToUI(cfg);
       const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
@@ -3357,6 +3716,10 @@
           if (Array.isArray(cfg.customFaqs)) {
             saveCustomFaqs(cfg.customFaqs);
             renderCustomFaqs();
+          }
+          if (cfg.itemMemos && typeof cfg.itemMemos === "object" && !Array.isArray(cfg.itemMemos)) {
+            saveMemos(cfg.itemMemos);
+            refreshAllMemoUI();
           }
           safeSet(CFG_KEY, JSON.stringify(cfg));
           populateConfigForm(cfg);
@@ -3801,6 +4164,10 @@
           if (Array.isArray(cfg.customFaqs)) {
             saveCustomFaqs(cfg.customFaqs);
             renderCustomFaqs();
+          }
+          if (cfg.itemMemos && typeof cfg.itemMemos === "object" && !Array.isArray(cfg.itemMemos)) {
+            saveMemos(cfg.itemMemos);
+            refreshAllMemoUI();
           }
           safeSet(CFG_KEY, JSON.stringify(cfg));
           populateConfigForm(cfg);
