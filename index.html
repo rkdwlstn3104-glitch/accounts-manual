@@ -2003,7 +2003,7 @@
             <div class="check-item" data-scope="cong">
               <input type="checkbox" data-key="d6" />
               <div class="check-body">
-                <div class="check-top"><span class="tag tag-cong">회중 · 정기 소액</span><span class="check-title">공개강연 연사 교통비 · 정기 소액 비품 지출 처리</span></div>
+                <div class="check-top"><span class="tag tag-cong">회중 · 발생 시 처리</span><span class="check-title">공개강연 연사 교통비 · 정기 소액 비품 당일 지출 및 S-26 기입</span></div>
                 <div class="check-meta"><span class="ref">근거: S-27b 20항 1호·부록 마</span></div>
                 <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>회중 조정자</strong>가 영수증 또는 “지불” 체크 S-24에 사인 → <strong>지불 형제</strong>가 계좌 이체(또는 <strong>회계의 종</strong>이 수거 헌금 S-24 기록 후 확증을 받아 현금 변상, 선지급 금지) → <strong>회중 회계의 종</strong>이 S-26에 <code>비</code> 기록.</div></details>
               </div>
@@ -2047,20 +2047,12 @@
                 <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>회중 회계의 종</strong>이 입금 당일 JW Hub <code>월간 내역<span class="crumb-sep">›</span>입출 내역 추가<span class="crumb-sep">›</span>입금한 헌금</code>(<code>단계: 첨부 파일</code>에 예금 전표 업로드) 및 S-26 같은 줄의 <code>현금/지출</code>·<code>주 계좌/수입</code> 금액을 동일하게 적고(다음 달에 입금한 경우 <strong>헌금을 수거한 달의 말일</strong> 입력), 예금 전표는 회중 월별 회계철에 순서대로 보관합니다.</div></details>
               </div>
             </div>
-            <div class="check-item" data-scope="khoc">
-              <input type="checkbox" data-key="w3" />
-              <div class="check-body">
-                <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">보유 중인 현금 안전 보호 (월 1회 이상 입금 준비)</span></div>
-                <div class="check-meta"><span class="ref">근거: S-42b 14항</span></div>
-                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>연락 담당 회중 회계의 종</strong>은 운영위 현금을 주 단위로 입금할 의무는 없으나, 운영위 주 계좌 입금 전까지 안전하게 보호해야 합니다(개인 용도 사용 절대 금지).</div></details>
-              </div>
-            </div>
             <div class="check-item" data-scope="common">
               <input type="checkbox" data-key="w4" />
               <div class="check-body">
-                <div class="check-top"><span class="tag tag-common">공통 · 주간 정기 지출</span><span class="check-title">이번 주 공개강연 연사 교통비 · 정기 소액 지출 정산 점검</span></div>
+                <div class="check-top"><span class="tag tag-common">공통 · 주간 일괄 점검</span><span class="check-title">주간 입금 전 연사 교통비 · 소액 지출 사인·변상·S-26 누락 점검</span></div>
                 <div class="check-meta"><span class="ref">근거: S-27b 20항 1호·29항</span></div>
-                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 주간 입금 시 이번 주 발생한 연사 교통비·소액 지출의 조정자 사인(S-24/영수증)·변상·S-26 기입 누락 여부를 한 번에 점검합니다.</div></details>
+                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 주간 입금 전 이번 주에 발생한 지출 건의 조정자 사인(S-24/영수증)·변상 완료·S-26 기입 누락 여부를 일괄 점검합니다.</div></details>
               </div>
             </div>
           </div>
@@ -2087,7 +2079,15 @@
               <div class="check-body">
                 <div class="check-top"><span class="tag tag-common">공통 · 월 정기 지출</span><span class="check-title">월 정기 관리비·공과금(자동이체 포함) 조정자 사인·지불 → 현금/잔고 == 0 확인</span></div>
                 <div class="check-meta"><span class="ref">근거: 20·37항 / 15·26항</span></div>
-                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc">① <strong>회계의 종</strong>이 청구서 수령 확인 → <strong>조정자(회중/운영위)</strong>가 매월 간단히 사인(자동이체 포함) → ② <strong>지불 권한 형제</strong>가 실행(또는 자동 출금) → <strong>회계의 종</strong>이 S-26에 <code>비</code> 기록(실제 출금 월 보관). <strong>연락 담당 회중 회계의 종</strong>은 운영위 현금을 월 1회 이상 입금 완료.</div></details>
+                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc">① <strong>회계의 종</strong>이 청구서 수령 확인 → <strong>조정자(회중/운영위)</strong>가 매월 간단히 사인(자동이체 포함) → ② <strong>지불 권한 형제</strong>가 실행(또는 자동 출금) → <strong>회계의 종</strong>이 S-26에 <code>비</code> 기록(실제 출금 월 보관).</div></details>
+              </div>
+            </div>
+            <div class="check-item" data-scope="khoc">
+              <input type="checkbox" data-key="w3" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">운영위 보유 현금 안전 보호 및 월 1회 이상 주 계좌 입금 완료</span></div>
+                <div class="check-meta"><span class="ref">근거: S-42b 14항</span></div>
+                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>연락 담당 회중 회계의 종</strong>은 운영위 현금을 주 단위로 입금할 의무는 없으나 입금 전까지 안전하게 보호(개인 용도 사용 절대 금지)하고, 최소 <strong>월 1회 이상</strong> 운영위 주 계좌에 입금합니다.</div></details>
               </div>
             </div>
             <div class="check-item" data-scope="cong">
@@ -2109,9 +2109,9 @@
             <div class="check-item" data-scope="cong">
               <input type="checkbox" data-key="m3" />
               <div class="check-body">
-                <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">송금 진행 후 S-30 생성·월 마감 → 서기 전달 및 낭독 (매월 6일 전)</span></div>
+                <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">지부 온라인 송금(0원 포함) 완료 → TO-62 인쇄 및 지부 확인서 대조</span><span class="cfg-inline" data-cfg="monthlyAmounts"></span></div>
                 <div class="check-meta"><span class="ref">근거: S-27b 40~45항 · JW Hub</span></div>
-                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>회중 회계의 종</strong>이 <code>지부로 보내는 헌금</code>에 사전 등록된 결의액 확인 → <code>월 마감 준비</code>에서 지부 송금액(초과 기금 포함, 운영위는 입력 금지) 입력·송금 완료 → <code>향후 대규모 지출 입력</code> 확인 후 <code>보고서 생성 및 마감</code>으로 S-30 생성(<code>보고서 인쇄</code>로 S-26·S-30·TO-62 출력 가능) → <strong>회중 서기</strong> 전달 → <strong>회중 조정자</strong>가 새 달 <strong>두 번째 평일 집회</strong>에서 낭독 마련. <span class="note">(마감 후 수정 시 <code>월 내역 다시 열기</code> 후 반드시 재마감)</span></div></details>
+                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>회중 회계의 종</strong>이 <code>지부로 보내는 헌금</code>에 등록된 결의액·송금 초안을 <code>승인 대기</code>(월말 5일 전부터, 0원도 진행) → <strong>회중 서기·지불 형제</strong> 온라인 승인(초안 작성자 불가) → <strong>회중 회계의 종</strong>이 <code>송금하기</code>·TO-62 인쇄·S-26 마지막 줄 기입(익월 6일 전) 및 서기에게 받은 지부 확인서와 대조.</div></details>
               </div>
             </div>
             <div class="check-item" data-scope="khoc">
@@ -2125,23 +2125,31 @@
             <div class="check-item" data-scope="cong">
               <input type="checkbox" data-key="m5" />
               <div class="check-body">
-                <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">월 1회 온라인 송금 완료 후 TO-62 인쇄 및 지부 확인서 대조</span><span class="cfg-inline" data-cfg="monthlyAmounts"></span></div>
+                <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">월 마감 준비 · S-30 생성(매월 6일 전) → 서기 전달 및 집회 낭독</span></div>
                 <div class="check-meta"><span class="ref">근거: 26~28·46~48항 · JW Hub</span></div>
-                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>회중 회계의 종</strong>이 송금 초안 <code>승인 대기</code>(월말 5일 전부터, 0원도 진행) → <strong>회중 서기·지불 형제</strong> 온라인 승인(초안 작성자 불가) → <strong>회중 회계의 종</strong>이 <code>송금하기</code>·TO-62 인쇄·S-26 마지막 줄 기입(익월 6일 전) 및 서기에게 받은 지부 확인서와 대조.</div></details>
+                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>회중 회계의 종</strong>이 <code>월 마감 준비</code>에서 지부 송금액(초과 기금 포함, 운영위는 입력 금지)·<code>향후 대규모 지출 입력</code> 확인 후 <code>보고서 생성 및 마감</code>으로 S-30 생성(<code>보고서 인쇄</code>로 S-26·S-30·TO-62 출력 가능) → <strong>회중 서기</strong> 전달 → <strong>회중 조정자</strong>가 새 달 <strong>두 번째 평일 집회</strong>에서 낭독 마련. <span class="note">(마감 후 수정 시 <code>월 내역 다시 열기</code> 후 반드시 재마감)</span></div></details>
               </div>
             </div>
             <div class="check-item" data-scope="khoc">
               <input type="checkbox" data-key="m6" />
               <div class="check-body">
-                <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">목표 잔고 몇 달간 초과 시 연락 담당 회중 계좌로 초과 기금 이체</span><span class="cfg-inline" data-cfg="targetBalance"></span><span class="cfg-inline" data-cfg="excessPolicy"></span></div>
+                <div class="check-top"><span class="tag tag-khoc">운영위</span><span class="check-title">목표 잔고 초과 여부 확인 (몇 달간 초과 시 연락 담당 회중 계좌로 이체)</span><span class="cfg-inline" data-cfg="targetBalance"></span><span class="cfg-inline" data-cfg="excessPolicy"></span></div>
                 <div class="check-meta"><span class="ref">근거: S-42b 11·15항</span></div>
-                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>운영위 지불 권한 형제</strong>가 초과 기금을 <strong>연락 담당 회중 계좌</strong>로 이체하면, <strong>연락 담당 회중</strong>이 지부 사무실로 송금합니다. (2026.09.14~ 내역 설명: “초과된 기금 이체” / 지부 이체분 “왕국회관 운영 위원회 초과 기금”) <span class="note">(운영위 기금이 주기적으로 초과·부족 시 회중별 월 부담금 감액/증액 제안 가능, 조정 기록은 <code>승인 서류철</code> 보관. 회중은 목표 잔고 부족 시 세계적인 활동 월 결의 헌금 감액·중단 가능)</span></div></details>
+                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc">초과가 없으면 확인만 하고 넘어갑니다. 몇 달간 초과 시 <strong>운영위 지불 권한 형제</strong>가 초과 기금을 <strong>연락 담당 회중 계좌</strong>로 이체하고, <strong>연락 담당 회중</strong>이 지부 사무실로 송금합니다. (2026.09.14~ 내역 설명: “초과된 기금 이체” / 지부 이체분 “왕국회관 운영 위원회 초과 기금”) <span class="note">(주기적 초과·부족 시 회중별 월 부담금 감액/증액 제안 가능, 조정 기록은 <code>승인 서류철</code> 보관)</span></div></details>
+              </div>
+            </div>
+            <div class="check-item" data-scope="cong">
+              <input type="checkbox" data-key="m10" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-cong">회중</span><span class="check-title">목표 잔고 미달·기금 부족 여부 확인 (부족 시 월 결의 헌금 감액·중단 검토)</span></div>
+                <div class="check-meta"><span class="ref">근거: S-27b 25항</span></div>
+                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc">기금이 충분하면 확인만 하고 넘어갑니다. 특정 달 기금이 부족해 결의 헌금 전액을 보내기 어려우면 추가 헌금 요청 없이 <strong>가능한 범위로 감액·중단</strong>하고, 향후 몇 달간 여유가 생길 때 보충 여부를 검토합니다.</div></details>
               </div>
             </div>
             <div class="check-item" data-scope="common">
               <input type="checkbox" data-key="m7" />
               <div class="check-body">
-                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">최근 서류철 월별 회계철 편철 및 새 달 S-26 준비(이월된 금액 기입)</span></div>
+                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">최근 서류철 월별 회계철(TO-62·지부 확인서 포함) 편철 및 새 달 S-26 준비</span></div>
                 <div class="check-meta"><span class="ref">근거: 32·50항 / 21·35항</span></div>
                 <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 각 최근 서류철에 당월 자료를 편철하고, 새 달 S-26 2면 요약 네모에만 전월 잔고를 이월합니다(1면 수입·지출 칸 이월 금지).</div></details>
               </div>
@@ -2211,6 +2219,14 @@
                 <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc">완료된 S-45b를 분기 마지막 달 운영위 회계철에 보관하고, <strong>운영위 조정자</strong>가 사본을 <strong>3개 회중 장로들에게</strong> 배포합니다. <strong>연락 담당 회중 회계의 종</strong>이 이전 기록을 운영위 보관용 서류철로 옮깁니다.</div></details>
               </div>
             </div>
+            <div class="check-item" data-scope="common">
+              <input type="checkbox" data-key="q6" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">검사 완료 후 S-25b / S-45b 의견란 검토 및 지적 사항 후속 조치</span></div>
+                <div class="check-meta"><span class="ref">근거: S-27b 54~55항 / S-42b 39항</span></div>
+                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc">회계 검사 완료 후 <strong>서기(연락 담당 서기)·장로의 회·회계의 종</strong>이 S-25b / S-45b 의견란의 지적 사항이나 권장 사항을 함께 확인하고 필요한 수정·보완 조치를 완료합니다.</div></details>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -2256,6 +2272,14 @@
                 <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">보관용 서류철 연도별 정리 및 7년 보관 (계좌 개설·합의서 영구 보관)</span></div>
                 <div class="check-meta"><span class="ref">근거: 3·52항·부록 바 / 3·37항·부록 다</span></div>
                 <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 최근 서류철에서 넘어온 기록을 연도별 회계철로 분류해 인쇄물 또는 전자 파일 형태로 7년간 보관하고, 계좌 개설 서류·합의서 사본 등은 별도 영구 보관합니다.</div></details>
+              </div>
+            </div>
+            <div class="check-item" data-scope="common">
+              <input type="checkbox" data-key="y5" />
+              <div class="check-body">
+                <div class="check-top"><span class="tag tag-common">공통</span><span class="check-title">조정자 1회 승인 한도 검토 및 승인 서류철(지불 명단·자동이체 동의서) 최신화 점검</span></div>
+                <div class="check-meta"><span class="ref">근거: S-27b 18·20항 / S-42b 15~17항</span></div>
+                <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc">매년 7월 또는 합의서·목표 잔고 개정 시 <strong>조정자 1회 승인 한도</strong>의 적정성을 검토하고, <code>승인 서류철</code> 내 지불 권한 형제 명단(2~5명)·자동이체 위임 동의서(<code>TO-60</code>/CMS)·입금 주기 승인서·합의서 사본이 모두 최신본인지 점검합니다(구버전은 보관용 서류철로 이관).</div></details>
               </div>
             </div>
           </div>
