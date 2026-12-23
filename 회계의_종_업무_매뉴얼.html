@@ -1227,6 +1227,190 @@
       font-weight: 700;
     }
 
+    /* Monthly Archive & Close-Month UI */
+    .archive-slide-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+    }
+    .archive-slide-actions .archive-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .archive-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .archive-primary-btn {
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--cong);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .archive-primary-btn:hover { background: var(--cong); color: #0f172a; }
+    .archive-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .archive-filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .archive-tab-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .archive-tab-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .archive-year-select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .archive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #475569 #0f172a;
+    }
+    .archive-list::-webkit-scrollbar { width: 8px; }
+    .archive-list::-webkit-scrollbar-track { background: #0f172a; border-radius: 999px; }
+    .archive-list::-webkit-scrollbar-thumb { background: #475569; border-radius: 999px; }
+    .archive-list::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    .archive-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .archive-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .archive-card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .archive-ym {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .archive-progress-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--cong);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .archive-progress-pill.is-partial {
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+    .archive-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .archive-del-btn {
+      background: transparent;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fca5a5;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .archive-del-btn:hover { background: rgba(248, 113, 113, 0.18); }
+    .archive-card-note {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .archive-empty {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+    .archive-status-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #d1fae5;
+    }
+    .archive-status-box.is-warn {
+      background: rgba(251, 191, 36, 0.1);
+      border-color: rgba(251, 191, 36, 0.38);
+      color: #fde68a;
+    }
+    .archive-opt-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+    }
+    .archive-opt-check input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+
     /* Print-Only Handover Summary Sheet */
     #printSheet { display: none; }
     @media print {
@@ -1266,6 +1450,7 @@
       <button class="back-origin-btn" id="backFlowBtn" style="display:none; padding:5px 10px; font-size:12px;" type="button">↩ 흐름도로</button>
       <button class="reset-btn" id="globalSearchBtn" type="button" title="전체 슬라이드 검색 (Ctrl+K)">🔍 검색</button>
       <button class="reset-btn" id="openCalcBtn" type="button" title="목표 잔고 · 월말 검산 계산기">🧮 계산기</button>
+      <button class="reset-btn" id="openArchiveBtn" type="button" title="월별 마감 기록(완료 아카이브)">🗂️ 마감 기록</button>
       <button class="reset-btn" id="printHandoverBtn" type="button" title="A4 인수인계 요약서 인쇄/PDF">🖨️ 인쇄</button>
       <button class="config-btn" id="openConfigBtn" type="button">⚙️ 회중·담당자 설정</button>
       <span id="slideCounter">1 / 10</span>
@@ -1890,7 +2075,11 @@
               <div class="slide-kicker">09 · 주기별 체크리스트</div>
               <h2 class="slide-title">📅 월 단위 (월말 마감 ~ 익월 6일)</h2>
             </div>
-          <button type="button" class="toggle-all-btn" aria-expanded="false">전체 상세 펼치기</button>
+            <div class="archive-btn-group">
+              <button type="button" class="archive-primary-btn" id="openCloseMonthBtn">✅ 이번 달 마감 완료로 기록</button>
+              <button type="button" class="reset-btn" id="openArchiveBtn2">🗂️ 마감 기록 보기</button>
+              <button type="button" class="toggle-all-btn" aria-expanded="false">전체 상세 펼치기</button>
+            </div>
           </div>
           <div class="checklist">
             <div class="check-item" data-scope="common">
@@ -1956,6 +2145,13 @@
                 <div class="check-meta"><span class="ref">근거: 32·50항 / 21·35항</span></div>
                 <details class="check-details"><summary>상세 절차 · 예외 보기</summary><div class="check-desc"><strong>회계의 종(회중/운영위)</strong>이 각 최근 서류철에 당월 자료를 편철하고, 새 달 S-26 2면 요약 네모에만 전월 잔고를 이월합니다(1면 수입·지출 칸 이월 금지).</div></details>
               </div>
+            </div>
+          </div>
+          <div class="archive-slide-actions">
+            <span class="archive-hint">월말·익월 6일 마감을 마쳤다면 완료 이력을 기록해 두세요. (체크 초기화 후에도 기록 유지)</span>
+            <div class="archive-btn-group">
+              <button type="button" class="archive-primary-btn" id="openCloseMonthBtnBottom">✅ 이번 달 마감 완료로 기록</button>
+              <button type="button" class="reset-btn" id="openArchiveBtnBottom">🗂️ 마감 기록 보기</button>
             </div>
           </div>
         </div>
@@ -2602,6 +2798,66 @@
         <div class="cfg-field"><label for="calc_bankBal">은행 월 내역서 최종 잔액</label><input id="calc_bankBal" type="number" placeholder="예: 2300000" /></div>
       </div>
       <div class="cfg-banner" id="calcReconResult" style="display:flex;"><span>월말 계산 잔액 및 은행 차액이 여기에 표시됩니다.</span></div>
+    </div>
+  </div>
+
+  <div class="info-modal-backdrop" id="closeMonthModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="closeMonthModalTitle">
+    <div class="info-modal cfg-modal">
+      <div class="info-modal-head">
+        <h3 id="closeMonthModalTitle">✅ 이번 달 마감 완료로 기록</h3>
+        <button class="info-modal-close" id="closeMonthModalClose" type="button">닫기 (Esc)</button>
+      </div>
+      <div class="cfg-grid">
+        <div class="cfg-field">
+          <label for="archiveMonthInput">대상 연월 (소급 기록 변경 가능)</label>
+          <input id="archiveMonthInput" type="month" />
+        </div>
+        <div class="cfg-field">
+          <label for="archiveScopeSelect">회계 구분</label>
+          <select id="archiveScopeSelect">
+            <option value="cong">🏛️ 회중 (S-27b)</option>
+            <option value="khoc">🏢 운영위 (S-42b)</option>
+            <option value="all">📋 전체 (회중 + 운영위)</option>
+          </select>
+        </div>
+      </div>
+      <div class="archive-status-box" id="archiveStatusBox"></div>
+      <div class="cfg-field">
+        <label for="archiveNoteInput">한 줄 메모 (선택 입력)</label>
+        <input id="archiveNoteInput" type="text" maxlength="120" placeholder="예: 통장 이자 반영, S-25b 전달 완료" />
+      </div>
+      <label class="archive-opt-check">
+        <input type="checkbox" id="archiveResetChecksOpt" />
+        <span>저장 후 이번 달(월 단위) 체크 항목 초기화 (마감 기록·회중 메모는 유지)</span>
+      </label>
+      <div class="cfg-actions">
+        <button class="cfg-save" id="saveArchiveBtn" type="button">💾 마감 기록 저장</button>
+        <button class="cfg-io" id="viewArchiveFromCloseBtn" type="button">🗂️ 마감 기록 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-modal-backdrop" id="archiveModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="archiveModalTitle">
+    <div class="info-modal cfg-modal">
+      <div class="info-modal-head">
+        <h3 id="archiveModalTitle">🗂️ 월별 마감 기록 (완료 아카이브)</h3>
+        <div class="archive-btn-group">
+          <button class="archive-primary-btn" id="archiveAddNewBtn" type="button">+ 마감 기록하기</button>
+          <button class="reset-btn" id="archivePrintBtn" type="button">🖨️ 목록 인쇄</button>
+          <button class="info-modal-close" id="archiveModalClose" type="button">닫기 (Esc)</button>
+        </div>
+      </div>
+      <div class="archive-filter-bar">
+        <div class="archive-filter-tabs" role="group" aria-label="마감 기록 회계 구분 필터">
+          <button type="button" class="archive-tab-btn active" data-archive-scope="all">전체</button>
+          <button type="button" class="archive-tab-btn" data-archive-scope="cong">🏛️ 회중</button>
+          <button type="button" class="archive-tab-btn" data-archive-scope="khoc">🏢 운영위</button>
+        </div>
+        <select id="archiveYearFilter" class="archive-year-select" aria-label="연도별 필터">
+          <option value="all">전체 연도</option>
+        </select>
+      </div>
+      <div class="archive-list" id="archiveList"></div>
     </div>
   </div>
 
@@ -3669,6 +3925,7 @@
       cfg.recurringBills = loadBills();
       cfg.customFaqs = loadCustomFaqs();
       cfg.itemMemos = loadMemos();
+      cfg.monthlyArchive = loadArchive();
       safeSet(CFG_KEY, JSON.stringify(cfg));
       applyConfigToUI(cfg);
       const base = location.origin && location.origin !== "null"
@@ -3690,6 +3947,7 @@
       cfg.recurringBills = loadBills();
       cfg.customFaqs = loadCustomFaqs();
       cfg.itemMemos = loadMemos();
+      cfg.monthlyArchive = loadArchive();
       safeSet(CFG_KEY, JSON.stringify(cfg));
       applyConfigToUI(cfg);
       const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
@@ -3721,6 +3979,10 @@
           if (cfg.itemMemos && typeof cfg.itemMemos === "object" && !Array.isArray(cfg.itemMemos)) {
             saveMemos(cfg.itemMemos);
             refreshAllMemoUI();
+          }
+          if (Array.isArray(cfg.monthlyArchive)) {
+            saveArchive(cfg.monthlyArchive);
+            if (typeof renderArchiveList === "function") renderArchiveList();
           }
           safeSet(CFG_KEY, JSON.stringify(cfg));
           populateConfigForm(cfg);
@@ -4094,8 +4356,231 @@
         calcModalBackdrop.classList.remove("open");
         preAuditModalBackdrop.classList.remove("open");
         searchModalBackdrop.classList.remove("open");
+        if (typeof closeMonthModalBackdrop !== "undefined") closeMonthModalBackdrop.classList.remove("open");
+        if (typeof archiveModalBackdrop !== "undefined") archiveModalBackdrop.classList.remove("open");
         closeMobileMenu();
       }
+    });
+
+    // 4-2. Monthly Closing Archive
+    const ARCHIVE_KEY = "accounts_servant_monthly_archive_v1";
+    const SCOPE_LABELS = { cong: "회중 (S-27b)", khoc: "운영위 (S-42b)", all: "전체" };
+    function loadArchive() {
+      const list = safeJsonParse(safeGet(ARCHIVE_KEY), []);
+      return Array.isArray(list) ? list : [];
+    }
+    function saveArchive(list) {
+      const sorted = (Array.isArray(list) ? list : []).slice().sort((a, b) => {
+        const ymCmp = String(b.yearMonth || "").localeCompare(String(a.yearMonth || ""));
+        if (ymCmp !== 0) return ymCmp;
+        return String(b.recordedAt || "").localeCompare(String(a.recordedAt || ""));
+      });
+      safeSet(ARCHIVE_KEY, JSON.stringify(sorted));
+    }
+    function getMonthlyCountsForScope(scope) {
+      const monthlySlide = slides[8];
+      if (!monthlySlide) return { done: 0, total: 0 };
+      const items = Array.from(monthlySlide.querySelectorAll(".check-item")).filter((el) => {
+        const s = el.dataset.scope;
+        return scope === "all" || s === "common" || s === scope;
+      });
+      const done = items.filter((el) => {
+        const cb = el.querySelector('input[type="checkbox"]');
+        return cb && cb.checked;
+      }).length;
+      return { done, total: items.length };
+    }
+
+    const closeMonthModalBackdrop = document.getElementById("closeMonthModalBackdrop");
+    const archiveModalBackdrop = document.getElementById("archiveModalBackdrop");
+    const archiveMonthInput = document.getElementById("archiveMonthInput");
+    const archiveScopeSelect = document.getElementById("archiveScopeSelect");
+    const archiveStatusBox = document.getElementById("archiveStatusBox");
+    const archiveNoteInput = document.getElementById("archiveNoteInput");
+    const archiveResetChecksOpt = document.getElementById("archiveResetChecksOpt");
+    const archiveListEl = document.getElementById("archiveList");
+    const archiveYearFilter = document.getElementById("archiveYearFilter");
+    let currentArchiveScopeFilter = "all";
+
+    function updateCloseMonthStatus() {
+      const scope = archiveScopeSelect.value || "all";
+      const { done, total } = getMonthlyCountsForScope(scope);
+      const label = SCOPE_LABELS[scope] || "전체";
+      if (done === total && total > 0) {
+        archiveStatusBox.className = "archive-status-box";
+        archiveStatusBox.innerHTML = `✅ <strong>${label}</strong> 월 단위 체크리스트 <strong>${done} / ${total} 완료</strong> 상태입니다.`;
+      } else {
+        archiveStatusBox.className = "archive-status-box is-warn";
+        archiveStatusBox.innerHTML = `⚠️ <strong>${label}</strong> 월 단위 체크리스트 현재 <strong>${done} / ${total} 완료</strong> (미완료 ${total - done}건) — 미완료 항목이 있어도 마감 기록을 저장할 수 있습니다.`;
+      }
+    }
+
+    function openCloseMonthModal() {
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      archiveMonthInput.value = ym;
+      const activeFilter = document.body.getAttribute("data-filter") || "all";
+      archiveScopeSelect.value = ["cong", "khoc", "all"].includes(activeFilter) ? activeFilter : "all";
+      archiveNoteInput.value = "";
+      archiveResetChecksOpt.checked = false;
+      updateCloseMonthStatus();
+      closeMonthModalBackdrop.classList.add("open");
+    }
+
+    function renderArchiveList() {
+      if (!archiveListEl) return;
+      const allRecords = loadArchive();
+      const years = Array.from(new Set(allRecords.map((r) => String(r.yearMonth || "").slice(0, 4)).filter(Boolean))).sort((a, b) => b.localeCompare(a));
+      const prevYear = archiveYearFilter.value || "all";
+      archiveYearFilter.innerHTML = '<option value="all">전체 연도</option>' + years.map((y) => `<option value="${y}">${y}년</option>`).join("");
+      archiveYearFilter.value = years.includes(prevYear) ? prevYear : "all";
+
+      const selectedYear = archiveYearFilter.value;
+      const filtered = allRecords.filter((r) => {
+        const matchScope = currentArchiveScopeFilter === "all" || r.scope === currentArchiveScopeFilter;
+        const matchYear = selectedYear === "all" || String(r.yearMonth || "").startsWith(selectedYear);
+        return matchScope && matchYear;
+      });
+
+      if (!filtered.length) {
+        archiveListEl.innerHTML = '<div class="archive-empty">저장된 월별 마감 기록이 없습니다.<br/><code>09 월 단위</code> 화면에서 <strong>✅ 이번 달 마감 완료로 기록</strong>을 눌러 첫 이력을 남겨 보세요.</div>';
+        return;
+      }
+
+      archiveListEl.innerHTML = filtered.map((r) => {
+        const tagClass = r.scope === "cong" ? "tag-cong" : r.scope === "khoc" ? "tag-khoc" : "tag-common";
+        const scopeLabel = SCOPE_LABELS[r.scope] || "전체";
+        const isFull = r.totalCount > 0 && r.doneCount >= r.totalCount;
+        const dt = r.recordedAt ? new Date(r.recordedAt) : null;
+        const dtStr = dt && !isNaN(dt.getTime())
+          ? `${dt.getFullYear()}.${String(dt.getMonth() + 1).padStart(2, "0")}.${String(dt.getDate()).padStart(2, "0")} ${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}`
+          : "";
+        return `
+          <div class="archive-card">
+            <div class="archive-card-top">
+              <div class="archive-card-badges">
+                <span class="archive-ym">📅 ${escapeHtml(r.yearMonth)}</span>
+                <span class="tag ${tagClass}">${escapeHtml(scopeLabel)}</span>
+                <span class="archive-progress-pill ${isFull ? "" : "is-partial"}">${r.doneCount} / ${r.totalCount} 완료</span>
+              </div>
+              <div class="archive-card-meta">
+                <span>기록: ${escapeHtml(dtStr)}</span>
+                <button type="button" class="archive-del-btn" data-archive-del="${escapeHtml(r.id)}">삭제</button>
+              </div>
+            </div>
+            ${r.note ? `<div class="archive-card-note">📝 ${escapeHtml(r.note)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      archiveListEl.querySelectorAll("[data-archive-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.archiveDel;
+          const next = loadArchive().filter((item) => item.id !== id);
+          saveArchive(next);
+          renderArchiveList();
+        });
+      });
+    }
+
+    function openArchiveModal() {
+      renderArchiveList();
+      archiveModalBackdrop.classList.add("open");
+    }
+
+    ["openCloseMonthBtn", "openCloseMonthBtnBottom"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", openCloseMonthModal);
+    });
+    ["openArchiveBtn", "openArchiveBtn2", "openArchiveBtnBottom"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", openArchiveModal);
+    });
+    document.getElementById("closeMonthModalClose").addEventListener("click", () => closeMonthModalBackdrop.classList.remove("open"));
+    closeMonthModalBackdrop.addEventListener("click", (e) => { if (e.target === closeMonthModalBackdrop) closeMonthModalBackdrop.classList.remove("open"); });
+    document.getElementById("archiveModalClose").addEventListener("click", () => archiveModalBackdrop.classList.remove("open"));
+    archiveModalBackdrop.addEventListener("click", (e) => { if (e.target === archiveModalBackdrop) archiveModalBackdrop.classList.remove("open"); });
+    archiveScopeSelect.addEventListener("change", updateCloseMonthStatus);
+    document.getElementById("viewArchiveFromCloseBtn").addEventListener("click", () => {
+      closeMonthModalBackdrop.classList.remove("open");
+      openArchiveModal();
+    });
+    document.getElementById("archiveAddNewBtn").addEventListener("click", () => {
+      archiveModalBackdrop.classList.remove("open");
+      openCloseMonthModal();
+    });
+    document.querySelectorAll("[data-archive-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentArchiveScopeFilter = btn.dataset.archiveScope;
+        document.querySelectorAll("[data-archive-scope]").forEach((b) => b.classList.toggle("active", b.dataset.archiveScope === currentArchiveScopeFilter));
+        renderArchiveList();
+      });
+    });
+    archiveYearFilter.addEventListener("change", renderArchiveList);
+
+    document.getElementById("saveArchiveBtn").addEventListener("click", () => {
+      const yearMonth = (archiveMonthInput.value || "").trim();
+      if (!yearMonth) {
+        alert("대상 연월을 선택해 주세요.");
+        return;
+      }
+      const scope = archiveScopeSelect.value || "all";
+      const id = `${yearMonth}__${scope}`;
+      const list = loadArchive();
+      const existingIdx = list.findIndex((r) => r.id === id);
+      if (existingIdx !== -1) {
+        const ok = confirm(`${yearMonth} (${SCOPE_LABELS[scope] || scope}) 마감 기록이 이미 있습니다. 덮어쓸까요?`);
+        if (!ok) return;
+      }
+      const { done, total } = getMonthlyCountsForScope(scope);
+      const record = {
+        id,
+        yearMonth,
+        scope,
+        doneCount: done,
+        totalCount: total,
+        note: (archiveNoteInput.value || "").trim(),
+        recordedAt: new Date().toISOString()
+      };
+      if (existingIdx !== -1) list[existingIdx] = record;
+      else list.push(record);
+      saveArchive(list);
+
+      if (archiveResetChecksOpt.checked) {
+        const monthlySlide = slides[8];
+        if (monthlySlide) {
+          monthlySlide.querySelectorAll('.check-item input[type="checkbox"]').forEach((cb) => {
+            cb.checked = false;
+            saved[cb.dataset.key] = false;
+            cb.closest(".check-item").classList.remove("checked");
+          });
+          safeSet(STORAGE_KEY, JSON.stringify(saved));
+          updateSidebarProgress();
+        }
+      }
+      closeMonthModalBackdrop.classList.remove("open");
+      openArchiveModal();
+    });
+
+    document.getElementById("archivePrintBtn").addEventListener("click", () => {
+      const cfg = loadConfig();
+      const records = loadArchive();
+      const sheet = document.getElementById("printSheet");
+      sheet.innerHTML = `
+        <h1>월별 회계 마감 기록 (${escapeHtml(cfg.congName || "우리 회중")})</h1>
+        <p style="font-size:12px; color:#475569; margin-bottom:10px;">출력일: ${new Date().toISOString().slice(0, 10)} &nbsp;|&nbsp; 총 ${records.length}건</p>
+        <table>
+          <thead><tr><th style="width:14%">대상 연월</th><th style="width:18%">회계 구분</th><th style="width:16%">완료 현황</th><th style="width:20%">기록 일시</th><th>한 줄 메모</th></tr></thead>
+          <tbody>
+            ${records.length ? records.map((r) => {
+              const dt = r.recordedAt ? new Date(r.recordedAt) : null;
+              const dtStr = dt && !isNaN(dt.getTime()) ? dt.toLocaleString("ko-KR") : "-";
+              return `<tr><td>${escapeHtml(r.yearMonth)}</td><td>${escapeHtml(SCOPE_LABELS[r.scope] || r.scope)}</td><td>${r.doneCount} / ${r.totalCount} 완료</td><td>${escapeHtml(dtStr)}</td><td>${escapeHtml(r.note || "-")}</td></tr>`;
+            }).join("") : '<tr><td colspan="5">저장된 월별 마감 기록이 없습니다.</td></tr>'}
+          </tbody>
+        </table>
+      `;
+      window.print();
     });
 
     // 5. Print-Ready A4 Handover Sheet
@@ -4146,6 +4631,13 @@
           <div class="sign-box"><strong>인수자 (신임 회계의 종)</strong><br/><br/>성명/서명: _______________</div>
           <div class="sign-box"><strong>감독자 (서기)</strong><br/><br/>성명/서명: _______________</div>
         </div>
+        <h2>4. 월별 마감 기록 (최근 이력)</h2>
+        <table>
+          <thead><tr><th>대상 연월</th><th>회계 구분</th><th>완료 현황</th><th>메모</th></tr></thead>
+          <tbody>
+            ${loadArchive().slice(0, 6).map((r) => `<tr><td>${escapeHtml(r.yearMonth)}</td><td>${escapeHtml(SCOPE_LABELS[r.scope] || r.scope)}</td><td>${r.doneCount} / ${r.totalCount}</td><td>${escapeHtml(r.note || "-")}</td></tr>`).join("") || '<tr><td colspan="4">기록된 마감 이력 없음</td></tr>'}
+          </tbody>
+        </table>
       `;
       window.print();
     }
@@ -4169,6 +4661,10 @@
           if (cfg.itemMemos && typeof cfg.itemMemos === "object" && !Array.isArray(cfg.itemMemos)) {
             saveMemos(cfg.itemMemos);
             refreshAllMemoUI();
+          }
+          if (Array.isArray(cfg.monthlyArchive)) {
+            saveArchive(cfg.monthlyArchive);
+            if (typeof renderArchiveList === "function") renderArchiveList();
           }
           safeSet(CFG_KEY, JSON.stringify(cfg));
           populateConfigForm(cfg);
