@@ -1912,18 +1912,38 @@
               <li><strong>보관 및 월별 처리</strong>: 원본은 은행·업체에 제출하고 <strong>사본 1부는 <code>승인 서류철</code>에 보관</strong>합니다. 자동이체 실행 후에도 <strong>공과금·관리비는 매월 청구서에 조정자 사인 필수</strong>, 회중→운영위 정해진 월 부담금은 매번 사인 불필요.</li>
               <li><strong>우리 회중·운영위 현재 자동이체(CMS) 항목</strong>: ① <strong>지부 사무실 송금 (<code>TO-62</code>, CMS)</strong>, ② <strong>회중 → 운영위 월 부담금</strong> (중동서부 445,000원 · 중동남부 534,000원 · 부천중국어 509,000원), ③ <strong>인터넷·전화 등 통신비</strong>.</li>
             </ul>
-            <div class="table-wrap" style="margin-top:10px;">
-              <table class="data-table">
-                <thead>
-                  <tr><th>자동이체(CMS) 항목</th><th>구분</th><th>조정자 사인 필요 여부</th><th>월간 필수 점검 포인트 (잔고 · <code>S-26</code> 대조)</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>지부 사무실 송금 (<code>TO-62</code>, CMS)</strong></td><td>회중</td><td>송금 초안 승인 *(서기/지불 형제)*</td><td>익월 6일 전 송금 승인 후 출금일 통장 잔고 부족 여부 및 지부 확인서 1원 단위 대조</td></tr>
-                  <tr><td><strong>회중 → 운영위 월 부담금</strong></td><td>회중/운영위</td><td><strong>매번 사인 불필요</strong> *(합의서 기준)*</td><td>회중 <code>S-26</code> 지출(<code>비</code>) ↔ 운영위 <code>S-26</code> 수입(<code>헌전</code>) 양쪽 기입 및 금액 일치 확인</td></tr>
-                  <tr><td><strong>인터넷 · 전화 등 통신비</strong></td><td>회중/운영위</td><td><strong>매월 청구서 사인 필수</strong></td><td>출금일 전 잔고 확인, 청구서 원본에 조정자 약식 서명 후 최근 서류철 보관 및 <code>S-26</code>(<code>비</code>) 기입</td></tr>
-                </tbody>
-              </table>
+            <h4 style="margin:12px 0 6px; font-size:13.5px; color:var(--heading);">🔁 자동이체(CMS) 월간 확인 관리표 <span class="tag tag-common">잔고 · 사인 · S-26 대조</span> <span class="note">(설정 백업 시 함께 저장됩니다)</span></h4>
+            <div class="cfg-grid" style="grid-template-columns: 95px 1.2fr 88px 105px 1.2fr auto; align-items: end;">
+              <div class="cfg-field">
+                <label for="cmsScope">구분</label>
+                <select id="cmsScope">
+                  <option value="운영위">운영위</option>
+                  <option value="회중">회중</option>
+                </select>
+              </div>
+              <div class="cfg-field"><label for="cmsName">자동이체 항목명</label><input id="cmsName" placeholder="예: 인터넷·전화 통신비" /></div>
+              <div class="cfg-field"><label for="cmsDueDay">출금일</label><input id="cmsDueDay" type="number" min="1" max="31" placeholder="20" /></div>
+              <div class="cfg-field"><label for="cmsAmount">예상 금액</label><input id="cmsAmount" placeholder="예: 청구서 금액" /></div>
+              <div class="cfg-field"><label for="cmsMemo">사인 · 확인 메모</label><input id="cmsMemo" placeholder="예: 매월 청구서 사인 필수" /></div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="cfg-save" id="addCmsBtn" type="button" style="height:34px; white-space:nowrap;">+ 추가</button>
+                <button class="reset-btn" id="cancelCmsEditBtn" type="button" style="height:34px; display:none; white-space:nowrap;">취소</button>
+              </div>
             </div>
+            <table id="cmsTable" style="margin-top:4px;">
+              <thead>
+                <tr>
+                  <th style="width:9%">구분</th>
+                  <th style="width:21%">항목명</th>
+                  <th style="width:10%">출금일</th>
+                  <th style="width:11%">예상 금액</th>
+                  <th style="width:19%">사인 · 확인 메모</th>
+                  <th style="width:16%">이번 달 확인</th>
+                  <th style="width:14%">관리</th>
+                </tr>
+              </thead>
+              <tbody id="cmsTbody"></tbody>
+            </table>
           </div>
 
           <div class="card" id="billsCard">
@@ -2707,9 +2727,7 @@
                   <tr><td><strong>회계의 종</strong></td><td>공통</td><td></td><td></td><td>실물 서류철 개인 보관</td></tr>
                   <tr><td><strong>주 계좌 지불 권한 형제 (2~5명)</strong></td><td>공통</td><td></td><td></td><td>이체 실행 · 도장 보관 (체크카드 미사용)</td></tr>
                   <tr><td><strong>헌금 수거 · 계수 형제</strong></td><td>회중</td><td colspan="2">회계의 종 + 장로 혹은 봉사의 종</td><td>매 집회 2인 1조 로테이션</td></tr>
-                </tbody>
-              </table>
-            </div>
+
           </div>
         </div>
       </section>
@@ -3988,6 +4006,7 @@
     document.getElementById("cfgShareLinkBtn").addEventListener("click", async () => {
       const cfg = readConfigForm();
       cfg.recurringBills = loadBills();
+      cfg.cmsItems = loadCmsItems();
       cfg.customFaqs = loadCustomFaqs();
       cfg.itemMemos = loadMemos();
       cfg.monthlyArchive = loadArchive();
@@ -4010,6 +4029,7 @@
     document.getElementById("cfgExportBtn").addEventListener("click", () => {
       const cfg = readConfigForm();
       cfg.recurringBills = loadBills();
+      cfg.cmsItems = loadCmsItems();
       cfg.customFaqs = loadCustomFaqs();
       cfg.itemMemos = loadMemos();
       cfg.monthlyArchive = loadArchive();
@@ -4036,6 +4056,10 @@
           if (Array.isArray(cfg.recurringBills)) {
             saveBills(cfg.recurringBills);
             renderBills();
+          }
+          if (Array.isArray(cfg.cmsItems)) {
+            saveCmsItems(cfg.cmsItems);
+            renderCmsItems();
           }
           if (Array.isArray(cfg.customFaqs)) {
             saveCustomFaqs(cfg.customFaqs);
@@ -4070,139 +4094,165 @@
     const initialCfg = loadConfig();
     applyConfigToUI(Object.keys(initialCfg).length ? initialCfg : DEFAULT_CFG);
 
-    // Non-auto-debit Recurring Bills Tracker (Late-fee prevention)
+    // Non-auto-debit Recurring Bills & CMS Auto-debit Trackers
     const BILLS_KEY = "accounts_servant_bills_v2";
     const DEFAULT_BILLS = [
       { id: "b1", scope: "운영위", name: "건물 관리비 등 비자동이체 지출 (예시)", dueDay: 25, amount: "청구서 금액", memo: "조정자 사인 필수 · 자동이체(TO-62/운영위 부담금/통신비) 제외", paidMonth: "" }
+    ];
+    const CMS_KEY = "accounts_servant_cms_v1";
+    const DEFAULT_CMS = [
+      { id: "c1", scope: "회중", name: "지부 사무실 송금 (TO-62, CMS)", dueDay: 6, amount: "월 결의+헌금", memo: "송금 초안 승인 · 출금일 잔고 및 지부 확인서 대조", paidMonth: "" },
+      { id: "c2", scope: "회중", name: "회중 → 운영위 월 부담금", dueDay: 25, amount: "1,488,000원(3개 회중)", memo: "매번 사인 불필요 · 회중(비)↔운영위(헌전) 대조", paidMonth: "" },
+      { id: "c3", scope: "운영위", name: "인터넷 · 전화 등 통신비", dueDay: 20, amount: "청구서 금액", memo: "매월 청구서 사인 필수 · 출금 전 잔고 확인", paidMonth: "" }
     ];
 
     function getCurrentMonthKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
     }
-    function loadBills() {
-      const raw = safeGet(BILLS_KEY);
-      return raw ? safeJsonParse(raw, DEFAULT_BILLS.slice()) : DEFAULT_BILLS.slice();
-    }
-    function saveBills(list) {
-      safeSet(BILLS_KEY, JSON.stringify(list));
-      if (typeof renderScheduleBanner === "function") renderScheduleBanner();
-    }
-    function renderBills() {
-      const tbody = document.getElementById("billsTbody");
-      if (!tbody) return;
-      const bills = loadBills();
-      const monthKey = getCurrentMonthKey();
-      const todayDay = new Date().getDate();
-      tbody.innerHTML = "";
-      if (bills.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted);">등록된 비자동이체 정기 지출이 없습니다. 위에서 추가하세요.</td></tr>';
-        return;
+
+    function createMonthlyTracker(opt) {
+      let editingId = null;
+      const addBtn = document.getElementById(opt.addBtnId);
+      const cancelBtn = document.getElementById(opt.cancelBtnId);
+
+      function load() {
+        const raw = safeGet(opt.storageKey);
+        return raw ? safeJsonParse(raw, opt.defaults.slice()) : opt.defaults.slice();
       }
-      bills.forEach((b) => {
-        const isPaid = b.paidMonth === monthKey;
-        const diff = b.dueDay - todayDay;
-        let statusHtml = "";
-        if (isPaid) {
-          statusHtml = '<span class="tag tag-cong">✅ 이번 달 완료</span>';
-        } else if (diff < 0) {
-          statusHtml = '<span class="tag" style="background:rgba(248,113,113,0.16); color:var(--danger); border:1px solid rgba(248,113,113,0.4);">🚨 연체 주의</span>';
-        } else if (diff <= 3) {
-          statusHtml = '<span class="tag tag-warn">⚠️ 마감 임박</span>';
-        } else {
-          statusHtml = `<span class="tag tag-common">⏳ D-${diff}</span>`;
+      function save(list) {
+        safeSet(opt.storageKey, JSON.stringify(list));
+        if (typeof renderScheduleBanner === "function") renderScheduleBanner();
+      }
+      function resetForm() {
+        editingId = null;
+        document.getElementById(opt.nameId).value = "";
+        document.getElementById(opt.dueDayId).value = "";
+        document.getElementById(opt.amountId).value = "";
+        document.getElementById(opt.memoId).value = "";
+        addBtn.textContent = "+ 추가";
+        cancelBtn.style.display = "none";
+      }
+      function render() {
+        const tbody = document.getElementById(opt.tbodyId);
+        if (!tbody) return;
+        const items = load();
+        const monthKey = getCurrentMonthKey();
+        const todayDay = new Date().getDate();
+        tbody.innerHTML = "";
+        if (items.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">${opt.emptyText}</td></tr>`;
+          return;
         }
-        const scopeTag = b.scope === "운영위" ? "tag-khoc" : "tag-cong";
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><span class="tag ${scopeTag}">${b.scope}</span></td>
-          <td><strong>${b.name}</strong></td>
-          <td>매월 ${b.dueDay}일</td>
-          <td>${b.amount || "-"}</td>
-          <td>${b.memo || "-"}</td>
-          <td><label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" ${isPaid ? "checked" : ""} data-bill-toggle="${b.id}" /> ${statusHtml}</label></td>
-          <td>
-            <div style="display:inline-flex; gap:4px;">
-              <button type="button" class="reset-btn" data-bill-edit="${b.id}" style="padding:2px 8px; font-size:11px;">수정</button>
-              <button type="button" class="reset-btn" data-bill-del="${b.id}" style="padding:2px 8px; font-size:11px;">삭제</button>
-            </div>
-          </td>
-        `;
-        tbody.appendChild(tr);
+        items.forEach((b) => {
+          const isDone = b.paidMonth === monthKey;
+          const diff = b.dueDay - todayDay;
+          const statusHtml = isDone
+            ? '<span class="tag tag-cong">✅ 이번 달 확인</span>'
+            : opt.formatStatus(diff);
+          const scopeTag = b.scope === "운영위" ? "tag-khoc" : "tag-cong";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><span class="tag ${scopeTag}">${b.scope}</span></td>
+            <td><strong>${escapeHtml(b.name)}</strong></td>
+            <td>매월 ${b.dueDay}일</td>
+            <td>${escapeHtml(b.amount || "-")}</td>
+            <td>${escapeHtml(b.memo || "-")}</td>
+            <td><label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" ${isDone ? "checked" : ""} data-toggle="${b.id}" /> ${statusHtml}</label></td>
+            <td>
+              <div style="display:inline-flex; gap:4px;">
+                <button type="button" class="reset-btn" data-edit="${b.id}" style="padding:2px 8px; font-size:11px;">수정</button>
+                <button type="button" class="reset-btn" data-del="${b.id}" style="padding:2px 8px; font-size:11px;">삭제</button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll("[data-toggle]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const id = cb.dataset.toggle;
+            save(load().map((x) => x.id === id ? { ...x, paidMonth: cb.checked ? monthKey : "" } : x));
+            render();
+          });
+        });
+        tbody.querySelectorAll("[data-edit]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = load().find((x) => x.id === btn.dataset.edit);
+            if (!item) return;
+            editingId = item.id;
+            document.getElementById(opt.scopeId).value = item.scope || "운영위";
+            document.getElementById(opt.nameId).value = item.name || "";
+            document.getElementById(opt.dueDayId).value = item.dueDay || "";
+            document.getElementById(opt.amountId).value = item.amount || "";
+            document.getElementById(opt.memoId).value = item.memo || "";
+            addBtn.textContent = "💾 수정 저장";
+            cancelBtn.style.display = "inline-block";
+            document.getElementById(opt.nameId).focus();
+          });
+        });
+        tbody.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.del;
+            if (editingId === id) resetForm();
+            save(load().filter((x) => x.id !== id));
+            render();
+          });
+        });
+      }
+
+      cancelBtn.addEventListener("click", resetForm);
+      addBtn.addEventListener("click", () => {
+        const scope = document.getElementById(opt.scopeId).value;
+        const name = document.getElementById(opt.nameId).value.trim();
+        const dueDay = parseInt(document.getElementById(opt.dueDayId).value, 10);
+        const amount = document.getElementById(opt.amountId).value.trim();
+        const memo = document.getElementById(opt.memoId).value.trim();
+        if (!name || !dueDay || dueDay < 1 || dueDay > 31) {
+          alert("항목명과 매월 일자(1~31)를 입력해 주세요.");
+          return;
+        }
+        let list = load();
+        if (editingId) {
+          list = list.map((x) => x.id === editingId ? { ...x, scope, name, dueDay, amount, memo } : x);
+        } else {
+          list.push({ id: opt.prefix + Date.now(), scope, name, dueDay, amount, memo, paidMonth: "" });
+        }
+        list.sort((a, b) => a.dueDay - b.dueDay);
+        save(list);
+        resetForm();
+        render();
       });
 
-      tbody.querySelectorAll("[data-bill-toggle]").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const id = cb.dataset.billToggle;
-          const list = loadBills().map((x) => x.id === id ? { ...x, paidMonth: cb.checked ? monthKey : "" } : x);
-          saveBills(list);
-          renderBills();
-        });
-      });
-      tbody.querySelectorAll("[data-bill-edit]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.billEdit;
-          const item = loadBills().find((x) => x.id === id);
-          if (!item) return;
-          editingBillId = id;
-          document.getElementById("billScope").value = item.scope || "운영위";
-          document.getElementById("billName").value = item.name || "";
-          document.getElementById("billDueDay").value = item.dueDay || "";
-          document.getElementById("billAmount").value = item.amount || "";
-          document.getElementById("billMemo").value = item.memo || "";
-          addBillBtn.textContent = "💾 수정 저장";
-          cancelBillEditBtn.style.display = "inline-block";
-          document.getElementById("billName").focus();
-        });
-      });
-      tbody.querySelectorAll("[data-bill-del]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.billDel;
-          if (editingBillId === id) resetBillForm();
-          saveBills(loadBills().filter((x) => x.id !== id));
-          renderBills();
-        });
-      });
+      render();
+      return { load, save, render };
     }
 
-    let editingBillId = null;
-    const addBillBtn = document.getElementById("addBillBtn");
-    const cancelBillEditBtn = document.getElementById("cancelBillEditBtn");
-
-    function resetBillForm() {
-      editingBillId = null;
-      document.getElementById("billName").value = "";
-      document.getElementById("billDueDay").value = "";
-      document.getElementById("billAmount").value = "";
-      document.getElementById("billMemo").value = "";
-      addBillBtn.textContent = "+ 추가";
-      cancelBillEditBtn.style.display = "none";
-    }
-
-    cancelBillEditBtn.addEventListener("click", resetBillForm);
-
-    addBillBtn.addEventListener("click", () => {
-      const scope = document.getElementById("billScope").value;
-      const name = document.getElementById("billName").value.trim();
-      const dueDay = parseInt(document.getElementById("billDueDay").value, 10);
-      const amount = document.getElementById("billAmount").value.trim();
-      const memo = document.getElementById("billMemo").value.trim();
-      if (!name || !dueDay || dueDay < 1 || dueDay > 31) {
-        alert("비용 항목명과 매월 납부일(1~31)을 입력해 주세요.");
-        return;
-      }
-      let list = loadBills();
-      if (editingBillId) {
-        list = list.map((x) => x.id === editingBillId ? { ...x, scope, name, dueDay, amount, memo } : x);
-      } else {
-        list.push({ id: "b_" + Date.now(), scope, name, dueDay, amount, memo, paidMonth: "" });
-      }
-      list.sort((a, b) => a.dueDay - b.dueDay);
-      saveBills(list);
-      resetBillForm();
-      renderBills();
+    const billsTracker = createMonthlyTracker({
+      storageKey: BILLS_KEY, defaults: DEFAULT_BILLS, prefix: "b_",
+      scopeId: "billScope", nameId: "billName", dueDayId: "billDueDay", amountId: "billAmount", memoId: "billMemo",
+      addBtnId: "addBillBtn", cancelBtnId: "cancelBillEditBtn", tbodyId: "billsTbody",
+      emptyText: "등록된 비자동이체 정기 지출이 없습니다. 위에서 추가하세요.",
+      formatStatus: (diff) => diff < 0
+        ? '<span class="tag" style="background:rgba(248,113,113,0.16); color:var(--danger); border:1px solid rgba(248,113,113,0.4);">🚨 연체 주의</span>'
+        : (diff <= 3 ? '<span class="tag tag-warn">⚠️ 마감 임박</span>' : `<span class="tag tag-common">⏳ D-${diff}</span>`)
     });
-    renderBills();
+    const loadBills = billsTracker.load;
+    const saveBills = billsTracker.save;
+    const renderBills = billsTracker.render;
+
+    const cmsTracker = createMonthlyTracker({
+      storageKey: CMS_KEY, defaults: DEFAULT_CMS, prefix: "c_",
+      scopeId: "cmsScope", nameId: "cmsName", dueDayId: "cmsDueDay", amountId: "cmsAmount", memoId: "cmsMemo",
+      addBtnId: "addCmsBtn", cancelBtnId: "cancelCmsEditBtn", tbodyId: "cmsTbody",
+      emptyText: "등록된 자동이체(CMS) 항목이 없습니다. 위에서 추가하세요.",
+      formatStatus: (diff) => diff < 0
+        ? '<span class="tag tag-warn">🔁 사인·S-26 확인</span>'
+        : (diff <= 3 ? '<span class="tag tag-warn">🏦 출금 임박·잔고</span>' : `<span class="tag tag-common">⏳ 출금 D-${diff}</span>`)
+    });
+    const loadCmsItems = cmsTracker.load;
+    const saveCmsItems = cmsTracker.save;
+    const renderCmsItems = cmsTracker.render;
 
     // 1. Dynamic Schedule Banner (Slide 1)
     function renderScheduleBanner() {
@@ -4229,6 +4279,9 @@
       const unpaidBills = loadBills()
         .filter((b) => b.paidMonth !== monthKey)
         .sort((a, b) => a.dueDay - b.dueDay);
+      const pendingCms = loadCmsItems()
+        .filter((c) => c.paidMonth !== monthKey)
+        .sort((a, b) => a.dueDay - b.dueDay);
       let billsHtml = "";
       if (unpaidBills.length > 0) {
         const billRows = unpaidBills.map((b) => {
@@ -4239,23 +4292,51 @@
             : diff === 0
               ? `<span class="tag tag-warn">오늘 마감</span>`
               : `<span class="tag tag-common">D-${diff}</span>`;
-          const amtText = b.amount ? `<span class="note">· ${b.amount}</span>` : "";
+          const amtText = b.amount ? `<span class="note">· ${escapeHtml(b.amount)}</span>` : "";
           return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 10px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid var(--border);">
             <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
               <span class="tag ${scopeCls}">${b.scope}</span>
-              <strong style="font-size:12.5px;color:var(--text);">${b.name}</strong>
+              <strong style="font-size:12.5px;color:var(--text);">${escapeHtml(b.name)}</strong>
               <span class="note">매월 ${b.dueDay}일</span>
               ${amtText}
             </div>
             ${dBadge}
           </div>`;
         }).join("");
-        billsHtml = `<div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+        billsHtml += `<div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <span style="font-size:12px;font-weight:700;color:var(--text);">⏰ 비자동이체 정기 지출 미납 (${unpaidBills.length}건)</span>
             <button type="button" class="form-ref-btn" onclick="goTo(5)">관리표 보기 ↗</button>
           </div>
           ${billRows}
+        </div>`;
+      }
+      if (pendingCms.length > 0) {
+        const cmsRows = pendingCms.map((c) => {
+          const diff = c.dueDay - d;
+          const scopeCls = c.scope === "운영위" ? "tag-khoc" : "tag-cong";
+          const dBadge = diff < 0
+            ? `<span class="tag tag-warn">사인·S-26 확인</span>`
+            : diff === 0
+              ? `<span class="tag tag-warn">오늘 출금</span>`
+              : `<span class="tag tag-common">출금 D-${diff}</span>`;
+          const amtText = c.amount ? `<span class="note">· ${escapeHtml(c.amount)}</span>` : "";
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 10px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid var(--border);">
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <span class="tag ${scopeCls}">${c.scope}</span>
+              <strong style="font-size:12.5px;color:var(--text);">${escapeHtml(c.name)}</strong>
+              <span class="note">매월 ${c.dueDay}일</span>
+              ${amtText}
+            </div>
+            ${dBadge}
+          </div>`;
+        }).join("");
+        billsHtml += `<div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12px;font-weight:700;color:var(--text);">🔁 이번 달 자동이체(CMS) 확인 대기 (${pendingCms.length}건)</span>
+            <button type="button" class="form-ref-btn" onclick="goTo(5)">관리표 보기 ↗</button>
+          </div>
+          ${cmsRows}
         </div>`;
       }
       if (alerts.length === 0 && !billsHtml) {
@@ -4690,11 +4771,13 @@
             <tr><th>초과 기금 처리 기준</th><td colspan="3">${cfg.excessPolicy || "-"}</td></tr>
           </tbody>
         </table>
-        <h2>2. 비자동이체 정기 지출 관리 목록 (연체 예방)</h2>
+        <h2>2. 비자동이체 · 자동이체(CMS) 정기 지출 관리 목록</h2>
         <table>
-          <thead><tr><th>구분</th><th>항목명</th><th>납부 기한</th><th>예상 금액</th><th>메모</th></tr></thead>
+          <thead><tr><th>유형</th><th>구분</th><th>항목명</th><th>납부/출금일</th><th>예상 금액</th><th>메모</th></tr></thead>
           <tbody>
-            ${bills.length ? bills.map((b) => `<tr><td>${b.scope}</td><td>${b.name}</td><td>매월 ${b.dueDay}일</td><td>${b.amount || "-"}</td><td>${b.memo || "-"}</td></tr>`).join("") : '<tr><td colspan="5">등록된 항목 없음</td></tr>'}
+            ${bills.map((b) => `<tr><td>비자동</td><td>${escapeHtml(b.scope)}</td><td>${escapeHtml(b.name)}</td><td>매월 ${b.dueDay}일</td><td>${escapeHtml(b.amount || "-")}</td><td>${escapeHtml(b.memo || "-")}</td></tr>`).join("")}
+            ${loadCmsItems().map((c) => `<tr><td>자동(CMS)</td><td>${escapeHtml(c.scope)}</td><td>${escapeHtml(c.name)}</td><td>매월 ${c.dueDay}일</td><td>${escapeHtml(c.amount || "-")}</td><td>${escapeHtml(c.memo || "-")}</td></tr>`).join("")}
+            ${(!bills.length && !loadCmsItems().length) ? '<tr><td colspan="6">등록된 항목 없음</td></tr>' : ""}
           </tbody>
         </table>
         <h2>3. 인수인계 시재 확인 및 서명</h2>
@@ -4730,6 +4813,10 @@
           if (Array.isArray(cfg.recurringBills)) {
             saveBills(cfg.recurringBills);
             renderBills();
+          }
+          if (Array.isArray(cfg.cmsItems)) {
+            saveCmsItems(cfg.cmsItems);
+            renderCmsItems();
           }
           if (Array.isArray(cfg.customFaqs)) {
             saveCustomFaqs(cfg.customFaqs);
