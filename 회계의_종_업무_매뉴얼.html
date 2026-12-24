@@ -1414,10 +1414,11 @@
     /* Print-Only Handover Summary Sheet */
     #printSheet { display: none; }
     @media print {
-      body { background: #fff !important; color: #111 !important; height: auto !important; overflow: visible !important; }
+      html, body { display: block !important; background: #fff !important; color: #111 !important; height: auto !important; overflow: visible !important; }
       .topbar, .progress-track, .workspace, .bottombar, .sidebar-backdrop, .info-modal-backdrop, .deadline-banner { display: none !important; }
       #printSheet {
         display: block !important;
+        width: 100% !important;
         padding: 16px 22px;
         font-family: "Malgun Gothic", sans-serif;
         color: #111;
@@ -2727,7 +2728,9 @@
                   <tr><td><strong>회계의 종</strong></td><td>공통</td><td>이병민</td><td></td><td>실물 서류철 개인 보관</td></tr>
                   <tr><td><strong>주 계좌 지불 권한 형제 (2~5명)</strong></td><td>공통</td><td></td><td></td><td>이체 실행 · 도장 보관 (체크카드 미사용)</td></tr>
                   <tr><td><strong>헌금 수거 · 계수 형제</strong></td><td>회중</td><td colspan="2">회계의 종 + 장로 혹은 봉사의 종</td><td>매 집회 2인 1조 로테이션</td></tr>
-
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -4741,7 +4744,7 @@
     });
 
     // 5. Print-Ready A4 Handover Sheet
-    function triggerHandoverPrint() {
+    function fillHandoverSheet() {
       const rawCfg = loadConfig();
       const cfg = Object.keys(rawCfg).length ? rawCfg : DEFAULT_CFG;
       const bills = loadBills();
@@ -4799,8 +4802,19 @@
           </tbody>
         </table>
       `;
+    }
+    function triggerHandoverPrint() {
+      fillHandoverSheet();
       window.print();
     }
+    window.addEventListener("beforeprint", () => {
+      const sheet = document.getElementById("printSheet");
+      if (sheet && !sheet.innerHTML.trim()) fillHandoverSheet();
+    });
+    window.addEventListener("afterprint", () => {
+      const sheet = document.getElementById("printSheet");
+      if (sheet) sheet.innerHTML = "";
+    });
     document.getElementById("printHandoverBtn").addEventListener("click", triggerHandoverPrint);
     document.getElementById("printHandoverBtn2").addEventListener("click", triggerHandoverPrint);
 
