@@ -2804,7 +2804,7 @@
           <label for="cfg_depositCycle">현금 헌금 입금 주기 (S-27b 14항)</label>
           <select id="cfg_depositCycle">
             <option value="weekly">매주 입금 (원칙)</option>
-            <option value="monthly">월 1회 입금 (봉사 위원회 서명 승인)</option>
+            <option value="monthly">월 1회 또는 격주 입금 (장로의 회 승인)</option>
           </select>
         </div>
         <div class="cfg-field">
@@ -3801,7 +3801,7 @@
     });
 
     // Congregation & Personnel Config Manager (JSON Export/Import + localStorage)
-    const CFG_KEY = "accounts_servant_cong_config_v1";
+    const CFG_KEY = "accounts_servant_cong_config_v2";
     const CFG_FIELDS = [
       "congName", "congNumber", "hallMode", "sharedCongs",
       "secretary", "accountsServant", "congCoord", "khocCoord", "congDeputy", "khocDeputy", "alertReceiver",
@@ -3886,7 +3886,7 @@
       const combinedLimits = [cfg.congLimit ? `회중 ${cfg.congLimit}` : "", cfg.khocLimit ? `운영위 ${cfg.khocLimit}` : ""].filter(Boolean).join(" / ") || cfg.limits || "";
       if (combinedLimits) parts.push(`승인 한도: ${combinedLimits}`);
       if (cfg.storageLocation) parts.push(`보관 위치: ${cfg.storageLocation}`);
-      if (cfg.depositCycle) parts.push(`입금 주기: ${cfg.depositCycle === "monthly" ? "월 1회" : "매주"}`);
+      if (cfg.depositCycle) parts.push(`입금 주기: ${cfg.depositCycle === "monthly" ? "월 1회 또는 격주" : "매주"}`);
       if (cfg.hubMode) parts.push(`JW Hub: ${cfg.hubMode === "paper" ? "수기" : cfg.hubMode === "cong_only" ? "회중만" : "모두 사용"}`);
       if (parts.length > 0) {
         hoBanner.innerHTML = `<span>📌 ${parts.join(" · ")}</span>`;
@@ -3896,7 +3896,7 @@
       }
 
       // 4. Body inline dynamic badges across manual slides
-      const depositText = cfg.depositCycle === "monthly" ? "월 1회 입금(봉사위 승인)" : (cfg.depositCycle ? "매주 입금(원칙)" : "");
+      const depositText = cfg.depositCycle === "monthly" ? "월 1회 또는 격주 입금(승인)" : (cfg.depositCycle ? "매주 입금(원칙)" : "");
       const hubText = cfg.hubMode === "paper" ? "수기 작성(S-26 종이/PDF)" : cfg.hubMode === "cong_only" ? "회중만 JW Hub / 운영위 수기" : (cfg.hubMode ? "회중·운영위 모두 JW Hub" : "");
       const inlineMap = {
         congDeputy: cfg.congDeputy ? `대리: ${cfg.congDeputy}` : "",
@@ -4671,7 +4671,7 @@
             <tr><th>조정자 승인 한도</th><td>${[cfg.congLimit ? `회중 ${cfg.congLimit}` : "", cfg.khocLimit ? `운영위 ${cfg.khocLimit}` : ""].filter(Boolean).join(" / ") || cfg.limits || "-"}</td><th>승인된 목표 잔고</th><td>${cfg.targetBalance || "-"}</td></tr>
             <tr><th>한도 검토·예외 메모</th><td colspan="3">${cfg.limitReviewNote || "-"}</td></tr>
             <tr><th>월 결의 / 부담금</th><td>${cfg.monthlyAmounts || "-"}</td><th>3종 서류철 보관 위치</th><td>${cfg.storageLocation || "-"}</td></tr>
-            <tr><th>현금 입금 주기</th><td>${cfg.depositCycle === "monthly" ? "월 1회 입금(봉사위 승인)" : "매주 입금(원칙)"}</td><th>JW Hub(S-26) 사용</th><td>${cfg.hubMode === "paper" ? "수기 작성" : cfg.hubMode === "cong_only" ? "회중만 JW Hub / 운영위 수기" : "회중·운영위 모두 JW Hub"}</td></tr>
+            <tr><th>현금 입금 주기</th><td>${cfg.depositCycle === "monthly" ? "월 1회 또는 격주 입금(승인)" : "매주 입금(원칙)"}</td><th>JW Hub(S-26) 사용</th><td>${cfg.hubMode === "paper" ? "수기 작성" : cfg.hubMode === "cong_only" ? "회중만 JW Hub / 운영위 수기" : "회중·운영위 모두 JW Hub"}</td></tr>
             <tr><th>초과 기금 처리 기준</th><td colspan="3">${cfg.excessPolicy || "-"}</td></tr>
           </tbody>
         </table>
