@@ -4331,12 +4331,13 @@
         alerts.push(`📊 <strong>7월 연례 산정</strong>: 다음 봉사 연도 운영위 월 운영비·3개 회중 부담금 산정`);
       }
       const monthKey = getCurrentMonthKey();
+      const scopeOrder = (s) => (s === "회중" ? 0 : s === "운영위" ? 1 : 2);
       const unpaidBills = loadBills()
         .filter((b) => b.paidMonth !== monthKey)
-        .sort((a, b) => a.dueDay - b.dueDay);
+        .sort((a, b) => scopeOrder(a.scope) - scopeOrder(b.scope) || a.dueDay - b.dueDay);
       const pendingCms = loadCmsItems()
         .filter((c) => c.paidMonth !== monthKey)
-        .sort((a, b) => a.dueDay - b.dueDay);
+        .sort((a, b) => scopeOrder(a.scope) - scopeOrder(b.scope) || a.dueDay - b.dueDay);
       let billsHtml = "";
       if (unpaidBills.length > 0) {
         const billRows = unpaidBills.map((b) => {
